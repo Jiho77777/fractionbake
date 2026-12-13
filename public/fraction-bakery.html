@@ -310,7 +310,7 @@
                                 <circle cx="12" cy="12" r="5" fill="#FFF" stroke="#FF6B8B" stroke-width="2"/>
                                 <circle cx="12" cy="12" r="2" fill="#FF6B8B"/>
                             </svg>
-                            <span>도전할 문제 수 정하기:</span>
+                            <span>1·3·4단계 문제 수 정하기:</span>
                         </span>
 
                         <!-- Stepper & Direct Number Input -->
@@ -353,7 +353,7 @@
                     <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#FFD166">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                     </svg>
-                    <span>아래 요리를 고르면 바로 <strong id="selected-count-banner" class="text-[#FFD166] text-xl">총 10문제</strong>가 시작돼요!</span>
+                    <span>1·3·4단계는 설정한 수로, 2단계는 5문제로 시작해요.</span>
                 </div>
             </div>
 
@@ -380,7 +380,7 @@
                             <span class="mode-count-pill inline-block bg-white/90 text-[#FF6B8B] border border-[#FF8FA3] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span>
                         </div>
                         <h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">피자·케이크 조각 맞추기</h3>
-                        <p class="text-xs sm:text-sm text-[#6E5340] mt-1">1/2부터 1/12까지! 그림을 보고 분수를 맞히거나 조각을 직접 색칠해요!</p>
+                        <p class="text-xs sm:text-sm text-[#6E5340] mt-1">1/2부터 1/12까지! 그림을 보고 분수를 맞히거나 조각을 색칠하고 정답마다 2P를 받아요!</p>
                     </div>
                 </button>
 
@@ -400,10 +400,10 @@
                     <div>
                         <div class="flex flex-wrap items-center gap-1.5 mb-1">
                             <span class="inline-block bg-[#2EC4B6] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">2단계 · 크기가 같은 분수</span>
-                            <span class="mode-count-pill inline-block bg-white/90 text-[#2EC4B6] border border-[#64DFDF] text-xs font-jua px-2 py-0.5 rounded-full">1문제</span>
+                            <span class="mode-count-pill inline-block bg-white/90 text-[#2EC4B6] border border-[#64DFDF] text-xs font-jua px-2 py-0.5 rounded-full">5문제</span>
                         </div>
                         <h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">크기가 같은 분수 찾기</h3>
-                        <p class="text-xs sm:text-sm text-[#6E5340] mt-1">동치분수 한 문제에 도전하고, 정답과 완료 포인트를 2배로 받아요!</p>
+                        <p class="text-xs sm:text-sm text-[#6E5340] mt-1">동치분수 5문제를 풀고, 정답과 완료 포인트를 2배로 받아요!</p>
                     </div>
                 </button>
 
@@ -1565,7 +1565,7 @@
 
             document.querySelectorAll('.mode-count-pill').forEach(el => {
                 const cardMode = el.closest('[data-mode]')?.dataset.mode;
-                el.textContent = `${cardMode === 'equivalent' ? 1 : val}문제`;
+                el.textContent = `${cardMode === 'equivalent' ? 5 : val}문제`;
             });
 
             document.querySelectorAll('.count-btn').forEach(btn => {
@@ -1938,7 +1938,7 @@
         function startGame(mode) {
             SFX.click();
             state.mode = mode;
-            state.totalQuestions = mode === 'equivalent' ? 1 : state.selectedQuestions;
+            state.totalQuestions = mode === 'equivalent' ? 5 : state.selectedQuestions;
             state.currentIndex = 0;
             state.score = 0;
             state.firstTryCorrect = 0;
@@ -2405,10 +2405,10 @@
                 if (state.combo > state.maxCombo) state.maxCombo = state.combo;
                 const comboBonus = Math.min(state.combo - 1, 5) * 20;
                 state.score += 100 + comboBonus;
-                earnedBakeryCoins = (10 + Math.min(state.combo - 1, 5) * 2) * pointMultiplier;
+                earnedBakeryCoins = state.mode === 'visual' ? 2 : (10 + Math.min(state.combo - 1, 5) * 2) * pointMultiplier;
             } else {
                 state.score += 50;
-                earnedBakeryCoins = 5 * pointMultiplier;
+                earnedBakeryCoins = state.mode === 'visual' ? 2 : 5 * pointMultiplier;
             }
             addBakeryPoints(earnedBakeryCoins);
             updateHUD();
@@ -2485,10 +2485,11 @@
 
             const accuracy = Math.round((state.firstTryCorrect / state.totalQuestions) * 100);
             const clearBonusMultiplier = state.mode === 'equivalent' ? 2 : 1;
-            const clearBonusPoints = Math.max(10, Math.round(accuracy / 5)) * clearBonusMultiplier;
+            const clearBonusPoints = state.mode === 'visual' ? 0 : Math.max(10, Math.round(accuracy / 5)) * clearBonusMultiplier;
+            const scoreBonusText = clearBonusPoints > 0 ? ` (+${clearBonusPoints}P)` : '';
             addBakeryPoints(clearBonusPoints);
 
-            document.getElementById('res-score').textContent = `${state.score}점 (+${clearBonusPoints}P)`;
+            document.getElementById('res-score').textContent = `${state.score}점${scoreBonusText}`;
             document.getElementById('res-accuracy').textContent = `${accuracy}%`;
             document.getElementById('res-combo').textContent = `${state.maxCombo}연속`;
 
