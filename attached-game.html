@@ -1,0 +1,3320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>달콤 짭짤! 분수 베이커리</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Jua & Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #FFF9EE;
+            --primary-orange: #FF8C42;
+            --primary-pink: #FF6B8B;
+            --primary-mint: #4ECDC4;
+            --primary-yellow: #FFD166;
+            --text-brown: #4A3525;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-brown);
+            background-image: radial-gradient(#F3E5CE 2px, transparent 2px);
+            background-size: 28px 28px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        .font-jua {
+            font-family: 'Jua', sans-serif;
+        }
+
+        /* 3D Cute Tactile Buttons */
+        .btn-cute {
+            transition: all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 5px 0 rgba(74, 53, 37, 0.2);
+            touch-action: manipulation;
+            cursor: pointer;
+            position: relative;
+        }
+        button, input, [role="button"] {
+            touch-action: manipulation;
+        }
+        svg {
+            pointer-events: none;
+        }
+        .interactive-slice, .interactive-slice * {
+            pointer-events: auto !important;
+        }
+        .map-clickable, .map-clickable * {
+            pointer-events: auto !important;
+        }
+        .btn-cute:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(74, 53, 37, 0.22);
+        }
+        .btn-cute:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(74, 53, 37, 0.2);
+        }
+        .btn-cute:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        /* Fraction Styling (Vertical Vinculum) */
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            font-family: 'Jua', sans-serif;
+            line-height: 1.05;
+            padding: 0 4px;
+        }
+        .fraction .num {
+            border-bottom: 3px solid currentColor;
+            padding: 0 6px 2px 6px;
+            width: 100%;
+            text-align: center;
+        }
+        .fraction .den {
+            padding: 2px 6px 0 6px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Interactive SVG Slice */
+        .interactive-slice {
+            cursor: pointer;
+            transition: transform 0.18s ease, fill 0.2s ease, opacity 0.2s ease;
+            transform-origin: center;
+        }
+        .interactive-slice:hover {
+            opacity: 0.88;
+        }
+
+        /* Animations */
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            70% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-4deg); }
+            75% { transform: rotate(4deg); }
+        }
+        .animate-wiggle {
+            animation: wiggle 0.35s ease-in-out 2;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-float {
+            animation: floatSlow 3s ease-in-out infinite;
+        }
+
+        /* Card Flip for Equivalent Memory Game */
+        .memory-card {
+            perspective: 800px;
+            cursor: pointer;
+        }
+        .memory-card-inner {
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .memory-card.flipped .memory-card-inner,
+        .memory-card.matched .memory-card-inner {
+            transform: rotateY(180deg);
+        }
+        .memory-card-front, .memory-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .memory-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Bakery Map Interactive Elements */
+        .map-clickable {
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .map-clickable:hover {
+            transform: scale(1.04);
+        }
+        .map-clickable:active {
+            transform: scale(0.97);
+        }
+
+        @keyframes floatUpFade {
+            0% { transform: translateY(4px) scale(0.95); opacity: 1; }
+            100% { transform: translateY(-10px) scale(1); opacity: 0.98; }
+        }
+        .animate-speech {
+            animation: floatUpFade 0.35s ease-out forwards;
+        }
+
+        /* Particle Canvas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Particle Celebration Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full max-w-4xl mx-auto px-2.5 sm:px-4 pt-3 sm:pt-4 pb-2 flex items-center justify-between gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button type="button" id="btn-home" data-action="goHome" class="btn-cute bg-white border-2 border-[#E6D5B8] text-[#4A3525] px-2.5 sm:px-4 py-2 rounded-2xl font-jua text-sm sm:text-lg flex items-center gap-1.5 shadow-sm whitespace-nowrap">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" viewBox="0 0 32 32" fill="none">
+                    <path d="M5 15L16 5L27 15V26C27 27.1 26.1 28 25 28H19V20H13V28H7C5.9 28 5 27.1 5 26V15Z" fill="#FFD166" stroke="#4A3525" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M3 16L16 4L29 16" stroke="#FF6B35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="hidden md:inline whitespace-nowrap">요리 메뉴</span>
+            </button>
+
+            <!-- Bakery Town Map Quick Button -->
+            <button type="button" id="btn-map" data-action="openTownMap" class="btn-cute bg-gradient-to-r from-[#FFF5E4] to-[#FFE8C2] border-2 border-[#FF8C42] text-[#4A3525] px-2.5 sm:px-3.5 py-2 rounded-2xl font-jua text-sm sm:text-lg flex items-center gap-1 sm:gap-1.5 shadow-sm whitespace-nowrap">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" viewBox="0 0 32 32" fill="none">
+                    <path d="M4 13L16 5L28 13V26C28 27.1 27.1 28 26 28H6C4.9 28 4 27.1 4 26V13Z" fill="#FFE5EC" stroke="#4A3525" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M3 13C3 16 7 17 9 14C11 17 15 17 16 14C17 17 21 17 23 14C25 17 29 16 29 13L26 6H6L3 13Z" fill="#FF6B8B" stroke="#4A3525" stroke-width="2" stroke-linejoin="round"/>
+                    <rect x="13" y="19" width="6" height="9" rx="1.5" fill="#FFD166" stroke="#4A3525" stroke-width="2"/>
+                </svg>
+                <span class="whitespace-nowrap">내 빵집 맵</span>
+            </button>
+        </div>
+
+        <div class="flex items-center justify-center gap-1.5 min-w-0">
+            <svg class="w-7 h-7 sm:w-10 sm:h-10 animate-float shrink-0 hidden xs:block sm:block" viewBox="0 0 48 48" fill="none">
+                <path d="M24 6L41 37C31 42 17 42 7 37L24 6Z" fill="#FFD166" stroke="#4A3525" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M7 37C17 42 31 42 41 37L43 41C31 46 17 46 5 41L7 37Z" fill="#F4A261" stroke="#4A3525" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="24" cy="21" r="3" fill="#E63946"/>
+                <circle cx="19" cy="31" r="3.2" fill="#E63946"/>
+                <circle cx="29" cy="30" r="2.8" fill="#E63946"/>
+                <circle cx="24" cy="27" r="1.5" fill="#52B788"/>
+            </svg>
+            <h1 class="font-jua text-base sm:text-2xl md:text-3xl text-[#FF6B35] tracking-tight sm:tracking-wide drop-shadow-sm text-center whitespace-nowrap">
+                분수 베이커리
+            </h1>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- Persistent Bakery Star Coin Wallet -->
+            <button type="button" data-action="openTownShop" class="btn-cute bg-[#FFFDF0] border-2 border-[#FFD166] text-[#4A3525] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-2xl font-jua text-sm sm:text-base flex items-center gap-1 shadow-sm whitespace-nowrap" title="보유 베이커리 포인트 (눌러서 상점 열기)">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" fill="#FFD166" stroke="#F77F00" stroke-width="2">
+                    <circle cx="12" cy="12" r="9.5" fill="#FFD166" stroke="#D97706" stroke-width="2"/>
+                    <polygon points="12 6 13.8 9.8 18 10.4 15 13.3 15.7 17.5 12 15.5 8.3 17.5 9 13.3 6 10.4 10.2 9.8 12 6" fill="#FFF8EB" stroke="#D97706" stroke-width="1.2"/>
+                </svg>
+                <span id="header-wallet-points" class="text-[#D97706] font-bold whitespace-nowrap">0P</span>
+            </button>
+
+            <button type="button" id="btn-sound" data-action="toggleSound" class="btn-cute bg-white border-2 border-[#E6D5B8] text-[#4A3525] px-2.5 sm:px-3.5 py-2 rounded-2xl font-jua text-lg flex items-center gap-1.5 whitespace-nowrap" title="소리 켜기/끄기">
+                <span id="sound-icon" class="inline-flex items-center">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="#FF8C42" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#FFD166" stroke="#4A3525"/>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke="#4ECDC4"/>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke="#FF6B8B"/>
+                    </svg>
+                </span>
+                <span id="sound-text" class="hidden lg:inline text-sm whitespace-nowrap">소리 켜짐</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow w-full max-w-4xl mx-auto px-4 py-3 flex flex-col justify-center">
+
+        <!-- ================= SCREEN 1: HOME MENU ================= -->
+        <section id="screen-home" class="animate-pop space-y-5">
+            <!-- Hero Banner -->
+            <div class="bg-white/95 border-4 border-[#FFD166] rounded-3xl p-5 sm:p-6 text-center shadow-lg relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 bg-[#FFF0D6] text-[#FF7B00] font-jua px-4 py-1 rounded-full text-sm sm:text-base mb-2 border border-[#FFD166]">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFD166" stroke="#FF7B00" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                    <span>문제를 맞혀 포인트를 모으고 18종 아이템으로 빵집 마을을 꾸며요!</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFD166" stroke="#FF7B00" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                </div>
+                <h2 class="font-jua text-2xl sm:text-4xl text-[#4A3525] mb-2">
+                    오늘은 어떤 분수 요리를 만들어 볼까요?
+                </h2>
+                <p class="text-sm sm:text-base text-[#7A5C43]">
+                    피자·케이크·초콜릿 분수를 풀고 별 포인트를 모아 풍차, 시냇물 다리, 열기구, 3층 빵집까지 확장해 보아요!
+                </p>
+
+                <!-- Bakery Town Banner Card inside Home -->
+                <div class="mt-4 bg-gradient-to-r from-[#FFF5E4] via-[#FFF0F5] to-[#F0FBF9] border-2 border-[#FFD166] rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 text-left">
+                        <div class="w-12 h-12 rounded-2xl bg-white border-2 border-[#FF8C42] flex items-center justify-center shrink-0 shadow-sm p-1.5">
+                            <svg viewBox="0 0 40 40" class="w-full h-full">
+                                <path d="M6 17L20 7L34 17V34H6V17Z" fill="#FFE5EC" stroke="#4A3525" stroke-width="2.4" stroke-linejoin="round"/>
+                                <path d="M4 17C4 20 9 21 12 18C15 21 19 21 20 18C21 21 25 21 28 18C31 21 36 20 36 17L32 9H8L4 17Z" fill="#FF6B8B" stroke="#4A3525" stroke-width="2.2" stroke-linejoin="round"/>
+                                <rect x="16" y="23" width="8" height="11" rx="1.5" fill="#FFD166" stroke="#4A3525" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="home-bakery-rank" class="font-jua text-base sm:text-lg text-[#FF6B35]">0단계 · 푸른 초원 빵집 부지</span>
+                                <span id="home-owned-badge" class="bg-white border border-[#EAD8BC] text-xs font-jua px-2 py-0.5 rounded-full text-[#4A3525]">확장 0/25</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-[#6E5340]">보유 포인트: <strong id="home-wallet-text" class="text-[#D97706]">0P</strong> · 상점에서 첫 통나무 빵집 오두막부터 25종의 마을 요소를 직접 세워요!</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" id="btn-home-bonus" data-action="claimDailyBonus" class="btn-cute bg-[#FFD166] text-[#4A3525] font-jua text-sm sm:text-base px-3.5 py-2.5 rounded-2xl inline-flex items-center gap-1 border border-[#F4A261] whitespace-nowrap">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#FFF8EB" stroke="#D97706" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                            <span class="whitespace-nowrap">시식 보너스 +50P</span>
+                        </button>
+                        <button type="button" data-action="openTownMap" class="btn-cute bg-[#FF8C42] text-white font-jua text-sm sm:text-lg px-4 py-2.5 rounded-2xl inline-flex items-center gap-1.5 whitespace-nowrap">
+                            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                <polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                            <span class="whitespace-nowrap">빵집 마을 맵 &amp; 상점</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Flexible Question Count Selector (Presets + Stepper + Slider + Direct Input) -->
+                <div class="mt-4 pt-4 border-t-2 border-dashed border-[#F3E5CE] flex flex-col items-center gap-3">
+                    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                        <span class="font-jua text-lg sm:text-xl text-[#5C4332] inline-flex items-center gap-1.5">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="9" fill="#FFE3E8" stroke="#FF6B8B" stroke-width="2.2"/>
+                                <circle cx="12" cy="12" r="5" fill="#FFF" stroke="#FF6B8B" stroke-width="2"/>
+                                <circle cx="12" cy="12" r="2" fill="#FF6B8B"/>
+                            </svg>
+                            <span>도전할 문제 수 정하기:</span>
+                        </span>
+
+                        <!-- Stepper & Direct Number Input -->
+                        <div class="inline-flex items-center bg-[#FFF5E4] border-2 border-[#FFD166] rounded-2xl p-1 shadow-sm">
+                            <button type="button" data-action="decCount" class="btn-cute w-9 h-9 rounded-xl bg-white text-[#FF6B35] font-jua text-2xl flex items-center justify-center border border-[#EAD8BC]" title="1문제 줄이기">-</button>
+                            <div class="flex items-center px-3">
+                                <input id="custom-count-input" type="number" min="1" max="50" value="10"
+                                    onchange="setQuestionCount(this.value)"
+                                    oninput="previewQuestionCount(this.value)"
+                                    class="w-14 text-center font-jua text-2xl text-[#FF6B35] bg-transparent focus:outline-none" />
+                                <span class="font-jua text-lg text-[#4A3525]">문제</span>
+                            </div>
+                            <button type="button" data-action="incCount" class="btn-cute w-9 h-9 rounded-xl bg-white text-[#FF6B35] font-jua text-2xl flex items-center justify-center border border-[#EAD8BC]" title="1문제 늘리기">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Smooth Range Slider -->
+                    <div class="w-full max-w-md flex items-center gap-3 px-2">
+                        <span class="font-jua text-xs text-[#8C7058]">1문제</span>
+                        <input id="count-slider" type="range" min="1" max="50" value="10"
+                            oninput="setQuestionCount(this.value, true)"
+                            class="w-full accent-[#FF8C42] h-2.5 bg-[#F3E5CE] rounded-lg cursor-pointer" />
+                        <span class="font-jua text-xs text-[#8C7058]">50문제</span>
+                    </div>
+
+                    <!-- Quick Preset Buttons -->
+                    <div class="inline-flex flex-wrap justify-center bg-[#FFF5E4] p-1.5 rounded-2xl border-2 border-[#EAD8BC] gap-1.5" id="count-selector">
+                        <button type="button" data-action="presetCount" data-count="5" class="count-btn px-3.5 py-1.5 rounded-xl font-jua text-sm sm:text-base transition bg-white text-[#4A3525]">5문제 (맛보기)</button>
+                        <button type="button" data-action="presetCount" data-count="10" class="count-btn px-3.5 py-1.5 rounded-xl font-jua text-sm sm:text-base transition bg-[#FF8C42] text-white shadow">10문제 (기본)</button>
+                        <button type="button" data-action="presetCount" data-count="15" class="count-btn px-3.5 py-1.5 rounded-xl font-jua text-sm sm:text-base transition bg-white text-[#4A3525]">15문제 (듬뿍)</button>
+                        <button type="button" data-action="presetCount" data-count="20" class="count-btn px-3.5 py-1.5 rounded-xl font-jua text-sm sm:text-base transition bg-white text-[#4A3525]">20문제 (도전)</button>
+                        <button type="button" data-action="presetCount" data-count="30" class="count-btn px-3.5 py-1.5 rounded-xl font-jua text-sm sm:text-base transition bg-white text-[#4A3525]">30문제 (마스터!)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selected Count Callout Banner Right Above Mode Cards -->
+            <div class="flex items-center justify-center">
+                <div class="inline-flex items-center gap-2 bg-[#4A3525] text-white font-jua text-base sm:text-lg px-5 py-2 rounded-full shadow-md">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#FFD166">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                    <span>아래 요리를 고르면 바로 <strong id="selected-count-banner" class="text-[#FFD166] text-xl">총 10문제</strong>가 시작돼요!</span>
+                </div>
+            </div>
+
+            <!-- 4 Game Mode Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Mode 1: Visual Fractions (Pizza SVG) -->
+                <button type="button" data-action="startGame" data-mode="visual" class="btn-cute bg-gradient-to-br from-[#FFF5F5] to-[#FFE3E8] border-4 border-[#FF8FA3] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full">
+                            <circle cx="32" cy="32" r="26" fill="#F4A261" stroke="#4A3525" stroke-width="3"/>
+                            <circle cx="32" cy="32" r="20" fill="#FFD166" stroke="#D97706" stroke-width="1.8"/>
+                            <line x1="32" y1="12" x2="32" y2="52" stroke="#D97706" stroke-width="2"/>
+                            <line x1="12" y1="32" x2="52" y2="32" stroke="#D97706" stroke-width="2"/>
+                            <circle cx="24" cy="23" r="3.5" fill="#E63946"/>
+                            <circle cx="40" cy="24" r="3.2" fill="#E63946"/>
+                            <circle cx="23" cy="40" r="3.2" fill="#E63946"/>
+                            <circle cx="40" cy="40" r="3.5" fill="#E63946"/>
+                            <circle cx="32" cy="32" r="2" fill="#52B788"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                            <span class="inline-block bg-[#FF6B8B] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">1단계 · 기초 개념</span>
+                            <span class="mode-count-pill inline-block bg-white/90 text-[#FF6B8B] border border-[#FF8FA3] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span>
+                        </div>
+                        <h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">피자·케이크 조각 맞추기</h3>
+                        <p class="text-xs sm:text-sm text-[#6E5340] mt-1">1/2부터 1/12까지! 그림을 보고 분수를 맞히거나 조각을 직접 색칠해요!</p>
+                    </div>
+                </button>
+
+                <!-- Mode 2: Equivalent Fractions (Chocolate Bar SVG) -->
+                <button type="button" data-action="startGame" data-mode="equivalent" class="btn-cute bg-gradient-to-br from-[#F0FBF9] to-[#D8F3EE] border-4 border-[#64DFDF] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full">
+                            <rect x="14" y="8" width="36" height="48" rx="5" fill="#6F4E37" stroke="#4A3525" stroke-width="3"/>
+                            <rect x="19" y="13" width="11" height="10" rx="2" fill="#8D6E63" stroke="#4A3525" stroke-width="1.8"/>
+                            <rect x="34" y="13" width="11" height="10" rx="2" fill="#8D6E63" stroke="#4A3525" stroke-width="1.8"/>
+                            <rect x="19" y="27" width="11" height="10" rx="2" fill="#8D6E63" stroke="#4A3525" stroke-width="1.8"/>
+                            <rect x="34" y="27" width="11" height="10" rx="2" fill="#8D6E63" stroke="#4A3525" stroke-width="1.8"/>
+                            <path d="M12 36L52 32V54C52 56.2 50.2 58 48 58H16C13.8 58 12 56.2 12 54V36Z" fill="#FF6B8B" stroke="#4A3525" stroke-width="2.5"/>
+                            <path d="M12 36L24 41L36 35L52 38" stroke="#FFF" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                            <span class="inline-block bg-[#2EC4B6] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">2단계 · 크기가 같은 분수</span>
+                            <span class="mode-count-pill inline-block bg-white/90 text-[#2EC4B6] border border-[#64DFDF] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span>
+                        </div>
+                        <h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">크기가 같은 분수 찾기</h3>
+                        <p class="text-xs sm:text-sm text-[#6E5340] mt-1">양이 똑같은 초콜릿 바를 찾고, 8장 카드 뒤집기 짝맞추기에도 도전해요!</p>
+                    </div>
+                </button>
+
+                <!-- Mode 3: Comparing Fractions (Hungry Alligator SVG) -->
+                <button type="button" data-action="startGame" data-mode="compare" class="btn-cute bg-gradient-to-br from-[#FFFDF0] to-[#FFF2B2] border-4 border-[#FFD166] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full">
+                            <circle cx="26" cy="16" r="6" fill="#52B788" stroke="#4A3525" stroke-width="2.5"/>
+                            <circle cx="38" cy="14" r="6" fill="#52B788" stroke="#4A3525" stroke-width="2.5"/>
+                            <circle cx="27" cy="16" r="2.5" fill="#4A3525"/>
+                            <circle cx="39" cy="14" r="2.5" fill="#4A3525"/>
+                            <path d="M10 28C10 21 18 18 30 18L54 22L34 33L54 44L30 48C18 48 10 43 10 28Z" fill="#52B788" stroke="#4A3525" stroke-width="3" stroke-linejoin="round"/>
+                            <polygon points="38,24 41,28 44,23" fill="#FFF" stroke="#4A3525" stroke-width="1.5"/>
+                            <polygon points="46,23 49,27 52,22" fill="#FFF" stroke="#4A3525" stroke-width="1.5"/>
+                            <polygon points="38,42 41,38 44,43" fill="#FFF" stroke="#4A3525" stroke-width="1.5"/>
+                            <polygon points="46,43 49,39 52,44" fill="#FFF" stroke="#4A3525" stroke-width="1.5"/>
+                            <circle cx="21" cy="34" r="3" fill="#FF8FA3" opacity="0.65"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                            <span class="inline-block bg-[#F77F00] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">3단계 · 크기 비교</span>
+                            <span class="mode-count-pill inline-block bg-white/90 text-[#F77F00] border border-[#FFD166] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span>
+                        </div>
+                        <h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">배고픈 악어 입 맞추기</h3>
+                        <p class="text-xs sm:text-sm text-[#6E5340] mt-1">같은 분모·단위분수부터 1/2 = 2/4 동치분수 비교까지! 부등호(&lt;, =, &gt;)로 맞혀요!</p>
+                    </div>
+                </button>
+
+                <!-- Mode 4: Addition & Subtraction (Chef Hat & Whisk SVG) -->
+                <button type="button" data-action="startGame" data-mode="arithmetic" class="btn-cute bg-gradient-to-br from-[#F4F3FF] to-[#E2DFFF] border-4 border-[#9D8DF1] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full">
+                            <path d="M18 36V48C18 50.2 19.8 52 22 52H42C44.2 52 46 50.2 46 48V36" fill="#FFF" stroke="#4A3525" stroke-width="3"/>
+                            <path d="M18 36C11 35 8 27 13 21C16 17 21 17 23 19C25 12 39 12 41 19C43 17 48 17 51 21C56 27 53 35 46 36H18Z" fill="#FFF" stroke="#4A3525" stroke-width="3" stroke-linejoin="round"/>
+                            <rect x="18" y="42" width="28" height="5" fill="#9D8DF1"/>
+                            <line x1="26" y1="28" x2="26" y2="35" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+                            <line x1="32" y1="26" x2="32" y2="35" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+                            <line x1="38" y1="28" x2="38" y2="35" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                            <span class="inline-block bg-[#7B61FF] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">4단계 · 덧셈과 뺄셈</span>
+                            <span class="mode-count-pill inline-block bg-white/90 text-[#7B61FF] border border-[#9D8DF1] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span>
+                        </div>
+                        <h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">분수 덧셈·뺄셈 요리사</h3>
+                        <p class="text-xs sm:text-sm text-[#6E5340] mt-1">분모가 같은 분수 계산은 물론, 자연수 1에서 분수를 빼는 요리까지 배워요!</p>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 2: GAMEPLAY ================= -->
+        <section id="screen-game" class="hidden space-y-4">
+            <!-- Status & Progress Bar -->
+            <div class="bg-white border-3 border-[#EAD8BC] rounded-2xl p-3 sm:p-4 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2">
+                        <span id="badge-mode" class="bg-[#FF8C42] text-white font-jua px-3 py-1 rounded-xl text-sm sm:text-base inline-flex items-center gap-1.5">모드</span>
+                        <span class="font-jua text-lg sm:text-xl text-[#4A3525]">
+                            문제 <span id="q-current" class="text-[#FF6B35]">1</span> / <span id="q-total">10</span>
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <!-- Combo Badge -->
+                        <div id="combo-badge" class="hidden bg-gradient-to-r from-[#FF6B8B] to-[#FF8C42] text-white font-jua px-3 py-1 rounded-full text-sm sm:text-base shadow animate-bounce flex items-center gap-1">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFD166">
+                                <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+                            </svg>
+                            <span><span id="combo-count">2</span>연속 정답!</span>
+                        </div>
+                        <!-- Score -->
+                        <div class="bg-[#FFF5E4] border-2 border-[#FFD166] px-3.5 py-1 rounded-xl font-jua text-base sm:text-lg text-[#4A3525] flex items-center gap-1.5">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#FFD166" stroke="#F77F00" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                            <span><span id="score-display">0</span>점</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Track -->
+                <div class="w-full h-3.5 bg-[#F3E5CE] rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-[#FFD166] to-[#FF8C42] transition-all duration-500 rounded-full" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <!-- Question Workspace Card -->
+            <div id="question-card" class="bg-white border-4 border-[#EAD8BC] rounded-3xl p-4 sm:p-7 shadow-lg min-h-[380px] flex flex-col justify-between relative">
+                <!-- Dynamic Content Injected Here -->
+                <div id="question-body" class="flex-grow flex flex-col items-center justify-center"></div>
+
+                <!-- Feedback & Visual Hint Box (Hidden until answered) -->
+                <div id="feedback-box" class="hidden mt-5 rounded-2xl p-4 sm:p-5 border-3 animate-pop">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-start gap-3 text-left">
+                            <span id="feedback-emoji" class="w-12 h-12 shrink-0 flex items-center justify-center"></span>
+                            <div>
+                                <h4 id="feedback-title" class="font-jua text-xl sm:text-2xl">정답이에요!</h4>
+                                <p id="feedback-desc" class="text-sm sm:text-base mt-1 leading-relaxed"></p>
+                            </div>
+                        </div>
+                        <div id="feedback-actions" class="shrink-0 flex gap-2 w-full sm:w-auto justify-end">
+                            <!-- Retry or Next Button -->
+                        </div>
+                    </div>
+                    <!-- Visual Diagram Explanation Container -->
+                    <div id="visual-hint-area" class="hidden mt-4 pt-4 border-t-2 border-dashed border-black/10 flex flex-col items-center"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 3: RESULTS ================= -->
+        <section id="screen-result" class="hidden animate-pop space-y-5">
+            <div class="bg-white border-4 border-[#FFD166] rounded-3xl p-6 sm:p-8 text-center shadow-xl">
+                <span class="inline-flex items-center gap-2 bg-[#FFF0D6] text-[#FF7B00] font-jua px-4 py-1 rounded-full text-base mb-2">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFD166" stroke="#FF7B00" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                    <span>오늘의 베이커리 영업 완료!</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFD166" stroke="#FF7B00" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                </span>
+                <h2 id="result-headline" class="font-jua text-3xl sm:text-4xl text-[#4A3525] mb-3">
+                    정말 대단해요, 꼬마 파티시에!
+                </h2>
+
+                <!-- Stars Display -->
+                <div id="result-stars" class="flex justify-center gap-4 my-4"></div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto my-6">
+                    <div class="bg-[#FFF9EE] border-2 border-[#EAD8BC] rounded-2xl p-3">
+                        <div class="text-xs sm:text-sm text-[#7A5C43] font-bold">총 점수 &amp; 적립</div>
+                        <div id="res-score" class="font-jua text-xl sm:text-2xl text-[#FF6B35] mt-1">0점</div>
+                    </div>
+                    <div class="bg-[#F0FBF9] border-2 border-[#A8E6CF] rounded-2xl p-3">
+                        <div class="text-xs sm:text-sm text-[#2A7B6F] font-bold">정답률</div>
+                        <div id="res-accuracy" class="font-jua text-2xl sm:text-3xl text-[#2EC4B6] mt-1">100%</div>
+                    </div>
+                    <div class="bg-[#FFF5F5] border-2 border-[#FFC2D1] rounded-2xl p-3">
+                        <div class="text-xs sm:text-sm text-[#A43850] font-bold">최고 콤보</div>
+                        <div id="res-combo" class="font-jua text-2xl sm:text-3xl text-[#FF6B8B] mt-1">0연속</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap justify-center gap-3 mt-4">
+                    <button type="button" data-action="restartMode" class="btn-cute bg-[#FF8C42] text-white font-jua text-lg sm:text-xl px-5 py-3.5 rounded-2xl inline-flex items-center gap-2">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+                        <span>새로운 문제로 다시 도전</span>
+                    </button>
+                    <button type="button" data-action="goHome" class="btn-cute bg-[#4ECDC4] text-white font-jua text-lg sm:text-xl px-5 py-3.5 rounded-2xl inline-flex items-center gap-2">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        <span>다른 요리 고르기</span>
+                    </button>
+                    <button type="button" data-action="openTownShop" class="btn-cute bg-[#FFD166] text-[#4A3525] font-jua text-lg sm:text-xl px-5 py-3.5 rounded-2xl inline-flex items-center gap-2">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="#FFF" stroke="#4A3525" stroke-width="2.4" stroke-linejoin="round">
+                            <path d="M4 10L12 4L20 10V20H4V10Z"/>
+                            <rect x="10" y="13" width="4" height="7" fill="#FF8C42"/>
+                        </svg>
+                        <span>포인트로 빵집 확장하기</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Wrong Questions Review Section -->
+            <div id="review-section" class="hidden bg-white border-4 border-[#FF8FA3] rounded-3xl p-5 sm:p-6 shadow-lg">
+                <h3 class="font-jua text-2xl text-[#4A3525] mb-4 flex items-center gap-2">
+                    <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none">
+                        <rect x="4" y="3" width="16" height="18" rx="3" fill="#FFE3E8" stroke="#FF6B8B" stroke-width="2.2"/>
+                        <line x1="8" y1="8" x2="16" y2="8" stroke="#4A3525" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="8" y1="12" x2="16" y2="12" stroke="#4A3525" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="8" y1="16" x2="13" y2="16" stroke="#4A3525" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>다시 한 번 살펴볼까요? (틀렸던 문제 복습 노트)</span>
+                </h3>
+                <div id="review-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 4: BAKERY TOWN MAP & POINT SHOP ================= -->
+        <section id="screen-map" class="hidden animate-pop space-y-4">
+            <!-- Map Top Status Bar -->
+            <div class="bg-white border-4 border-[#FFD166] rounded-3xl p-4 sm:p-5 shadow-md flex flex-col gap-3">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-[#FFF5E4] border-2 border-[#FF8C42] flex items-center justify-center shrink-0 p-1.5">
+                            <svg viewBox="0 0 40 40" class="w-full h-full">
+                                <path d="M6 17L20 7L34 17V34H6V17Z" fill="#FFE5EC" stroke="#4A3525" stroke-width="2.4" stroke-linejoin="round"/>
+                                <path d="M4 17C4 20 9 21 12 18C15 21 19 21 20 18C21 21 25 21 28 18C31 21 36 20 36 17L32 9H8L4 17Z" fill="#FF6B8B" stroke="#4A3525" stroke-width="2.2" stroke-linejoin="round"/>
+                                <rect x="16" y="23" width="8" height="11" rx="1.5" fill="#FFD166" stroke="#4A3525" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="map-rank-badge" class="bg-[#FF6B8B] text-white font-jua text-xs sm:text-sm px-3 py-0.5 rounded-full">0단계 · 푸른 초원 빵집 부지</span>
+                                <span id="map-progress-text" class="font-jua text-sm text-[#7A5C43]">완성도 0 / 25</span>
+                                <span id="map-guests-badge" class="bg-[#E6FAF7] border border-[#2EC4B6] text-[#1D5B53] font-jua text-xs px-2.5 py-0.5 rounded-full">동물 손님 0팀 방문 중</span>
+                            </div>
+                            <h2 class="font-jua text-xl sm:text-2xl text-[#4A3525] mt-0.5">나만의 분수 베이커리 마을</h2>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                        <div class="bg-[#FFFDF0] border-2 border-[#FFD166] px-4 py-2 rounded-2xl font-jua text-lg text-[#D97706] flex items-center gap-1.5 whitespace-nowrap">
+                            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#FFD166" stroke="#D97706" stroke-width="2">
+                                <circle cx="12" cy="12" r="9.5"/>
+                                <polygon points="12 6 13.8 9.8 18 10.4 15 13.3 15.7 17.5 12 15.5 8.3 17.5 9 13.3 6 10.4 10.2 9.8 12 6" fill="#FFF8EB" stroke="#D97706" stroke-width="1.2"/>
+                            </svg>
+                            <span id="map-wallet-points" class="whitespace-nowrap">0P</span>
+                        </div>
+                        <button type="button" data-action="scrollShop" class="btn-cute bg-[#FF8C42] text-white font-jua text-base sm:text-lg px-4 py-2 rounded-2xl inline-flex items-center gap-1.5 whitespace-nowrap">
+                            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                <line x1="3" y1="6" x2="21" y2="6"/>
+                                <path d="M16 10a4 4 0 0 1-8 0"/>
+                            </svg>
+                            <span class="whitespace-nowrap">포인트 상점 (25종)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Time of Day Switcher + Daily Tasting Bonus Bar -->
+                <div class="pt-2.5 border-t-2 border-dashed border-[#F3E5CE] flex flex-wrap items-center justify-between gap-2">
+                    <div class="inline-flex items-center bg-[#FFF5E4] p-1 rounded-2xl border-2 border-[#EAD8BC] gap-1" id="time-of-day-tabs">
+                        <button type="button" data-action="setTimeOfDay" data-time="day" class="tod-btn px-3 py-1 rounded-xl font-jua text-xs sm:text-sm bg-[#FF8C42] text-white shadow inline-flex items-center gap-1">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFD166" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+                            <span>맑은 낮</span>
+                        </button>
+                        <button type="button" data-action="setTimeOfDay" data-time="sunset" class="tod-btn px-3 py-1 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525] inline-flex items-center gap-1">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FF8C42" stroke="currentColor" stroke-width="2"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="9" x2="12" y2="2"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/></svg>
+                            <span>달콤 노을</span>
+                        </button>
+                        <button type="button" data-action="setTimeOfDay" data-time="night" class="tod-btn px-3 py-1 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525] inline-flex items-center gap-1">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFD166" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                            <span>별빛 밤</span>
+                        </button>
+                    </div>
+
+                    <button type="button" id="btn-map-bonus" data-action="claimDailyBonus" class="btn-cute bg-[#FFFDF0] border-2 border-[#FFD166] text-[#B45309] font-jua text-xs sm:text-sm px-3.5 py-1.5 rounded-xl inline-flex items-center gap-1.5">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFD166" stroke="#D97706" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                        <span id="bonus-btn-label">오늘의 시식 보너스 (+50P) 받기</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Full-Illustration SVG Bakery Town Canvas -->
+            <div class="bg-white border-4 border-[#EAD8BC] rounded-3xl p-2 sm:p-3 shadow-xl relative overflow-hidden">
+                <div id="bakery-map-svg-container" class="w-full rounded-2xl overflow-hidden bg-[#DFF4FF]">
+                    <!-- Dynamic SVG Town Map Injected Here -->
+                </div>
+                <div class="mt-2.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#6E5340]">
+                    <span>건물, 화덕, 동물 손님(토끼·곰돌이·여우·다람쥐), 풍차, 시냇물 다리를 터치하면 재미있는 말풍선이 떠요!</span>
+                    <button type="button" data-action="confirmReset" class="text-[#A43850] underline font-bold hover:text-[#FF4D6D] px-2 py-1">
+                        마을 초기화
+                    </button>
+                </div>
+                <!-- Reset Confirmation Bar -->
+                <div id="reset-confirm-bar" class="hidden mt-2 bg-[#FFF0F3] border-2 border-[#FF8FA3] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-bold text-xs sm:text-sm text-[#A43850]">정말 보유 포인트와 빵집 확장 기록을 처음 상태로 되돌릴까요?</span>
+                    <div class="flex gap-2">
+                        <button type="button" data-action="executeReset" class="btn-cute bg-[#FF4D6D] text-white font-jua text-sm px-3.5 py-1.5 rounded-xl">네, 초기화할래요</button>
+                        <button type="button" data-action="cancelReset" class="btn-cute bg-white border border-[#EAD8BC] text-[#4A3525] font-jua text-sm px-3.5 py-1.5 rounded-xl">취소</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Point Shop Panel -->
+            <div id="point-shop-panel" class="bg-white border-4 border-[#64DFDF] rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-dashed border-[#E6D5B8] pb-3">
+                    <div>
+                        <span class="inline-block bg-[#2EC4B6] text-white font-jua text-xs px-3 py-0.5 rounded-full mb-1">BAKERY POINT SHOP · 25 ITEMS</span>
+                        <h3 class="font-jua text-2xl text-[#4A3525]">포인트 상점 · 빵집 건축 &amp; 마을 꾸미기</h3>
+                    </div>
+                    <!-- Shop Category Tabs -->
+                    <div class="inline-flex flex-wrap bg-[#F0FBF9] p-1 rounded-2xl border-2 border-[#A8E6CF] gap-1" id="shop-tabs">
+                        <button type="button" data-action="shopCat" data-cat="all" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-[#2EC4B6] text-white shadow">전체 (25)</button>
+                        <button type="button" data-action="shopCat" data-cat="expand" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">빵집 증축</button>
+                        <button type="button" data-action="shopCat" data-cat="base" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">마을 기초</button>
+                        <button type="button" data-action="shopCat" data-cat="kitchen" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">조리·베이킹</button>
+                        <button type="button" data-action="shopCat" data-cat="outdoor" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">야외·정원</button>
+                        <button type="button" data-action="shopCat" data-cat="landmark" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">마을 랜드마크</button>
+                    </div>
+                </div>
+
+                <!-- Shop Toast Feedback -->
+                <div id="shop-toast" class="hidden rounded-2xl p-3 font-jua text-center text-base sm:text-lg animate-pop"></div>
+
+                <!-- Shop Items Grid -->
+                <div id="shop-items-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <!-- Dynamic Shop Cards Rendered Here -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center py-3 text-xs sm:text-sm text-[#8C7058]">
+        달콤 짭짤! 분수 베이커리 · 초등 수학 분수 개념 마스터 &amp; 마을 확장 게임
+    </footer>
+
+    <script>
+        /* =====================================================================
+           0. BESPOKE SVG ICON LIBRARY (Bakery & Alligator Theme - Zero Emojis)
+           ===================================================================== */
+        const ICONS = {
+            happyChef: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="36" r="20" fill="#FFE0BD" stroke="#4A3525" stroke-width="2.5"/>
+                <path d="M16 22C11 21 9 14 14 10C17 7 21 8 23 10C25 4 39 4 41 10C43 8 47 7 50 10C55 14 53 21 48 22H16Z" fill="#FFF" stroke="#4A3525" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="25" cy="34" r="2.5" fill="#4A3525"/>
+                <circle cx="39" cy="34" r="2.5" fill="#4A3525"/>
+                <circle cx="20" cy="40" r="3" fill="#FF8FA3" opacity="0.6"/>
+                <circle cx="44" cy="40" r="3" fill="#FF8FA3" opacity="0.6"/>
+                <path d="M26 42Q32 49 38 42" stroke="#E63946" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            </svg>`,
+            comboCrown: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                <path d="M10 46L16 20L27 32L32 14L37 32L48 20L54 46H10Z" fill="#FFD166" stroke="#4A3525" stroke-width="2.8" stroke-linejoin="round"/>
+                <rect x="10" y="46" width="44" height="8" rx="3" fill="#FF8C42" stroke="#4A3525" stroke-width="2.5"/>
+                <circle cx="32" cy="35" r="4" fill="#FF4D6D"/>
+                <circle cx="21" cy="39" r="3" fill="#4ECDC4"/>
+                <circle cx="43" cy="39" r="3" fill="#4ECDC4"/>
+            </svg>`,
+            thinkingChef: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="36" r="20" fill="#FFE0BD" stroke="#4A3525" stroke-width="2.5"/>
+                <path d="M16 22C11 21 9 14 14 10C17 7 21 8 23 10C25 4 39 4 41 10C43 8 47 7 50 10C55 14 53 21 48 22H16Z" fill="#FFF" stroke="#4A3525" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="25" cy="34" r="2.5" fill="#4A3525"/>
+                <circle cx="39" cy="34" r="2.5" fill="#4A3525"/>
+                <path d="M27 44Q32 41 37 44" stroke="#4A3525" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                <path d="M48 14C51 14 53 16 53 18.5C53 21 50 22 50 24" stroke="#FF8C42" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="50" cy="28" r="1.6" fill="#FF8C42"/>
+            </svg>`,
+            starGold: `<svg class="w-11 h-11" viewBox="0 0 24 24" fill="#FFD166" stroke="#F77F00" stroke-width="1.8">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>`,
+            starGray: `<svg class="w-11 h-11 opacity-35" viewBox="0 0 24 24" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.8">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>`,
+            checkSparkle: `<svg class="w-5 h-5 inline-block mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>`,
+            retryIcon: `<svg class="w-5 h-5 inline-block mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+            </svg>`,
+            arrowRight: `<svg class="w-5 h-5 inline-block ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+            </svg>`,
+            trophy: `<svg class="w-6 h-6 inline-block mr-1" viewBox="0 0 24 24" fill="#FFD166" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                <path d="M4 22h16"/>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>`,
+            coinSmall: `<svg class="w-4 h-4 inline-block" viewBox="0 0 24 24" fill="#FFD166" stroke="#D97706" stroke-width="2.2">
+                <circle cx="12" cy="12" r="9.5"/>
+                <polygon points="12 6 13.8 9.8 18 10.4 15 13.3 15.7 17.5 12 15.5 8.3 17.5 9 13.3 6 10.4 10.2 9.8 12 6" fill="#FFF8EB" stroke="#D97706" stroke-width="1.2"/>
+            </svg>`,
+            magnifier: `<svg class="w-5 h-5 inline-block mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>`,
+            cardBackStar: `<svg class="w-10 h-10" viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="12" fill="#FFF" opacity="0.25"/>
+                <polygon points="16 6 18.8 12.2 25.5 13.1 20.6 17.8 21.8 24.5 16 21.3 10.2 24.5 11.4 17.8 6.5 13.1 13.2 12.2 16 6" fill="#FFF" stroke="#FFF" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>`
+        };
+
+        /* =====================================================================
+           0.5 BAKERY TOWN & 25-ITEM POINT SHOP PERSISTENT DATA SYSTEM
+           ===================================================================== */
+        const STORAGE_KEY = 'fraction_bakery_town_v3';
+
+        const SHOP_CATALOG = [
+            // --- 빵집 증축 (1단계 ~ 4단계 건축) ---
+            {
+                id: 'first_cabin',
+                category: 'expand',
+                name: '1단계: 작은 통나무 빵집 오두막',
+                cost: 30,
+                desc: '빈 초원 부지 위에 따뜻한 나무 문과 주황빛 지붕을 가진 첫 빵집 오두막을 세워요!',
+                badge: '건물 1단계 건축!',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect x="11" y="21" width="26" height="19" rx="3" fill="#FFE8D6" stroke="#4A3525" stroke-width="2.4"/><polygon points="7,22 24,10 41,22" fill="#FF8C42" stroke="#4A3525" stroke-width="2.4" stroke-linejoin="round"/><rect x="20" y="27" width="8" height="13" rx="1.5" fill="#FFD166" stroke="#4A3525" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'second_floor',
+                category: 'expand',
+                name: '2단계: 2층 벽돌 베이커리 카페',
+                cost: 150,
+                desc: '1층 오두막 위로 피자 시계가 달린 아늑한 2층 벽돌 베이커리 카페를 증축해요!',
+                badge: '건물 2단계 증축!',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect x="10" y="14" width="28" height="26" rx="3" fill="#FFE5EC" stroke="#4A3525" stroke-width="2.4"/><path d="M7 15L24 6L41 15H7Z" fill="#FF6B8B" stroke="#4A3525" stroke-width="2.4" stroke-linejoin="round"/><rect x="15" y="19" width="6" height="6" rx="1" fill="#FFF" stroke="#4A3525" stroke-width="1.8"/><rect x="27" y="19" width="6" height="6" rx="1" fill="#FFF" stroke="#4A3525" stroke-width="1.8"/></svg>`
+            },
+            {
+                id: 'rooftop_greenhouse',
+                category: 'expand',
+                name: '3단계: 루프탑 유리 온실 테라스',
+                cost: 320,
+                desc: '싱싱한 딸기와 허브가 자라는 3층 유리 온실 파티세리 층을 올려요!',
+                badge: '건물 3단계 증축!',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><path d="M10 22L24 10L38 22V38H10V22Z" fill="#E0FBFC" stroke="#4A3525" stroke-width="2.4" stroke-linejoin="round"/><line x1="24" y1="10" x2="24" y2="38" stroke="#4ECDC4" stroke-width="2"/><line x1="10" y1="24" x2="38" y2="24" stroke="#4ECDC4" stroke-width="2"/><circle cx="18" cy="31" r="3" fill="#FF4D6D"/><circle cx="30" cy="31" r="3" fill="#FF4D6D"/></svg>`
+            },
+            {
+                id: 'golden_crown_landmark',
+                category: 'expand',
+                name: '4단계: 황금 왕관 그랜드 타워',
+                cost: 480,
+                desc: '지붕 꼭대기에 찬란한 황금 왕관을 올려 전설의 그랜드 베이커리 타워를 완성해요!',
+                badge: '건물 4단계 완성!',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><path d="M8 34L12 16L20 24L24 12L28 24L36 16L40 34H8Z" fill="#FFD166" stroke="#4A3525" stroke-width="2.4" stroke-linejoin="round"/><rect x="8" y="34" width="32" height="6" rx="2" fill="#FF8C42" stroke="#4A3525" stroke-width="2.2"/></svg>`
+            },
+            {
+                id: 'second_balcony',
+                category: 'expand',
+                name: '꽃난간 테라스 & 레이스 차양막',
+                cost: 220,
+                desc: '빵집 외벽에 알록달록 꽃 화분 난간과 예쁜 테라스 데크를 더해 꾸며요.',
+                badge: '외관 업그레이드',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect x="10" y="22" width="28" height="14" rx="3" fill="#FFFDF0" stroke="#4A3525" stroke-width="2.2"/><path d="M8 22C8 14 40 14 40 22H8Z" fill="#4ECDC4" stroke="#4A3525" stroke-width="2.2"/><circle cx="16" cy="29" r="3" fill="#FF6B8B"/><circle cx="24" cy="29" r="3" fill="#FFD166"/><circle cx="32" cy="29" r="3" fill="#FF6B8B"/></svg>`
+            },
+
+            // --- 마을 기초 (빈 초원 땅을 마을로 가꾸는 기초 요소) ---
+            {
+                id: 'stone_plaza_stream',
+                category: 'base',
+                name: '돌길 광장 & 반짝이는 시냇물',
+                cost: 20,
+                desc: '풀밭 광장에 아기자기한 디딤돌 길을 깔고 아래쪽에 맑은 시냇물을 흐르게 해요.',
+                badge: '마을 기초',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect x="6" y="10" width="36" height="16" rx="5" fill="#EFE0C6" stroke="#4A3525" stroke-width="2"/><circle cx="16" cy="18" r="4" fill="#D4B895"/><circle cx="30" cy="18" r="4.5" fill="#D4B895"/><rect x="6" y="28" width="36" height="10" rx="4" fill="#64DFDF" stroke="#4A3525" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'stream_bridge',
+                category: 'base',
+                name: '아치형 나무 다리 & 아기 오리',
+                cost: 35,
+                desc: '시냇물 위에 튼튼한 나무 다리를 놓고 귀여운 노란 아기 오리를 초대해요.',
+                badge: '마을 기초',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect x="6" y="28" width="36" height="10" rx="4" fill="#64DFDF"/><path d="M10 30Q24 16 38 30" fill="none" stroke="#BC6C25" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="32" r="4" fill="#FFD166" stroke="#4A3525" stroke-width="1.5"/></svg>`
+            },
+            {
+                id: 'street_lamps_trees',
+                category: 'base',
+                name: '초록 가로수 & 따뜻한 가로등',
+                cost: 40,
+                desc: '양쪽에 폭신폭신한 초록 나무와 밤에도 환하게 빛나는 가로등을 세워요.',
+                badge: '마을 기초',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect x="13" y="24" width="4" height="14" fill="#8D5524"/><circle cx="15" cy="18" r="9" fill="#52B788" stroke="#4A3525" stroke-width="2"/><rect x="32" y="20" width="3" height="18" fill="#4A3525"/><circle cx="33.5" cy="16" r="5" fill="#FFE66D" stroke="#4A3525" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'wooden_fence_mailbox',
+                category: 'base',
+                name: '나무 울타리 & 빨간 우체통',
+                cost: 50,
+                desc: '마을 가장자리에 하얀 나무 울타리를 두르고 손님 편지가 오는 우체통을 세워요.',
+                badge: '마을 기초',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect x="8" y="22" width="6" height="16" rx="2" fill="#E6CCB2" stroke="#4A3525" stroke-width="1.8"/><rect x="18" y="22" width="6" height="16" rx="2" fill="#E6CCB2" stroke="#4A3525" stroke-width="1.8"/><rect x="31" y="24" width="4" height="14" fill="#4A3525"/><rect x="27" y="14" width="12" height="10" rx="4" fill="#FF4D6D" stroke="#4A3525" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'wheat_field',
+                category: 'base',
+                name: '언덕 위 황금빛 밀밭',
+                cost: 65,
+                desc: '고소한 빵을 만들 황금 밀이 바람에 살랑살랑 춤추는 밀밭을 가꿔요.',
+                badge: '마을 기초',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><ellipse cx="24" cy="34" rx="16" ry="6" fill="#F4A261"/><line x1="16" y1="34" x2="15" y2="16" stroke="#E9C46A" stroke-width="3" stroke-linecap="round"/><line x1="24" y1="34" x2="24" y2="14" stroke="#E9C46A" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="34" x2="33" y2="16" stroke="#E9C46A" stroke-width="3" stroke-linecap="round"/></svg>`
+            },
+
+            // --- 조리·베이킹 ---
+            {
+                id: 'wood_oven',
+                category: 'kitchen',
+                name: '빨간 벽돌 화덕 오븐',
+                cost: 75,
+                desc: '노릇노릇 피자가 굽히는 빨간 벽돌 화덕과 뭉게연기 굴뚝을 설치해요.',
+                badge: '조리·베이킹',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><path d="M10 38V24C10 16 38 16 38 24V38H10Z" fill="#E07A5F" stroke="#4A3525" stroke-width="2.4"/><path d="M18 38V28C18 24 30 24 30 28V38H18Z" fill="#4A3525"/><path d="M24 27C21 31 22 35 24 36C26 35 27 31 24 27Z" fill="#FFD166"/></svg>`
+            },
+            {
+                id: 'cake_showcase',
+                category: 'kitchen',
+                name: '2단 딸기 케이크 진열장',
+                cost: 95,
+                desc: '갓 구운 조각 케이크와 타르트를 반짝반짝 진열하는 2단 쇼케이스예요.',
+                badge: '조리·베이킹',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect x="8" y="10" width="32" height="28" rx="4" fill="#E0FBFC" stroke="#4A3525" stroke-width="2.4"/><line x1="8" y1="21" x2="40" y2="21" stroke="#4ECDC4" stroke-width="2"/><rect x="8" y="30" width="32" height="8" rx="2" fill="#F4A261" stroke="#4A3525" stroke-width="2.2"/><path d="M16 28L24 22L30 28H16Z" fill="#FF6B8B" stroke="#4A3525" stroke-width="1.6"/></svg>`
+            },
+            {
+                id: 'choco_fountain',
+                category: 'kitchen',
+                name: '초콜릿 분수 & 디저트 바',
+                cost: 175,
+                desc: '3단 달콤 초콜릿 분수가 흐르는 프리미엄 디저트 바를 오픈해요.',
+                badge: '조리·베이킹',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><ellipse cx="24" cy="36" rx="14" ry="5" fill="#7B4B2A" stroke="#4A3525" stroke-width="2.2"/><ellipse cx="24" cy="27" rx="10" ry="4" fill="#9C6644" stroke="#4A3525" stroke-width="2"/><ellipse cx="24" cy="19" rx="6" ry="3" fill="#B08968" stroke="#4A3525" stroke-width="2"/><rect x="22" y="12" width="4" height="24" fill="#7B4B2A"/></svg>`
+            },
+            {
+                id: 'pizza_truck',
+                category: 'kitchen',
+                name: '피자 셰프 화덕 푸드트럭',
+                cost: 270,
+                desc: '광장 한켠에서 즉석 화덕 피자를 구워 파는 귀여운 푸드 트럭을 열어요.',
+                badge: '조리·베이킹',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect x="8" y="16" width="24" height="18" rx="4" fill="#FFD166" stroke="#4A3525" stroke-width="2.2"/><path d="M32 22H40L42 34H32V22Z" fill="#FF8C42" stroke="#4A3525" stroke-width="2.2"/><circle cx="15" cy="35" r="4.5" fill="#4A3525"/><circle cx="36" cy="35" r="4.5" fill="#4A3525"/></svg>`
+            },
+
+            // --- 야외·정원 & 동물 손님 ---
+            {
+                id: 'flower_mat',
+                category: 'outdoor',
+                name: '꽃화분 & 환영 매트',
+                cost: 45,
+                desc: '입구 앞에 알록달록 꽃화분과 달콤한 환영 매트를 깔아 손님을 맞이해요.',
+                badge: '야외·정원',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect x="8" y="28" width="32" height="10" rx="4" fill="#FF8FA3" stroke="#4A3525" stroke-width="2.4"/><circle cx="14" cy="20" r="5" fill="#FFD166" stroke="#4A3525" stroke-width="2"/><circle cx="34" cy="20" r="5" fill="#64DFDF" stroke="#4A3525" stroke-width="2"/><path d="M14 25V28M34 25V28" stroke="#52B788" stroke-width="3"/></svg>`
+            },
+            {
+                id: 'parasol_table',
+                category: 'outdoor',
+                name: '야외 파라솔 티테이블',
+                cost: 60,
+                desc: '손님들이 피자와 케이크를 나누어 먹을 수 있는 야외 테라스 자리를 열어요.',
+                badge: '야외·정원',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><path d="M8 20C8 12 40 12 40 20H8Z" fill="#FF8C42" stroke="#4A3525" stroke-width="2.4"/><line x1="24" y1="20" x2="24" y2="38" stroke="#4A3525" stroke-width="2.6"/><rect x="14" y="29" width="20" height="4" rx="2" fill="#FFD166" stroke="#4A3525" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'strawberry_garden',
+                category: 'outdoor',
+                name: '달콤 딸기 텃밭',
+                cost: 85,
+                desc: '케이크 위에 올릴 빨간 딸기를 직접 키우는 아기자기한 텃밭이에요.',
+                badge: '야외·정원',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect x="8" y="26" width="32" height="12" rx="4" fill="#8D5524" stroke="#4A3525" stroke-width="2.2"/><circle cx="16" cy="22" r="5" fill="#FF4D6D" stroke="#4A3525" stroke-width="2"/><circle cx="32" cy="22" r="5" fill="#FF4D6D" stroke="#4A3525" stroke-width="2"/><path d="M16 17L13 13M16 17L19 13M32 17L29 13M32 17L35 13" stroke="#52B788" stroke-width="2.4" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 'bunny_bear_guests',
+                category: 'outdoor',
+                name: '토끼 & 아기 곰 단골 손님 초대',
+                cost: 110,
+                desc: '달콤한 케이크 소문을 듣고 찾아온 하얀 토끼와 아기 곰돌이 친구들이에요!',
+                badge: '동물 친구들',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><ellipse cx="14" cy="13" rx="3" ry="7" fill="#FFF" stroke="#4A3525" stroke-width="2"/><ellipse cx="20" cy="13" rx="3" ry="7" fill="#FFF" stroke="#4A3525" stroke-width="2"/><circle cx="17" cy="23" r="8" fill="#FFF" stroke="#4A3525" stroke-width="2"/><circle cx="33" cy="24" r="8" fill="#BC8A5F" stroke="#4A3525" stroke-width="2"/><circle cx="27" cy="17" r="3" fill="#A97142" stroke="#4A3525" stroke-width="1.8"/><circle cx="39" cy="17" r="3" fill="#A97142" stroke="#4A3525" stroke-width="1.8"/></svg>`
+            },
+            {
+                id: 'delivery_scooter',
+                category: 'outdoor',
+                name: '붕붕 베이커리 배달 스쿠터',
+                cost: 195,
+                desc: '갓 구운 피자와 케이크를 마을 곳곳에 빠르게 배달하는 귀여운 스쿠터예요.',
+                badge: '야외·정원',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><circle cx="14" cy="34" r="5" fill="#4A3525"/><circle cx="34" cy="34" r="5" fill="#4A3525"/><path d="M12 32H34L30 22H22L18 27H12V32Z" fill="#FFD166" stroke="#4A3525" stroke-width="2.2" stroke-linejoin="round"/><rect x="11" y="19" width="9" height="8" rx="2" fill="#FF6B8B" stroke="#4A3525" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'fox_squirrel_guests',
+                category: 'outdoor',
+                name: '여우 & 다람쥐 미식가 친구들',
+                cost: 245,
+                desc: '크루아상과 호두 파이를 사랑하는 꼬마 여우와 다람쥐 단골 손님이 찾아와요!',
+                badge: '동물 친구들',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><polygon points="10,20 13,12 17,18" fill="#FF7B00" stroke="#4A3525" stroke-width="1.8"/><polygon points="21,18 25,12 27,20" fill="#FF7B00" stroke="#4A3525" stroke-width="1.8"/><circle cx="18" cy="24" r="8" fill="#FF8C42" stroke="#4A3525" stroke-width="2"/><circle cx="34" cy="25" r="7.5" fill="#DDA15E" stroke="#4A3525" stroke-width="2"/><circle cx="41" cy="29" r="5" fill="#B08968" stroke="#4A3525" stroke-width="1.8"/></svg>`
+            },
+
+            // --- 마을 랜드마크 ---
+            {
+                id: 'cupcake_sign',
+                category: 'landmark',
+                name: '빙글빙글 컵케이크 간판',
+                cost: 120,
+                desc: '멀리서도 한눈에 보이는 달콤한 대형 컵케이크 회전 간판을 세워요.',
+                badge: '마을 랜드마크',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect x="21" y="28" width="6" height="12" rx="2" fill="#8D5524" stroke="#4A3525" stroke-width="2"/><path d="M14 22H34L31 30H17L14 22Z" fill="#FFD166" stroke="#4A3525" stroke-width="2"/><path d="M12 22C12 14 36 14 36 22H12Z" fill="#FF8FA3" stroke="#4A3525" stroke-width="2"/><circle cx="24" cy="12" r="3.5" fill="#E63946"/></svg>`
+            },
+            {
+                id: 'windmill_mill',
+                category: 'landmark',
+                name: '고소한 풍차 방앗간',
+                cost: 210,
+                desc: '언덕 위에서 빙글빙글 날개를 돌리며 신선한 밀가루를 빻아 주는 풍차예요.',
+                badge: '마을 랜드마크',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><path d="M16 40L20 18H28L32 40H16Z" fill="#FFF3E0" stroke="#4A3525" stroke-width="2.2"/><path d="M18 18L24 10L30 18H18Z" fill="#FF8C42" stroke="#4A3525" stroke-width="2"/><line x1="12" y1="10" x2="36" y2="28" stroke="#4A3525" stroke-width="2.5" stroke-linecap="round"/><line x1="36" y1="10" x2="12" y2="28" stroke="#4A3525" stroke-width="2.5" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 'strawberry_fountain',
+                category: 'landmark',
+                name: '마을 중앙 딸기 분수대',
+                cost: 295,
+                desc: '마을 광장 중앙에 시원한 물줄기와 딸기 조각상이 빛나는 분수대를 세워요.',
+                badge: '마을 랜드마크',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><ellipse cx="24" cy="35" rx="16" ry="6" fill="#64DFDF" stroke="#4A3525" stroke-width="2.2"/><rect x="21" y="22" width="6" height="13" fill="#FFF" stroke="#4A3525" stroke-width="2"/><path d="M24 22C19 14 13 17 14 23M24 22C29 14 35 17 34 23" stroke="#00B4D8" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>`
+            },
+            {
+                id: 'bakery_balloon',
+                category: 'landmark',
+                name: '하늘을 나는 빵집 열기구',
+                cost: 375,
+                desc: '무지개빛 컵케이크 열기구가 베이커리 마을 하늘 위를 둥실둥실 날아다녀요!',
+                badge: '하늘 랜드마크',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><path d="M14 20C14 10 34 10 34 20C34 26 28 30 24 30C20 30 14 26 14 20Z" fill="#FF8FA3" stroke="#4A3525" stroke-width="2.2"/><rect x="20" y="34" width="8" height="6" rx="1.5" fill="#BC6C25" stroke="#4A3525" stroke-width="1.8"/><line x1="21" y1="30" x2="21" y2="34" stroke="#4A3525" stroke-width="1.5"/><line x1="27" y1="30" x2="27" y2="34" stroke="#4A3525" stroke-width="1.5"/></svg>`
+            },
+            {
+                id: 'star_observatory',
+                category: 'landmark',
+                name: '별빛 베이커리 미니 천문대',
+                cost: 420,
+                desc: '언덕 꼭대기에서 반짝이는 별자리를 관찰할 수 있는 돔 천문대를 지어요.',
+                badge: '마을 랜드마크',
+                iconSVG: `<svg viewBox="0 0 48 48" class="w-full h-full"><path d="M12 24A12 12 0 0 1 36 24V38H12V24Z" fill="#9D8DF1" stroke="#4A3525" stroke-width="2.2"/><line x1="30" y1="16" x2="40" y2="10" stroke="#FFD166" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="10" r="2.5" fill="#FFD166"/></svg>`
+            }
+        ];
+
+        const townState = {
+            points: 0,
+            ownedItems: [],
+            shopCategory: 'all',
+            timeOfDay: 'day',
+            dailyBonusClaimed: false,
+            speechText: ''
+        };
+
+        function loadTownState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (typeof parsed.points === 'number' && parsed.points >= 0) {
+                        townState.points = parsed.points;
+                    }
+                    if (Array.isArray(parsed.ownedItems)) {
+                        townState.ownedItems = parsed.ownedItems.filter(id => SHOP_CATALOG.some(item => item.id === id));
+                    }
+                    if (['day', 'sunset', 'night'].includes(parsed.timeOfDay)) {
+                        townState.timeOfDay = parsed.timeOfDay;
+                    }
+                    if (parsed.dailyBonusClaimed === true) {
+                        townState.dailyBonusClaimed = true;
+                    }
+                }
+            } catch (e) {}
+            updateWalletUI();
+            updateBonusButtonUI();
+            updateTimeOfDayButtons();
+        }
+
+        function saveTownState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    points: townState.points,
+                    ownedItems: townState.ownedItems,
+                    timeOfDay: townState.timeOfDay,
+                    dailyBonusClaimed: townState.dailyBonusClaimed
+                }));
+            } catch (e) {}
+        }
+
+        function addBakeryPoints(amount) {
+            if (amount <= 0) return;
+            townState.points += amount;
+            saveTownState();
+            updateWalletUI();
+        }
+
+        function claimDailyBonus() {
+            if (townState.dailyBonusClaimed) {
+                SFX.pop();
+                showShopToast('오늘의 시식 보너스(+50P)는 이미 받았어요! 분수 요리를 풀면 포인트를 계속 모을 수 있어요!', false);
+                return;
+            }
+            townState.dailyBonusClaimed = true;
+            addBakeryPoints(50);
+            saveTownState();
+            updateBonusButtonUI();
+            SFX.fanfare();
+            spawnCelebration(window.innerWidth * 0.5, window.innerHeight * 0.35, 36);
+            triggerBakerySpeech('환영 선물! 오늘의 시식 보너스 +50P가 도착했어요!');
+            showShopToast('축하해요! 오늘의 시식 보너스 +50P를 받았어요! 상점에서 첫 아이템을 꾸며보세요!', true);
+            renderShopItems();
+        }
+
+        function updateBonusButtonUI() {
+            const homeBtn = document.getElementById('btn-home-bonus');
+            const mapBtn = document.getElementById('btn-map-bonus');
+            const label = document.getElementById('bonus-btn-label');
+
+            if (townState.dailyBonusClaimed) {
+                if (homeBtn) {
+                    homeBtn.disabled = true;
+                    homeBtn.classList.add('opacity-60');
+                    homeBtn.querySelector('span').textContent = '시식 보너스 수령 완료';
+                }
+                if (mapBtn) {
+                    mapBtn.disabled = true;
+                    mapBtn.classList.add('opacity-60');
+                }
+                if (label) label.textContent = '시식 보너스 (+50P) 수령 완료';
+            } else {
+                if (homeBtn) {
+                    homeBtn.disabled = false;
+                    homeBtn.classList.remove('opacity-60');
+                    homeBtn.querySelector('span').textContent = '시식 보너스 +50P';
+                }
+                if (mapBtn) {
+                    mapBtn.disabled = false;
+                    mapBtn.classList.remove('opacity-60');
+                }
+                if (label) label.textContent = '오늘의 시식 보너스 (+50P) 받기';
+            }
+        }
+
+        function getBakeryTierInfo() {
+            const hasCrown = townState.ownedItems.includes('golden_crown_landmark');
+            const hasThird = townState.ownedItems.includes('rooftop_greenhouse');
+            const hasSecond = townState.ownedItems.includes('second_floor');
+            const hasFirst = townState.ownedItems.includes('first_cabin');
+
+            if (hasCrown) {
+                return { tier: 4, label: '4단계 · 황금 왕관 그랜드 파티세리 타운' };
+            }
+            if (hasThird) {
+                return { tier: 3, label: '3단계 · 루프탑 유리 온실 파티세리' };
+            }
+            if (hasSecond) {
+                return { tier: 2, label: '2단계 · 2층 벽돌 베이커리 카페' };
+            }
+            if (hasFirst) {
+                return { tier: 1, label: '1단계 · 작은 통나무 빵집 오두막' };
+            }
+            return { tier: 0, label: '0단계 · 푸른 초원 빵집 부지' };
+        }
+
+        function getAnimalGuestCount() {
+            let guests = 0;
+            if (townState.ownedItems.includes('bunny_bear_guests')) guests += 2;
+            if (townState.ownedItems.includes('fox_squirrel_guests')) guests += 2;
+            return guests;
+        }
+
+        function updateWalletUI() {
+            const ptsText = `${townState.points}P`;
+            const headerEl = document.getElementById('header-wallet-points');
+            const homeWalletEl = document.getElementById('home-wallet-text');
+            const mapWalletEl = document.getElementById('map-wallet-points');
+            if (headerEl) headerEl.textContent = ptsText;
+            if (homeWalletEl) homeWalletEl.textContent = ptsText;
+            if (mapWalletEl) mapWalletEl.textContent = ptsText;
+
+            const tierInfo = getBakeryTierInfo();
+            const ownedCount = townState.ownedItems.length;
+            const totalItems = SHOP_CATALOG.length;
+            const guests = getAnimalGuestCount();
+
+            const homeRankEl = document.getElementById('home-bakery-rank');
+            const homeOwnedEl = document.getElementById('home-owned-badge');
+            const mapRankEl = document.getElementById('map-rank-badge');
+            const mapProgEl = document.getElementById('map-progress-text');
+            const mapGuestsEl = document.getElementById('map-guests-badge');
+
+            if (homeRankEl) homeRankEl.textContent = tierInfo.label;
+            if (homeOwnedEl) homeOwnedEl.textContent = `확장 ${ownedCount}/${totalItems}`;
+            if (mapRankEl) mapRankEl.textContent = tierInfo.label;
+            if (mapProgEl) mapProgEl.textContent = `완성도 ${ownedCount} / ${totalItems}`;
+            if (mapGuestsEl) mapGuestsEl.textContent = `동물 손님 ${guests}팀 방문 중`;
+        }
+
+        /* =====================================================================
+           1. AUDIO SYSTEM (Web Audio API - No external files required)
+           ===================================================================== */
+        const SFX = (() => {
+            let ctx = null;
+            let muted = false;
+
+            function getCtx() {
+                if (!ctx && (window.AudioContext || window.webkitAudioContext)) {
+                    ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (ctx && ctx.state === 'suspended') {
+                    ctx.resume();
+                }
+                return ctx;
+            }
+
+            function playTone(freq, type = 'sine', duration = 0.15, delay = 0, gainVal = 0.14) {
+                if (muted) return;
+                try {
+                    const ac = getCtx();
+                    if (!ac) return;
+                    const osc = ac.createOscillator();
+                    const gain = ac.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, ac.currentTime + delay);
+                    gain.gain.setValueAtTime(gainVal, ac.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + delay + duration);
+                    osc.connect(gain);
+                    gain.connect(ac.destination);
+                    osc.start(ac.currentTime + delay);
+                    osc.stop(ac.currentTime + delay + duration);
+                } catch (e) {}
+            }
+
+            return {
+                click() { playTone(520, 'triangle', 0.08, 0, 0.12); },
+                pop() { playTone(660, 'sine', 0.11, 0, 0.13); },
+                correct() {
+                    playTone(523.25, 'triangle', 0.14, 0, 0.16);
+                    playTone(659.25, 'triangle', 0.14, 0.09, 0.16);
+                    playTone(783.99, 'triangle', 0.24, 0.18, 0.18);
+                },
+                wrong() {
+                    playTone(300, 'sawtooth', 0.16, 0, 0.11);
+                    playTone(240, 'sawtooth', 0.22, 0.12, 0.11);
+                },
+                fanfare() {
+                    const notes = [523.25, 659.25, 783.99, 1046.5];
+                    notes.forEach((n, idx) => playTone(n, 'triangle', 0.22, idx * 0.11, 0.17));
+                },
+                toggleMute() {
+                    muted = !muted;
+                    return muted;
+                }
+            };
+        })();
+
+        function toggleSound() {
+            const isMuted = SFX.toggleMute();
+            const iconEl = document.getElementById('sound-icon');
+            const textEl = document.getElementById('sound-text');
+            if (isMuted) {
+                iconEl.innerHTML = `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#E2E8F0" stroke="#64748B"/>
+                    <line x1="23" y1="9" x2="17" y2="15"/>
+                    <line x1="17" y1="9" x2="23" y2="15"/>
+                </svg>`;
+                textEl.textContent = '소리 꺼짐';
+            } else {
+                iconEl.innerHTML = `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#FF8C42" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#FFD166" stroke="#4A3525"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke="#4ECDC4"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke="#FF6B8B"/>
+                </svg>`;
+                textEl.textContent = '소리 켜짐';
+                SFX.click();
+            }
+        }
+
+        /* =====================================================================
+           2. PARTICLE CELEBRATION ENGINE
+           ===================================================================== */
+        const pCanvas = document.getElementById('particle-canvas');
+        const pCtx = pCanvas.getContext('2d');
+        let particles = [];
+
+        function resizeParticleCanvas() {
+            pCanvas.width = window.innerWidth;
+            pCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeParticleCanvas);
+        resizeParticleCanvas();
+
+        function spawnCelebration(x = window.innerWidth / 2, y = window.innerHeight * 0.42, count = 28) {
+            const colors = ['#FF6B8B', '#FFD166', '#4ECDC4', '#FF8C42', '#9D8DF1', '#52B788'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 3 + Math.random() * 6;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 3,
+                    size: 5 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12
+                });
+            }
+        }
+
+        function animateParticles() {
+            pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+            particles = particles.filter(p => p.alpha > 0.02);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.22;
+                p.alpha *= 0.96;
+                p.rot += p.vRot;
+
+                pCtx.save();
+                pCtx.translate(p.x, p.y);
+                pCtx.rotate((p.rot * Math.PI) / 180);
+                pCtx.globalAlpha = p.alpha;
+                pCtx.fillStyle = p.color;
+                pCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.7);
+                pCtx.restore();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        /* =====================================================================
+           3. FRACTION VISUAL RENDERERS & HELPERS
+           ===================================================================== */
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function fracHTML(num, den, sizeClass = 'text-2xl sm:text-3xl') {
+            return `<span class="fraction ${sizeClass}"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+        }
+
+        function renderPizzaSVG(den, activeSlices, interactive = false, theme = 'pizza') {
+            const cx = 110, cy = 110, r = 92;
+            const fillActive = theme === 'cake' ? '#FF8FA3' : '#FFD166';
+            const strokeColor = '#4A3525';
+            const baseCrust = theme === 'cake' ? '#FFE5EC' : '#F4A261';
+
+            let slicesMarkup = '';
+            if (den === 1) {
+                const isFilled = activeSlices.includes(0);
+                slicesMarkup = `
+                    <circle cx="${cx}" cy="${cy}" r="${r - 6}"
+                        fill="${isFilled ? fillActive : '#FFFDF7'}"
+                        stroke="${strokeColor}" stroke-width="2.5"
+                        ${interactive ? 'class="interactive-slice" data-slice="0"' : ''} />
+                `;
+            } else {
+                const step = (2 * Math.PI) / den;
+                for (let i = 0; i < den; i++) {
+                    const a1 = -Math.PI / 2 + i * step;
+                    const a2 = a1 + step;
+                    const ir = r - 6;
+                    const x1 = cx + ir * Math.cos(a1);
+                    const y1 = cy + ir * Math.sin(a1);
+                    const x2 = cx + ir * Math.cos(a2);
+                    const y2 = cy + ir * Math.sin(a2);
+                    const largeArc = step > Math.PI ? 1 : 0;
+                    const isFilled = activeSlices.includes(i);
+
+                    const midA = (a1 + a2) / 2;
+                    const px = cx + (ir * 0.56) * Math.cos(midA);
+                    const py = cy + (ir * 0.56) * Math.sin(midA);
+
+                    const topping = isFilled
+                        ? `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${den <= 6 ? 5.8 : 4.2}" fill="#E63946" pointer-events="none"/>`
+                        : '';
+
+                    slicesMarkup += `
+                        <g ${interactive ? `class="interactive-slice" data-slice="${i}"` : ''}>
+                            <path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${ir} ${ir} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z"
+                                  fill="${isFilled ? fillActive : '#FFFDF7'}"
+                                  stroke="${strokeColor}" stroke-width="2.4" stroke-linejoin="round"/>
+                            ${topping}
+                        </g>
+                    `;
+                }
+            }
+
+            return `
+                <svg viewBox="0 0 220 220" class="w-44 h-44 sm:w-52 sm:h-52 mx-auto drop-shadow">
+                    <circle cx="${cx}" cy="${cy}" r="${r}" fill="${baseCrust}" stroke="${strokeColor}" stroke-width="3"/>
+                    ${slicesMarkup}
+                </svg>
+            `;
+        }
+
+        function renderBarSVG(den, activeIndices, interactive = false, color = '#7B4B2A', compact = false) {
+            const w = 280;
+            const h = compact ? 44 : 56;
+            const pad = 6;
+            const innerW = w - pad * 2;
+            const cellW = innerW / den;
+
+            let cells = '';
+            for (let i = 0; i < den; i++) {
+                const x = pad + i * cellW;
+                const isFilled = activeIndices.includes(i);
+                cells += `
+                    <rect x="${x + 1.5}" y="${pad + 1.5}" width="${Math.max(4, cellW - 3)}" height="${h - pad * 2 - 3}" rx="5"
+                          fill="${isFilled ? color : '#F7EFE2'}"
+                          stroke="#4A3525" stroke-width="2"
+                          ${interactive ? `class="interactive-slice" data-slice="${i}"` : ''}/>
+                `;
+            }
+
+            return `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full ${compact ? 'max-w-[230px]' : 'max-w-[290px]'} h-auto mx-auto">
+                    <rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="10" fill="#D4A373" stroke="#4A3525" stroke-width="2.5"/>
+                    ${cells}
+                </svg>
+            `;
+        }
+
+        function renderWaffleGridSVG(den, activeIndices, interactive = false) {
+            const cols = Math.ceil(den / 2);
+            const w = 260;
+            const h = 112;
+            const pad = 8;
+            const cellW = (w - pad * 2) / cols;
+            const cellH = (h - pad * 2) / 2;
+
+            let cells = '';
+            for (let i = 0; i < den; i++) {
+                const row = Math.floor(i / cols);
+                const col = i % cols;
+                const x = pad + col * cellW;
+                const y = pad + row * cellH;
+                const isFilled = activeIndices.includes(i);
+                cells += `
+                    <rect x="${x + 2}" y="${y + 2}" width="${cellW - 4}" height="${cellH - 4}" rx="6"
+                          fill="${isFilled ? '#FFB703' : '#FFF9EB'}"
+                          stroke="#4A3525" stroke-width="2"
+                          ${interactive ? `class="interactive-slice" data-slice="${i}"` : ''}/>
+                `;
+            }
+
+            return `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-[270px] h-auto mx-auto">
+                    <rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="12" fill="#E09F3E" stroke="#4A3525" stroke-width="2.6"/>
+                    ${cells}
+                </svg>
+            `;
+        }
+
+        /* =====================================================================
+           4. GAME STATE & QUESTION COUNT CONTROLS
+           ===================================================================== */
+        const state = {
+            mode: 'visual',
+            totalQuestions: 10,
+            currentIndex: 0,
+            questions: [],
+            score: 0,
+            firstTryCorrect: 0,
+            combo: 0,
+            maxCombo: 0,
+            hasAttemptedCurrent: false,
+            wrongList: [],
+            selectedSlices: [],
+            memoryState: null
+        };
+
+        function updateCountDisplays(val) {
+            const inputEl = document.getElementById('custom-count-input');
+            const sliderEl = document.getElementById('count-slider');
+            const bannerEl = document.getElementById('selected-count-banner');
+            if (inputEl && document.activeElement !== inputEl) inputEl.value = val;
+            if (sliderEl) sliderEl.value = val;
+            if (bannerEl) bannerEl.textContent = `총 ${val}문제`;
+
+            document.querySelectorAll('.mode-count-pill').forEach(el => {
+                el.textContent = `${val}문제`;
+            });
+
+            document.querySelectorAll('.count-btn').forEach(btn => {
+                const c = parseInt(btn.dataset.count, 10);
+                if (c === val) {
+                    btn.className = 'count-btn px-3.5 py-1.5 rounded-xl font-jua text-sm sm:text-base transition bg-[#FF8C42] text-white shadow';
+                } else {
+                    btn.className = 'count-btn px-3.5 py-1.5 rounded-xl font-jua text-sm sm:text-base transition bg-white text-[#4A3525]';
+                }
+            });
+        }
+
+        function setQuestionCount(rawVal, silent = false) {
+            let val = parseInt(rawVal, 10);
+            if (isNaN(val)) val = 10;
+            val = Math.max(1, Math.min(50, val));
+            state.totalQuestions = val;
+            const inputEl = document.getElementById('custom-count-input');
+            if (inputEl) inputEl.value = val;
+            updateCountDisplays(val);
+            if (!silent) SFX.click();
+        }
+
+        function previewQuestionCount(rawVal) {
+            const val = parseInt(rawVal, 10);
+            if (!isNaN(val) && val >= 1 && val <= 50) {
+                state.totalQuestions = val;
+                updateCountDisplays(val);
+            }
+        }
+
+        function adjustQuestionCount(delta) {
+            setQuestionCount(state.totalQuestions + delta);
+        }
+
+        /* =====================================================================
+           5. QUESTION GENERATORS (4 MODES WITH RICH BANKS)
+           ===================================================================== */
+        function genVisualQuestion() {
+            const denPool = [2, 3, 4, 5, 6, 8, 9, 10, 12];
+            const den = denPool[randInt(0, denPool.length - 1)];
+            const num = randInt(1, den - 1);
+            const isInteractive = Math.random() < 0.48;
+            const shapes = ['pizza', 'cake', 'bar', 'waffle'];
+            let shape = shapes[randInt(0, shapes.length - 1)];
+            if (shape === 'waffle' && den % 2 !== 0) shape = 'bar';
+
+            const itemNames = {
+                pizza: '페퍼로니 피자',
+                cake: '딸기 생크림 케이크',
+                bar: '달콤한 판 초콜릿',
+                waffle: '바삭한 허니 와플'
+            };
+
+            if (isInteractive) {
+                return {
+                    type: 'visual-interactive',
+                    sig: `vi-${shape}-${num}/${den}`,
+                    shape,
+                    num,
+                    den,
+                    itemName: itemNames[shape],
+                    promptText: `손님이 주문한 ${itemNames[shape]} ${fracHTML(num, den, 'text-2xl sm:text-3xl')} 만큼 조각을 눌러 색칠해 주세요!`,
+                    explanation: `전체를 똑같이 <strong>${den}조각</strong>으로 나눈 것 중 <strong>${num}조각</strong>을 고르면 ${fracHTML(num, den, 'text-xl')}이 됩니다.`
+                };
+            } else {
+                const indices = shuffle([...Array(den).keys()]).slice(0, num);
+                const optionsSet = new Map();
+                optionsSet.set(`${num}/${den}`, { num, den });
+
+                if (den - num > 0 && den - num !== num) {
+                    optionsSet.set(`${den - num}/${den}`, { num: den - num, den });
+                }
+                while (optionsSet.size < 4) {
+                    const d = denPool[randInt(0, denPool.length - 1)];
+                    const n = randInt(1, d - 1);
+                    optionsSet.set(`${n}/${d}`, { num: n, den: d });
+                }
+
+                return {
+                    type: 'visual-mcq',
+                    sig: `vm-${shape}-${num}/${den}`,
+                    shape,
+                    num,
+                    den,
+                    indices,
+                    itemName: itemNames[shape],
+                    options: shuffle([...optionsSet.values()]),
+                    promptText: `색칠된 ${itemNames[shape]} 조각은 전체의 얼마일까요?`,
+                    explanation: `전체를 똑같이 <strong>${den}조각</strong>으로 나눈 것 중 <strong>${num}조각</strong>이 색칠되어 있으므로 ${fracHTML(num, den, 'text-xl')}이에요!`
+                };
+            }
+        }
+
+        const EQUIV_PAIRS = [
+            { bNum: 1, bDen: 2, mult: 2 },
+            { bNum: 1, bDen: 2, mult: 3 },
+            { bNum: 1, bDen: 2, mult: 4 },
+            { bNum: 1, bDen: 2, mult: 5 },
+            { bNum: 1, bDen: 3, mult: 2 },
+            { bNum: 1, bDen: 3, mult: 3 },
+            { bNum: 1, bDen: 3, mult: 4 },
+            { bNum: 2, bDen: 3, mult: 2 },
+            { bNum: 2, bDen: 3, mult: 3 },
+            { bNum: 2, bDen: 3, mult: 4 },
+            { bNum: 1, bDen: 4, mult: 2 },
+            { bNum: 1, bDen: 4, mult: 3 },
+            { bNum: 3, bDen: 4, mult: 2 },
+            { bNum: 3, bDen: 4, mult: 3 },
+            { bNum: 1, bDen: 5, mult: 2 },
+            { bNum: 2, bDen: 5, mult: 2 },
+            { bNum: 3, bDen: 5, mult: 2 },
+            { bNum: 4, bDen: 5, mult: 2 },
+            { bNum: 1, bDen: 6, mult: 2 },
+            { bNum: 5, bDen: 6, mult: 2 }
+        ];
+
+        function genEquivalentQuestion() {
+            if (Math.random() < 0.26) {
+                const chosen = shuffle(EQUIV_PAIRS).slice(0, 4);
+                const cards = [];
+                chosen.forEach((p, pairIdx) => {
+                    cards.push({ id: pairIdx * 2, pairId: pairIdx, num: p.bNum, den: p.bDen });
+                    cards.push({ id: pairIdx * 2 + 1, pairId: pairIdx, num: p.bNum * p.mult, den: p.bDen * p.mult });
+                });
+                return {
+                    type: 'equiv-memory',
+                    sig: `mem-${chosen.map(c => `${c.bNum}/${c.bDen}*${c.mult}`).join(',')}`,
+                    cards: shuffle(cards),
+                    promptText: '카드를 두 장씩 뒤집어 크기가 같은 분수 짝(4쌍)을 모두 찾아보세요!',
+                    explanation: '분모와 분자에 같은 수를 곱하거나 나누면 초콜릿의 실제 양(크기)이 똑같은 분수가 됩니다!'
+                };
+            }
+
+            const pair = EQUIV_PAIRS[randInt(0, EQUIV_PAIRS.length - 1)];
+            const reverse = Math.random() < 0.45;
+            const qNum = reverse ? pair.bNum * pair.mult : pair.bNum;
+            const qDen = reverse ? pair.bDen * pair.mult : pair.bDen;
+            const aNum = reverse ? pair.bNum : pair.bNum * pair.mult;
+            const aDen = reverse ? pair.bDen : pair.bDen * pair.mult;
+
+            const optionsMap = new Map();
+            optionsMap.set(`${aNum}/${aDen}`, { num: aNum, den: aDen });
+
+            const targetVal = qNum / qDen;
+            while (optionsMap.size < 4) {
+                const d = [2, 3, 4, 5, 6, 8, 9, 10, 12][randInt(0, 8)];
+                const n = randInt(1, d - 1);
+                if (Math.abs(n / d - targetVal) > 0.01) {
+                    optionsMap.set(`${n}/${d}`, { num: n, den: d });
+                }
+            }
+
+            return {
+                type: 'equiv-mcq',
+                sig: `eq-${qNum}/${qDen}->${aNum}/${aDen}`,
+                qNum, qDen, aNum, aDen,
+                options: shuffle([...optionsMap.values()]),
+                promptText: `${fracHTML(qNum, qDen, 'text-2xl sm:text-3xl')} 과 크기가 같은 분수는 무엇일까요?`,
+                explanation: reverse
+                    ? `${fracHTML(qNum, qDen, 'text-xl')}의 분모와 분자를 똑같이 <strong>${pair.mult}</strong>로 나누면 ${fracHTML(aNum, aDen, 'text-xl')}이 되어 크기가 같아요!`
+                    : `${fracHTML(qNum, qDen, 'text-xl')}의 분모와 분자에 똑같이 <strong>${pair.mult}</strong>를 곱하면 ${fracHTML(aNum, aDen, 'text-xl')}이 되어 크기가 같아요!`
+            };
+        }
+
+        function genCompareQuestion() {
+            const category = randInt(1, 5);
+            let lNum, lDen, rNum, rDen, tag, hintRule;
+
+            if (category === 1) {
+                const den = [3, 4, 5, 6, 7, 8, 9, 10, 12][randInt(0, 8)];
+                lNum = randInt(1, den - 1);
+                rNum = randInt(1, den - 1);
+                while (rNum === lNum) rNum = randInt(1, den - 1);
+                lDen = den; rDen = den;
+                tag = '분모가 같은 분수 비교';
+                hintRule = `분모가 <strong>${den}</strong>으로 같을 때는 <strong>분자(조각 수)</strong>가 큰 쪽이 더 커요!`;
+            } else if (category === 2) {
+                const unitDens = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12];
+                lDen = unitDens[randInt(0, unitDens.length - 1)];
+                rDen = unitDens[randInt(0, unitDens.length - 1)];
+                while (rDen === lDen) rDen = unitDens[randInt(0, unitDens.length - 1)];
+                lNum = 1; rNum = 1;
+                tag = '단위분수 (분자가 1인 분수) 비교';
+                hintRule = `분자가 <strong>1</strong>로 같을 때는 똑같이 나눈 조각 수(분모)가 <strong>작은 쪽</strong>이 한 조각의 크기가 더 커요!`;
+            } else if (category === 3) {
+                const num = randInt(2, 4);
+                const dens = [3, 4, 5, 6, 7, 8, 9, 10, 12].filter(d => d > num);
+                lDen = dens[randInt(0, dens.length - 1)];
+                rDen = dens[randInt(0, dens.length - 1)];
+                while (rDen === lDen) rDen = dens[randInt(0, dens.length - 1)];
+                lNum = num; rNum = num;
+                tag = '분자가 같은 분수 비교';
+                hintRule = `분자가 <strong>${num}</strong>으로 같을 때는 <strong>분모가 작을수록</strong> 한 조각이 더 크기 때문에 전체 크기가 더 커요!`;
+            } else if (category === 4) {
+                const eq = EQUIV_PAIRS[randInt(0, EQUIV_PAIRS.length - 1)];
+                const flip = Math.random() < 0.5;
+                lNum = flip ? eq.bNum * eq.mult : eq.bNum;
+                lDen = flip ? eq.bDen * eq.mult : eq.bDen;
+                rNum = flip ? eq.bNum : eq.bNum * eq.mult;
+                rDen = flip ? eq.bDen : eq.bDen * eq.mult;
+                tag = '크기가 같은 분수 찾기';
+                hintRule = `두 분수를 그림으로 나란히 놓아 보면 차지하는 크기가 <strong>똑같아요(=)</strong>!`;
+            } else {
+                const benchmarks = [
+                    { lN: 3, lD: 8, rN: 1, rD: 2, desc: '3/8은 절반(4/8)보다 작고, 1/2은 딱 절반이에요!' },
+                    { lN: 5, lD: 8, rN: 1, rD: 2, desc: '5/8은 절반(4/8)보다 1/8만큼 더 커요!' },
+                    { lN: 2, lD: 6, rN: 1, rD: 2, desc: '1/2은 3/6과 같으므로 2/6보다 커요!' },
+                    { lN: 4, lD: 6, rN: 1, rD: 2, desc: '4/6은 절반(3/6)보다 커요!' },
+                    { lN: 5, lD: 5, rN: 4, rD: 5, desc: '5/5는 피자 한 판 전체(1)와 같아요!' },
+                    { lN: 7, lD: 8, rN: 8, rD: 8, desc: '8/8은 피자 한 판 전체(1)이므로 7/8보다 커요!' },
+                    { lN: 3, lD: 4, rN: 2, rD: 4, desc: '3조각이 2조각보다 더 많아요!' },
+                    { lN: 1, lD: 2, rN: 3, rD: 6, desc: '1/2과 3/6은 둘 다 피자 딱 반 판으로 크기가 같아요!' }
+                ];
+                const b = benchmarks[randInt(0, benchmarks.length - 1)];
+                const swap = Math.random() < 0.5;
+                lNum = swap ? b.rN : b.lN;
+                lDen = swap ? b.rD : b.lD;
+                rNum = swap ? b.lN : b.rN;
+                rDen = swap ? b.lD : b.rD;
+                tag = '기준 분수(1/2, 1) 크기 비교';
+                hintRule = b.desc;
+            }
+
+            const lVal = lNum / lDen;
+            const rVal = rNum / rDen;
+            const answerOp = Math.abs(lVal - rVal) < 0.0001 ? '=' : (lVal > rVal ? '>' : '<');
+
+            return {
+                type: 'compare',
+                sig: `cmp-${lNum}/${lDen}-${rNum}/${rDen}`,
+                lNum, lDen, rNum, rDen,
+                answerOp,
+                tag,
+                hintRule,
+                promptText: '배고픈 악어가 더 큰 분수를 먹을 수 있게 입을 벌려 주세요!',
+                explanation: `${fracHTML(lNum, lDen, 'text-xl')} <strong>${answerOp}</strong> ${fracHTML(rNum, rDen, 'text-xl')} 입니다. ${hintRule}`
+            };
+        }
+
+        function genArithmeticQuestion() {
+            const den = [3, 4, 5, 6, 7, 8, 9, 10][randInt(0, 7)];
+            const isAdd = Math.random() < 0.55;
+
+            if (isAdd) {
+                const a = randInt(1, den - 2);
+                const b = randInt(1, den - a);
+                const ansNum = a + b;
+
+                const opts = new Map();
+                opts.set(`${ansNum}/${den}`, { num: ansNum, den, isWholeOne: false });
+                if (ansNum !== den && a + b <= den * 2) {
+                    opts.set(`${ansNum}/${den * 2}`, { num: ansNum, den: den * 2, isWholeOne: false });
+                }
+                while (opts.size < 4) {
+                    const n = randInt(1, den);
+                    opts.set(`${n}/${den}`, { num: n, den, isWholeOne: false });
+                }
+
+                return {
+                    type: 'arithmetic',
+                    sig: `add-${a}+${b}/${den}`,
+                    op: '+',
+                    isFromOne: false,
+                    aNum: a, aDen: den,
+                    bNum: b, bDen: den,
+                    ansNum, ansDen: den,
+                    options: shuffle([...opts.values()]),
+                    promptText: '두 초콜릿 조각을 합하면 전체의 얼마가 될까요?',
+                    explanation: `분모가 <strong>${den}</strong>으로 같을 때는 분모는 그대로 두고 분자끼리 더해요! (${a} + ${b} = ${ansNum} → ${fracHTML(ansNum, den, 'text-xl')})`
+                };
+            } else {
+                const isFromOne = Math.random() < 0.35;
+                const a = isFromOne ? den : randInt(2, den);
+                const b = randInt(1, a - 1);
+                const ansNum = a - b;
+
+                const opts = new Map();
+                opts.set(`${ansNum}/${den}`, { num: ansNum, den, isWholeOne: false });
+                while (opts.size < 4) {
+                    const n = randInt(1, den);
+                    opts.set(`${n}/${den}`, { num: n, den, isWholeOne: false });
+                }
+
+                return {
+                    type: 'arithmetic',
+                    sig: `sub-${isFromOne ? '1' : a}-${b}/${den}`,
+                    op: '-',
+                    isFromOne,
+                    aNum: a, aDen: den,
+                    bNum: b, bDen: den,
+                    ansNum, ansDen: den,
+                    options: shuffle([...opts.values()]),
+                    promptText: isFromOne
+                        ? `초콜릿 한 판 전체(1 = ${den}/${den})에서 ${fracHTML(b, den, 'text-2xl')} 만큼 먹으면 얼마가 남을까요?`
+                        : '초콜릿 조각에서 먹은 만큼 빼면 얼마가 남을까요?',
+                    explanation: isFromOne
+                        ? `자연수 <strong>1</strong>은 ${fracHTML(den, den, 'text-xl')}과 같으므로 ${den} - ${b} = ${ansNum} → ${fracHTML(ansNum, den, 'text-xl')}이 남아요!`
+                        : `분모가 <strong>${den}</strong>으로 같을 때는 분자끼리 빼요! (${a} - ${b} = ${ansNum} → ${fracHTML(ansNum, den, 'text-xl')})`
+                };
+            }
+        }
+
+        function buildQuestionSet(mode, total) {
+            const list = [];
+            const seen = new Set();
+            let guard = 0;
+
+            while (list.length < total && guard < 400) {
+                guard++;
+                let q;
+                if (mode === 'visual') q = genVisualQuestion();
+                else if (mode === 'equivalent') q = genEquivalentQuestion();
+                else if (mode === 'compare') q = genCompareQuestion();
+                else q = genArithmeticQuestion();
+
+                if (!seen.has(q.sig) || guard > 250) {
+                    seen.add(q.sig);
+                    list.push(q);
+                }
+            }
+            return list;
+        }
+
+        /* =====================================================================
+           6. SCREEN NAVIGATION & GAME FLOW
+           ===================================================================== */
+        function showScreen(screenId) {
+            ['screen-home', 'screen-game', 'screen-result', 'screen-map'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+            const target = document.getElementById(screenId);
+            if (target) target.classList.remove('hidden');
+        }
+
+        function goHome() {
+            SFX.click();
+            updateWalletUI();
+            updateBonusButtonUI();
+            showScreen('screen-home');
+        }
+
+        function openTownMap(scrollToShop = false) {
+            SFX.click();
+            updateWalletUI();
+            updateBonusButtonUI();
+            updateTimeOfDayButtons();
+            renderTownMapSVG();
+            renderShopItems();
+            showScreen('screen-map');
+            if (scrollToShop) {
+                setTimeout(() => {
+                    const shopEl = document.getElementById('point-shop-panel');
+                    if (shopEl) shopEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 120);
+            }
+        }
+
+        function toggleShopPanel() {
+            SFX.click();
+            const shopEl = document.getElementById('point-shop-panel');
+            if (shopEl) {
+                shopEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function startGame(mode) {
+            SFX.click();
+            state.mode = mode;
+            state.currentIndex = 0;
+            state.score = 0;
+            state.firstTryCorrect = 0;
+            state.combo = 0;
+            state.maxCombo = 0;
+            state.wrongList = [];
+            state.questions = buildQuestionSet(mode, state.totalQuestions);
+
+            const modeLabels = {
+                visual: '1단계 · 피자·케이크 조각',
+                equivalent: '2단계 · 크기가 같은 분수',
+                compare: '3단계 · 배고픈 악어 비교',
+                arithmetic: '4단계 · 분수 덧셈·뺄셈'
+            };
+            document.getElementById('badge-mode').textContent = modeLabels[mode] || '분수 요리';
+            document.getElementById('q-total').textContent = state.totalQuestions;
+
+            showScreen('screen-game');
+            renderCurrentQuestion();
+        }
+
+        function restartCurrentMode() {
+            startGame(state.mode);
+        }
+
+        function updateHUD() {
+            document.getElementById('q-current').textContent = state.currentIndex + 1;
+            document.getElementById('score-display').textContent = state.score;
+            const pct = Math.round(((state.currentIndex + 1) / state.totalQuestions) * 100);
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            const comboBadge = document.getElementById('combo-badge');
+            if (state.combo >= 2) {
+                comboBadge.classList.remove('hidden');
+                document.getElementById('combo-count').textContent = state.combo;
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        /* =====================================================================
+           7. QUESTION RENDERERS & INTERACTION HANDLERS
+           ===================================================================== */
+        function renderCurrentQuestion() {
+            state.hasAttemptedCurrent = false;
+            state.selectedSlices = [];
+            state.memoryState = null;
+
+            const fbBox = document.getElementById('feedback-box');
+            fbBox.classList.add('hidden');
+            document.getElementById('visual-hint-area').classList.add('hidden');
+
+            updateHUD();
+            const q = state.questions[state.currentIndex];
+            const body = document.getElementById('question-body');
+
+            if (q.type === 'visual-mcq') {
+                const visualSVG = q.shape === 'bar'
+                    ? renderBarSVG(q.den, q.indices, false, '#6F4E37')
+                    : q.shape === 'waffle'
+                    ? renderWaffleGridSVG(q.den, q.indices, false)
+                    : renderPizzaSVG(q.den, q.indices, false, q.shape);
+
+                body.innerHTML = `
+                    <div class="w-full text-center space-y-4 animate-pop">
+                        <h3 class="font-jua text-xl sm:text-3xl text-[#4A3525]">${q.promptText}</h3>
+                        <div class="py-2">${visualSVG}</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto pt-2">
+                            ${q.options.map(opt => `
+                                <button type="button" data-action="submitVisualMCQ" data-num="${opt.num}" data-den="${opt.den}"
+                                    class="option-btn btn-cute bg-[#FFF9EE] hover:bg-[#FFF0D6] border-3 border-[#FFD166] rounded-2xl py-3 px-4 font-jua text-[#4A3525]">
+                                    ${fracHTML(opt.num, opt.den, 'text-2xl sm:text-3xl')}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (q.type === 'visual-interactive') {
+                body.innerHTML = `
+                    <div class="w-full text-center space-y-4 animate-pop">
+                        <h3 class="font-jua text-xl sm:text-3xl text-[#4A3525]">${q.promptText}</h3>
+                        <div id="interactive-board" class="py-1"></div>
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <span class="bg-[#FFF5E4] border-2 border-[#EAD8BC] px-4 py-1.5 rounded-full font-jua text-base sm:text-lg text-[#4A3525]">
+                                현재 선택한 조각: <strong id="slice-counter" class="text-[#FF6B35]">0</strong> / ${q.den}조각
+                            </span>
+                            <button type="button" data-action="clearSlices" class="btn-cute bg-white border-2 border-[#EAD8BC] text-[#7A5C43] font-jua text-base px-4 py-1.5 rounded-xl">
+                                초기화
+                            </button>
+                        </div>
+                        <div class="pt-1">
+                            <button type="button" id="btn-submit-slices" data-action="submitSlices" class="btn-cute bg-[#FF8C42] text-white font-jua text-xl px-8 py-3 rounded-2xl inline-flex items-center gap-1.5">
+                                ${ICONS.checkSparkle}<span>완성! 손님께 드리기</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                refreshInteractiveBoard();
+            } else if (q.type === 'equiv-mcq') {
+                const baseIndices = [...Array(q.qNum).keys()];
+                body.innerHTML = `
+                    <div class="w-full text-center space-y-4 animate-pop">
+                        <h3 class="font-jua text-xl sm:text-3xl text-[#4A3525]">${q.promptText}</h3>
+                        <div class="bg-[#F0FBF9] border-2 border-[#A8E6CF] rounded-2xl p-4 max-w-md mx-auto space-y-2">
+                            <div class="text-xs font-bold text-[#2A7B6F]">기준 초콜릿 바 크기</div>
+                            ${renderBarSVG(q.qDen, baseIndices, false, '#2EC4B6')}
+                            <div class="font-jua text-2xl text-[#1D5B53]">${fracHTML(q.qNum, q.qDen, 'text-2xl')}</div>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto pt-2">
+                            ${q.options.map(opt => `
+                                <button type="button" data-action="submitEquivMCQ" data-num="${opt.num}" data-den="${opt.den}"
+                                    class="option-btn btn-cute bg-white hover:bg-[#F0FBF9] border-3 border-[#64DFDF] rounded-2xl py-3 px-4 font-jua text-[#4A3525]">
+                                    ${fracHTML(opt.num, opt.den, 'text-2xl sm:text-3xl')}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (q.type === 'equiv-memory') {
+                state.memoryState = {
+                    flipped: [],
+                    matchedPairs: new Set(),
+                    locked: false
+                };
+                body.innerHTML = `
+                    <div class="w-full text-center space-y-4 animate-pop">
+                        <div class="inline-block bg-[#2EC4B6] text-white font-jua text-xs sm:text-sm px-3 py-1 rounded-full">보너스 미니게임 · 카드 짝맞추기</div>
+                        <h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">${q.promptText}</h3>
+                        <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5 max-w-md mx-auto pt-1" id="memory-grid">
+                            ${q.cards.map((card, idx) => `
+                                <div data-action="flipCard" data-idx="${idx}" id="mcard-${idx}" class="memory-card h-24 sm:h-28 select-none">
+                                    <div class="memory-card-inner relative w-full h-full pointer-events-none">
+                                        <div class="memory-card-front absolute inset-0 bg-gradient-to-br from-[#4ECDC4] to-[#2EC4B6] border-3 border-[#1D5B53] rounded-2xl flex items-center justify-center shadow">
+                                            ${ICONS.cardBackStar}
+                                        </div>
+                                        <div class="memory-card-back absolute inset-0 bg-white border-3 border-[#FFD166] rounded-2xl flex items-center justify-center shadow font-jua text-[#4A3525]">
+                                            ${fracHTML(card.num, card.den, 'text-2xl sm:text-3xl')}
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (q.type === 'compare') {
+                body.innerHTML = `
+                    <div class="w-full text-center space-y-4 animate-pop">
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            <span class="bg-[#FFF0D6] text-[#F77F00] border border-[#FFD166] font-jua text-xs sm:text-sm px-3 py-1 rounded-full">${q.tag}</span>
+                            <button type="button" data-action="toggleCmpHint" id="btn-toggle-cmp-hint" class="btn-cute bg-[#FFFDF0] border-2 border-[#FFD166] text-[#4A3525] font-jua text-xs sm:text-sm px-3 py-1 rounded-full inline-flex items-center">
+                                ${ICONS.magnifier}<span>그림 힌트 보기</span>
+                            </button>
+                        </div>
+                        <h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">${q.promptText}</h3>
+
+                        <div class="flex items-center justify-center gap-3 sm:gap-6 py-2">
+                            <div class="bg-[#FFF9EE] border-3 border-[#FFD166] rounded-3xl px-5 py-4 min-w-[96px] sm:min-w-[120px] shadow-sm">
+                                ${fracHTML(q.lNum, q.lDen, 'text-4xl sm:text-5xl text-[#4A3525]')}
+                            </div>
+
+                            <div id="alligator-slot" class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-[#E6FAF7] border-3 border-dashed border-[#2EC4B6] flex items-center justify-center font-jua text-4xl sm:text-5xl text-[#2EC4B6]">
+                                ?
+                            </div>
+
+                            <div class="bg-[#FFF9EE] border-3 border-[#FFD166] rounded-3xl px-5 py-4 min-w-[96px] sm:min-w-[120px] shadow-sm">
+                                ${fracHTML(q.rNum, q.rDen, 'text-4xl sm:text-5xl text-[#4A3525]')}
+                            </div>
+                        </div>
+
+                        <div id="compare-live-hint" class="hidden bg-[#FFFDF5] border-2 border-[#FFD166] rounded-2xl p-3 max-w-lg mx-auto">
+                            <div class="grid grid-cols-2 gap-3 items-center">
+                                <div>
+                                    <div class="font-jua text-sm text-[#7A5C43] mb-1">왼쪽 (${q.lNum}/${q.lDen})</div>
+                                    ${renderPizzaSVG(q.lDen, [...Array(q.lNum).keys()], false, 'pizza')}
+                                </div>
+                                <div>
+                                    <div class="font-jua text-sm text-[#7A5C43] mb-1">오른쪽 (${q.rNum}/${q.rDen})</div>
+                                    ${renderPizzaSVG(q.rDen, [...Array(q.rNum).keys()], false, 'pizza')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-1">
+                            <button type="button" data-action="submitCompare" data-op=">" class="option-btn btn-cute bg-white hover:bg-[#FFF5E4] border-3 border-[#FF8C42] rounded-2xl py-3 px-2 font-jua text-[#4A3525] flex flex-col items-center">
+                                <span class="text-3xl sm:text-4xl text-[#FF6B35]">&gt;</span>
+                                <span class="text-xs text-[#7A5C43] mt-0.5">왼쪽이 커요</span>
+                            </button>
+                            <button type="button" data-action="submitCompare" data-op="=" class="option-btn btn-cute bg-white hover:bg-[#F0FBF9] border-3 border-[#4ECDC4] rounded-2xl py-3 px-2 font-jua text-[#4A3525] flex flex-col items-center">
+                                <span class="text-3xl sm:text-4xl text-[#2EC4B6]">=</span>
+                                <span class="text-xs text-[#7A5C43] mt-0.5">크기가 같아요</span>
+                            </button>
+                            <button type="button" data-action="submitCompare" data-op="<" class="option-btn btn-cute bg-white hover:bg-[#FFF5E4] border-3 border-[#FF8C42] rounded-2xl py-3 px-2 font-jua text-[#4A3525] flex flex-col items-center">
+                                <span class="text-3xl sm:text-4xl text-[#FF6B35]">&lt;</span>
+                                <span class="text-xs text-[#7A5C43] mt-0.5">오른쪽이 커요</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (q.type === 'arithmetic') {
+                const bar1 = renderBarSVG(q.aDen, [...Array(q.aNum).keys()], false, '#7B4B2A', true);
+                const bar2 = renderBarSVG(q.bDen, [...Array(q.bNum).keys()], false, q.op === '+' ? '#FF8C42' : '#FF6B8B', true);
+                const firstFracDisplay = q.isFromOne
+                    ? `<div class="flex flex-col items-center leading-tight"><span class="font-jua text-3xl sm:text-4xl text-[#4A3525]">1</span><span class="text-[11px] font-bold text-[#8C7058]">(${q.aDen}/${q.aDen})</span></div>`
+                    : fracHTML(q.aNum, q.aDen, 'text-3xl sm:text-4xl text-[#4A3525]');
+
+                body.innerHTML = `
+                    <div class="w-full text-center space-y-3 animate-pop">
+                        <h3 class="font-jua text-lg sm:text-2xl text-[#4A3525]">${q.promptText}</h3>
+
+                        <!-- Top Bar + Horizontal Equation Row + Bottom Bar -->
+                        <div class="bg-[#F6F5FF] border-3 border-[#D8D2FF] rounded-3xl p-4 sm:p-5 max-w-md mx-auto space-y-3 shadow-inner">
+                            <!-- Top Chocolate Bar -->
+                            <div class="bg-white/90 rounded-2xl px-3 py-2 border border-[#E5E0FF]">
+                                ${bar1}
+                            </div>
+
+                            <!-- Horizontal Equation Row: 3/4 + 1/4 = [ ? ] -->
+                            <div class="flex items-center justify-center gap-2.5 sm:gap-3.5 bg-white rounded-2xl py-2.5 px-3 border-2 border-[#E5E0FF] shadow-sm">
+                                <div class="shrink-0">${firstFracDisplay}</div>
+                                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#7B61FF] text-white font-jua text-2xl flex items-center justify-center shadow shrink-0">
+                                    ${q.op}
+                                </span>
+                                <div class="shrink-0">
+                                    ${fracHTML(q.bNum, q.bDen, 'text-3xl sm:text-4xl text-[#4A3525]')}
+                                </div>
+                                <span class="font-jua text-2xl sm:text-3xl text-[#7B61FF] shrink-0">=</span>
+                                <div id="arith-answer-slot" class="min-w-[64px] sm:min-w-[74px] h-14 px-2.5 rounded-2xl bg-[#F6F5FF] border-3 border-dashed border-[#9D8DF1] flex items-center justify-center font-jua text-2xl sm:text-3xl text-[#7B61FF] shrink-0">
+                                    ?
+                                </div>
+                            </div>
+
+                            <!-- Bottom Chocolate Bar -->
+                            <div class="bg-white/90 rounded-2xl px-3 py-2 border border-[#E5E0FF]">
+                                ${bar2}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-lg mx-auto pt-1">
+                            ${q.options.map(opt => `
+                                <button type="button" data-action="submitArithmetic" data-num="${opt.num}" data-den="${opt.den}"
+                                    class="option-btn btn-cute bg-white hover:bg-[#F4F3FF] border-3 border-[#9D8DF1] rounded-2xl py-2.5 px-4 font-jua text-[#4A3525]">
+                                    ${fracHTML(opt.num, opt.den, 'text-2xl sm:text-3xl')}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        /* --- Mode 1 Interactive Slice Helpers --- */
+        function refreshInteractiveBoard() {
+            const q = state.questions[state.currentIndex];
+            const board = document.getElementById('interactive-board');
+            const counter = document.getElementById('slice-counter');
+            if (!board || !q) return;
+
+            if (q.shape === 'bar') {
+                board.innerHTML = renderBarSVG(q.den, state.selectedSlices, true, '#6F4E37');
+            } else if (q.shape === 'waffle') {
+                board.innerHTML = renderWaffleGridSVG(q.den, state.selectedSlices, true);
+            } else {
+                board.innerHTML = renderPizzaSVG(q.den, state.selectedSlices, true, q.shape);
+            }
+            if (counter) counter.textContent = state.selectedSlices.length;
+        }
+
+        function toggleSlice(idx) {
+            const fbBox = document.getElementById('feedback-box');
+            if (fbBox && !fbBox.classList.contains('hidden') && document.getElementById('feedback-title').textContent.includes('정답')) {
+                return;
+            }
+            SFX.pop();
+            const pos = state.selectedSlices.indexOf(idx);
+            if (pos >= 0) state.selectedSlices.splice(pos, 1);
+            else state.selectedSlices.push(idx);
+            refreshInteractiveBoard();
+        }
+
+        function clearSelectedSlices() {
+            SFX.click();
+            state.selectedSlices = [];
+            refreshInteractiveBoard();
+        }
+
+        function submitInteractiveSlices() {
+            const q = state.questions[state.currentIndex];
+            const picked = state.selectedSlices.length;
+            if (picked === q.num) {
+                const subBtn = document.getElementById('btn-submit-slices');
+                if (subBtn) subBtn.disabled = true;
+                handleCorrectAnswer();
+            } else {
+                const hintHTML = `
+                    <p class="font-jua text-base text-[#4A3525] mb-2">현재 <strong>${picked}조각</strong>을 선택했어요! <strong>${q.num}조각</strong>이 되도록 다시 맞춰볼까요?</p>
+                `;
+                handleWrongAnswer(hintHTML);
+            }
+        }
+
+        function submitVisualMCQ(num, den, btnEl) {
+            const q = state.questions[state.currentIndex];
+            if (num === q.num && den === q.den) {
+                btnEl.classList.add('bg-[#E6FAF7]', 'border-[#2EC4B6]');
+                disableOptionButtons();
+                handleCorrectAnswer();
+            } else {
+                btnEl.classList.add('bg-[#FFF0F3]', 'border-[#FF4D6D]', 'animate-wiggle');
+                btnEl.disabled = true;
+                const hintHTML = `
+                    <p class="font-jua text-base text-[#4A3525]">전체 <strong>${q.den}칸</strong> 중 색칠된 칸 수를 다시 세어 보세요!</p>
+                `;
+                handleWrongAnswer(hintHTML);
+            }
+        }
+
+        /* --- Mode 2 Equivalent Helpers --- */
+        function submitEquivMCQ(num, den, btnEl) {
+            const q = state.questions[state.currentIndex];
+            if (Math.abs(num / den - q.aNum / q.aDen) < 0.0001) {
+                btnEl.classList.add('bg-[#E6FAF7]', 'border-[#2EC4B6]');
+                disableOptionButtons();
+                handleCorrectAnswer();
+            } else {
+                btnEl.classList.add('bg-[#FFF0F3]', 'border-[#FF4D6D]', 'animate-wiggle');
+                btnEl.disabled = true;
+                const hintHTML = `
+                    <div class="text-center space-y-1">
+                        <p class="font-jua text-sm text-[#4A3525]">선택한 ${fracHTML(num, den, 'text-lg')}의 크기와 비교해 보세요!</p>
+                        ${renderBarSVG(den, [...Array(num).keys()], false, '#FF6B8B', true)}
+                    </div>
+                `;
+                handleWrongAnswer(hintHTML);
+            }
+        }
+
+        function flipMemoryCard(idx) {
+            const q = state.questions[state.currentIndex];
+            const ms = state.memoryState;
+            if (!ms || ms.locked) return;
+            const card = q.cards[idx];
+            if (ms.matchedPairs.has(card.pairId) || ms.flipped.includes(idx)) return;
+
+            SFX.pop();
+            ms.flipped.push(idx);
+            document.getElementById(`mcard-${idx}`).classList.add('flipped');
+
+            if (ms.flipped.length === 2) {
+                ms.locked = true;
+                const [i1, i2] = ms.flipped;
+                const c1 = q.cards[i1];
+                const c2 = q.cards[i2];
+
+                if (c1.pairId === c2.pairId) {
+                    SFX.correct();
+                    ms.matchedPairs.add(c1.pairId);
+                    document.getElementById(`mcard-${i1}`).classList.add('matched');
+                    document.getElementById(`mcard-${i2}`).classList.add('matched');
+                    ms.flipped = [];
+                    ms.locked = false;
+
+                    if (ms.matchedPairs.size === 4) {
+                        setTimeout(() => handleCorrectAnswer(), 350);
+                    }
+                } else {
+                    state.hasAttemptedCurrent = true;
+                    setTimeout(() => {
+                        SFX.wrong();
+                        document.getElementById(`mcard-${i1}`).classList.remove('flipped');
+                        document.getElementById(`mcard-${i2}`).classList.remove('flipped');
+                        ms.flipped = [];
+                        ms.locked = false;
+                    }, 750);
+                }
+            }
+        }
+
+        /* --- Mode 3 Compare Helpers --- */
+        function toggleCompareVisualHint() {
+            SFX.click();
+            const box = document.getElementById('compare-live-hint');
+            const btn = document.getElementById('btn-toggle-cmp-hint');
+            if (!box) return;
+            const isHidden = box.classList.contains('hidden');
+            if (isHidden) {
+                box.classList.remove('hidden');
+                if (btn) btn.innerHTML = `${ICONS.magnifier}<span>그림 힌트 숨기기</span>`;
+            } else {
+                box.classList.add('hidden');
+                if (btn) btn.innerHTML = `${ICONS.magnifier}<span>그림 힌트 보기</span>`;
+            }
+        }
+
+        function submitCompare(decodedOp, btnEl) {
+            const q = state.questions[state.currentIndex];
+            const slot = document.getElementById('alligator-slot');
+            if (slot) slot.textContent = decodedOp;
+
+            if (decodedOp === q.answerOp) {
+                btnEl.classList.add('bg-[#E6FAF7]', 'border-[#2EC4B6]');
+                disableOptionButtons();
+                handleCorrectAnswer();
+            } else {
+                btnEl.classList.add('bg-[#FFF0F3]', 'border-[#FF4D6D]', 'animate-wiggle');
+                btnEl.disabled = true;
+                const hintHTML = `
+                    <div class="w-full max-w-md space-y-2 text-center">
+                        <p class="font-jua text-sm sm:text-base text-[#4A3525]">${q.hintRule}</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <div class="font-jua text-xs text-[#7A5C43]">${q.lNum}/${q.lDen}</div>
+                                ${renderBarSVG(q.lDen, [...Array(q.lNum).keys()], false, '#FF8C42', true)}
+                            </div>
+                            <div>
+                                <div class="font-jua text-xs text-[#7A5C43]">${q.rNum}/${q.rDen}</div>
+                                ${renderBarSVG(q.rDen, [...Array(q.rNum).keys()], false, '#4ECDC4', true)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                handleWrongAnswer(hintHTML);
+            }
+        }
+
+        /* --- Mode 4 Arithmetic Helpers --- */
+        function submitArithmetic(num, den, btnEl) {
+            const q = state.questions[state.currentIndex];
+            const slot = document.getElementById('arith-answer-slot');
+            if (slot) slot.innerHTML = fracHTML(num, den, 'text-2xl sm:text-3xl');
+
+            if (num === q.ansNum && den === q.ansDen) {
+                btnEl.classList.add('bg-[#E6FAF7]', 'border-[#2EC4B6]');
+                disableOptionButtons();
+                handleCorrectAnswer();
+            } else {
+                btnEl.classList.add('bg-[#FFF0F3]', 'border-[#FF4D6D]', 'animate-wiggle');
+                btnEl.disabled = true;
+                const hintHTML = `
+                    <p class="font-jua text-sm sm:text-base text-[#4A3525]">
+                        분모가 <strong>${q.aDen}</strong>으로 같을 때는 분모는 그대로 두고, 분자끼리 <strong>${q.aNum} ${q.op} ${q.bNum}</strong> 계산해 보세요!
+                    </p>
+                `;
+                handleWrongAnswer(hintHTML);
+            }
+        }
+
+        /* =====================================================================
+           8. ANSWER FEEDBACK, SCORING & REVIEW
+           ===================================================================== */
+        function disableOptionButtons() {
+            document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+        }
+
+        function handleCorrectAnswer() {
+            SFX.correct();
+            spawnCelebration();
+
+            const q = state.questions[state.currentIndex];
+            let earnedBakeryCoins = 0;
+            if (!state.hasAttemptedCurrent) {
+                state.firstTryCorrect++;
+                state.combo++;
+                if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+                const comboBonus = Math.min(state.combo - 1, 5) * 20;
+                state.score += 100 + comboBonus;
+                earnedBakeryCoins = 10 + Math.min(state.combo - 1, 5) * 2;
+            } else {
+                state.score += 50;
+                earnedBakeryCoins = 5;
+            }
+            addBakeryPoints(earnedBakeryCoins);
+            updateHUD();
+
+            const fbBox = document.getElementById('feedback-box');
+            fbBox.classList.remove('hidden');
+            fbBox.className = 'mt-5 rounded-2xl p-4 sm:p-5 border-3 bg-[#E6FAF7] border-[#2EC4B6] text-[#1D5B53] animate-pop';
+            document.getElementById('feedback-emoji').innerHTML = state.combo >= 3 ? ICONS.comboCrown : ICONS.happyChef;
+            document.getElementById('feedback-title').innerHTML = state.combo >= 3
+                ? `와우! ${state.combo}연속 정답! <span class="inline-flex items-center bg-white/90 text-[#D97706] text-sm sm:text-base px-2.5 py-0.5 rounded-full border border-[#FFD166] ml-1">+${earnedBakeryCoins}P 획득!</span>`
+                : `정답이에요! 참 잘했어요! <span class="inline-flex items-center bg-white/90 text-[#D97706] text-sm sm:text-base px-2.5 py-0.5 rounded-full border border-[#FFD166] ml-1">+${earnedBakeryCoins}P 획득!</span>`;
+            document.getElementById('feedback-desc').innerHTML = q.explanation;
+
+            const isLast = state.currentIndex >= state.totalQuestions - 1;
+            document.getElementById('feedback-actions').innerHTML = `
+                <button type="button" data-action="nextQuestion" class="btn-cute bg-[#2EC4B6] text-white font-jua text-lg sm:text-xl px-6 py-3 rounded-2xl w-full sm:w-auto inline-flex items-center justify-center">
+                    ${isLast ? `${ICONS.trophy}<span>결과 보러 가기</span>` : `<span>다음 문제</span>${ICONS.arrowRight}`}
+                </button>
+            `;
+            document.getElementById('visual-hint-area').classList.add('hidden');
+        }
+
+        function handleWrongAnswer(visualHintHTML = '') {
+            SFX.wrong();
+            const q = state.questions[state.currentIndex];
+            if (!state.hasAttemptedCurrent) {
+                state.hasAttemptedCurrent = true;
+                state.combo = 0;
+                state.wrongList.push(q);
+                updateHUD();
+            }
+
+            const fbBox = document.getElementById('feedback-box');
+            fbBox.classList.remove('hidden');
+            fbBox.className = 'mt-5 rounded-2xl p-4 sm:p-5 border-3 bg-[#FFF4E6] border-[#FFA94D] text-[#7C3AED] animate-pop';
+            document.getElementById('feedback-emoji').innerHTML = ICONS.thinkingChef;
+            document.getElementById('feedback-title').innerHTML = `<span class="text-[#D9480F]">아쉬워요! 다시 한 번 생각해 볼까요?</span>`;
+            document.getElementById('feedback-desc').innerHTML = `<span class="text-[#5C4332]">아래 그림 힌트를 살펴보고 다시 골라 보세요!</span>`;
+
+            document.getElementById('feedback-actions').innerHTML = `
+                <button type="button" data-action="dismissWrongHint" class="btn-cute bg-[#FF8C42] text-white font-jua text-base sm:text-lg px-5 py-2.5 rounded-2xl w-full sm:w-auto inline-flex items-center justify-center">
+                    ${ICONS.retryIcon}<span>다시 도전하기</span>
+                </button>
+            `;
+
+            const hintArea = document.getElementById('visual-hint-area');
+            if (visualHintHTML) {
+                hintArea.innerHTML = visualHintHTML;
+                hintArea.classList.remove('hidden');
+            } else {
+                hintArea.classList.add('hidden');
+            }
+        }
+
+        function dismissWrongHint() {
+            SFX.click();
+            document.getElementById('feedback-box').classList.add('hidden');
+        }
+
+        function nextQuestion() {
+            SFX.click();
+            if (state.currentIndex < state.totalQuestions - 1) {
+                state.currentIndex++;
+                renderCurrentQuestion();
+            } else {
+                finishGame();
+            }
+        }
+
+        function finishGame() {
+            SFX.fanfare();
+            spawnCelebration(window.innerWidth * 0.3, window.innerHeight * 0.4, 40);
+            spawnCelebration(window.innerWidth * 0.7, window.innerHeight * 0.4, 40);
+
+            const accuracy = Math.round((state.firstTryCorrect / state.totalQuestions) * 100);
+            const clearBonusPoints = Math.max(10, Math.round(accuracy / 5));
+            addBakeryPoints(clearBonusPoints);
+
+            document.getElementById('res-score').textContent = `${state.score}점 (+${clearBonusPoints}P)`;
+            document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('res-combo').textContent = `${state.maxCombo}연속`;
+
+            let stars = 1;
+            let headline = '끝까지 포기하지 않고 해냈어요! 멋져요!';
+            if (accuracy >= 90) {
+                stars = 3;
+                headline = '완벽해요! 전설의 수석 분수 파티시에!';
+            } else if (accuracy >= 65) {
+                stars = 2;
+                headline = '정말 잘했어요! 실력이 쑥쑥 자라고 있어요!';
+            }
+
+            const starsEl = document.getElementById('result-stars');
+            starsEl.innerHTML = [1, 2, 3].map(i => i <= stars ? ICONS.starGold : ICONS.starGray).join('');
+            document.getElementById('result-headline').textContent = headline;
+
+            const revSec = document.getElementById('review-section');
+            const revList = document.getElementById('review-list');
+            if (state.wrongList.length > 0) {
+                revSec.classList.remove('hidden');
+                revList.innerHTML = state.wrongList.map((wq, idx) => `
+                    <div class="bg-[#FFF9EE] border-2 border-[#FFD166] rounded-2xl p-3.5 text-left">
+                        <div class="font-jua text-base text-[#FF6B35] mb-1">복습 ${idx + 1}. ${wq.promptText}</div>
+                        <div class="text-sm text-[#4A3525]">${wq.explanation}</div>
+                    </div>
+                `).join('');
+            } else {
+                revSec.classList.add('hidden');
+            }
+
+            showScreen('screen-result');
+        }
+
+        /* =====================================================================
+           9. RICH BAKERY TOWN MAP SVG RENDERER (DAY/SUNSET/NIGHT + 18 ITEMS + ANIMAL GUESTS)
+           ===================================================================== */
+        const CUSTOMER_GREETINGS = [
+            '갓 구운 피자 냄새가 온 마을에 가득해요!',
+            '1/4 조각 딸기 케이크 하나 포장해 주세요!',
+            '우리 분수 베이커리 마을이 점점 더 멋져져요!',
+            '달콤한 판 초콜릿이랑 허니 와플 최고예요!',
+            '마을 요소들을 눌러보며 숨은 이야기를 찾아보세요!'
+        ];
+
+        function triggerBakerySpeech(customMsg = null) {
+            SFX.pop();
+            const msg = customMsg || CUSTOMER_GREETINGS[randInt(0, CUSTOMER_GREETINGS.length - 1)];
+            townState.speechText = msg;
+            renderTownMapSVG();
+            setTimeout(() => {
+                if (townState.speechText === msg) {
+                    townState.speechText = '';
+                    renderTownMapSVG();
+                }
+            }, 2600);
+        }
+
+        function setTimeOfDay(tod) {
+            if (!['day', 'sunset', 'night'].includes(tod)) return;
+            SFX.click();
+            townState.timeOfDay = tod;
+            saveTownState();
+            updateTimeOfDayButtons();
+            renderTownMapSVG();
+        }
+
+        function updateTimeOfDayButtons() {
+            document.querySelectorAll('.tod-btn').forEach(btn => {
+                if (btn.dataset.time === townState.timeOfDay) {
+                    btn.className = 'tod-btn px-3 py-1 rounded-xl font-jua text-xs sm:text-sm bg-[#FF8C42] text-white shadow inline-flex items-center gap-1';
+                } else {
+                    btn.className = 'tod-btn px-3 py-1 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525] inline-flex items-center gap-1';
+                }
+            });
+        }
+
+        function renderTownMapSVG() {
+            const container = document.getElementById('bakery-map-svg-container');
+            if (!container) return;
+
+            const has = (id) => townState.ownedItems.includes(id);
+            const tierInfo = getBakeryTierInfo();
+            const tier = tierInfo.tier;
+            const tod = townState.timeOfDay;
+            const isNight = tod === 'night';
+            const isSunset = tod === 'sunset';
+
+            // Sky & Environment Palette by Time of Day
+            const skyTop = isNight ? '#1B263B' : isSunset ? '#FF9E6D' : '#BCE8FF';
+            const skyBottom = isNight ? '#415A77' : isSunset ? '#FFE0A3' : '#F2FBFF';
+            const hillFar = isNight ? '#3A6B5C' : isSunset ? '#8AC98C' : '#B7E4C7';
+            const hillNear = isNight ? '#2D5A4C' : isSunset ? '#6BBF79' : '#80ED99';
+            const meadowGround = isNight ? '#264E42' : isSunset ? '#7BD389' : '#95F2A6';
+            const windowGlow = isNight ? '#FFE66D' : isSunset ? '#FFF3B0' : '#FFFDF5';
+
+            // Main Building Dimensions (Starts at Tier 0 = Empty Lot!)
+            const bWidth = tier <= 1 ? 216 : tier === 2 ? 256 : 284;
+            const bLeft = 360 - bWidth / 2;
+            const bRight = 360 + bWidth / 2;
+            const groundY = 304;
+
+            const firstFloorH = tier >= 1 ? 92 : 0;
+            const secondFloorH = tier >= 2 ? 70 : 0;
+            const thirdFloorH = tier >= 3 ? 60 : 0;
+            const roofBaseY = groundY - firstFloorH - secondFloorH - thirdFloorH;
+
+            let svg = `<svg viewBox="0 0 720 430" class="w-full h-auto block select-none">
+                <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="${skyTop}"/>
+                        <stop offset="100%" stop-color="${skyBottom}"/>
+                    </linearGradient>
+                    <linearGradient id="streamGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#48CAE4"/>
+                        <stop offset="50%" stop-color="#90E0EF"/>
+                        <stop offset="100%" stop-color="#48CAE4"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- 1. Sky Background -->
+                <rect x="0" y="0" width="720" height="430" fill="url(#skyGrad)"/>
+            `;
+
+            // Stars for Night Mode or Warm Sun
+            if (isNight) {
+                const stars = [[65,38],[145,26],[225,52],[295,22],[430,30],[510,48],[580,24],[675,65],[92,92],[615,96]];
+                stars.forEach(([sx, sy], i) => {
+                    svg += `<circle cx="${sx}" cy="${sy}" r="${i % 2 === 0 ? 2.4 : 1.7}" fill="#FFF8EB" opacity="0.9"/>`;
+                });
+                svg += `
+                    <g class="map-clickable" data-speech="별빛이 반짝이는 밤에도 달콤한 꿈을 꾸며 빵집을 키워보아요!">
+                        <circle cx="635" cy="54" r="24" fill="#FFD166"/>
+                        <circle cx="645" cy="48" r="20" fill="${skyTop}"/>
+                    </g>
+                `;
+            } else {
+                svg += `
+                    <g class="map-clickable" data-speech="${isSunset ? '노을빛으로 물든 초원이 정말 포근해요!' : '햇살 가득한 푸른 초원! 포인트 상점에서 첫 빵집을 지어보아요!'}">
+                        <circle cx="638" cy="${isSunset ? 92 : 54}" r="28" fill="${isSunset ? '#FF7B00' : '#FFD166'}" stroke="#F4A261" stroke-width="3"/>
+                        <circle cx="638" cy="${isSunset ? 92 : 54}" r="20" fill="#FFE699"/>
+                    </g>
+                `;
+            }
+
+            // Soft Clouds
+            svg += `
+                <g fill="#FFFFFF" opacity="${isNight ? '0.25' : '0.9'}">
+                    <circle cx="95" cy="56" r="16"/><circle cx="116" cy="50" r="20"/><circle cx="138" cy="57" r="15"/>
+                    <rect x="95" y="56" width="43" height="16" rx="8"/>
+                    <circle cx="475" cy="46" r="14"/><circle cx="494" cy="41" r="18"/><circle cx="513" cy="47" r="13"/>
+                    <rect x="475" y="46" width="38" height="14" rx="7"/>
+                </g>
+            `;
+
+            // Item: Flying Bakery Hot Air Balloon in the Sky
+            if (has('bakery_balloon')) {
+                svg += `
+                    <g class="map-clickable" data-speech="두둥실! 컵케이크 열기구를 타고 베이커리 마을을 내려다보아요!" transform="translate(168, 86)">
+                        <path d="M8 28C8 4 56 4 56 28C56 42 42 50 32 50C22 50 8 42 8 28Z" fill="#FF8FA3" stroke="#4A3525" stroke-width="2.4"/>
+                        <path d="M20 28C20 6 44 6 44 28C44 42 38 50 32 50C26 50 20 42 20 28Z" fill="#FFD166"/>
+                        <path d="M8 28H56" stroke="#4A3525" stroke-width="2"/>
+                        <line x1="25" y1="50" x2="26" y2="60" stroke="#4A3525" stroke-width="1.8"/>
+                        <line x1="39" y1="50" x2="38" y2="60" stroke="#4A3525" stroke-width="1.8"/>
+                        <rect x="23" y="60" width="18" height="11" rx="3" fill="#BC6C25" stroke="#4A3525" stroke-width="2"/>
+                    </g>
+                `;
+            }
+
+            // 2. Open Grassy Hills & Empty Meadow Base
+            svg += `
+                <path d="M0 268 Q155 210 340 264 T720 254 L720 430 L0 430 Z" fill="${hillFar}"/>
+                <path d="M0 288 Q245 252 485 286 T720 278 L720 430 L0 430 Z" fill="${hillNear}"/>
+                <rect x="0" y="300" width="720" height="130" fill="${meadowGround}"/>
+                <line x1="0" y1="300" x2="720" y2="300" stroke="#52B788" stroke-width="2.5"/>
+
+                <!-- Tiny Wildflower Tufts in Empty Grass -->
+                <g opacity="0.85">
+                    <circle cx="92" cy="346" r="3" fill="#FFF"/><circle cx="98" cy="350" r="2.5" fill="#FFD166"/>
+                    <circle cx="615" cy="342" r="3" fill="#FFF"/><circle cx="622" cy="346" r="2.5" fill="#FF8FA3"/>
+                    <circle cx="170" cy="396" r="2.5" fill="#FFD166"/><circle cx="545" cy="398" r="2.5" fill="#FFF"/>
+                </g>
+            `;
+
+            // Item: Golden Wheat Field on Far Left Hill
+            if (has('wheat_field')) {
+                svg += `
+                    <g class="map-clickable" data-speech="황금빛 밀밭에서 신선한 밀가루를 수확해요!" transform="translate(18, 232)">
+                        <ellipse cx="48" cy="36" rx="44" ry="14" fill="#F4A261" opacity="0.85"/>
+                        <g stroke="#E9C46A" stroke-width="2.6" stroke-linecap="round">
+                            <line x1="20" y1="38" x2="18" y2="18"/><line x1="32" y1="36" x2="31" y2="15"/>
+                            <line x1="44" y1="35" x2="44" y2="13"/><line x1="56" y1="35" x2="57" y2="14"/>
+                            <line x1="68" y1="37" x2="70" y2="17"/><line x1="78" y1="39" x2="80" y2="20"/>
+                        </g>
+                    </g>
+                `;
+            }
+
+            // Item: Windmill Flour Mill on Left Hill
+            if (has('windmill_mill')) {
+                svg += `
+                    <g class="map-clickable" data-speech="빙글빙글 풍차 방앗간이 고소한 밀가루를 빻아 주고 있어요!" transform="translate(74, 154)">
+                        <path d="M18 96L26 32H46L54 96H18Z" fill="#FFF8EB" stroke="#4A3525" stroke-width="2.5"/>
+                        <path d="M22 32L36 14L50 32H22Z" fill="#FF6B35" stroke="#4A3525" stroke-width="2.4" stroke-linejoin="round"/>
+                        <rect x="31" y="72" width="10" height="24" rx="2" fill="#BC6C25" stroke="#4A3525" stroke-width="1.8"/>
+                        <g stroke="#4A3525" stroke-width="2.4">
+                            <line x1="10" y1="12" x2="62" y2="60"/>
+                            <line x1="62" y1="12" x2="10" y2="60"/>
+                            <rect x="11" y="13" width="14" height="8" rx="2" fill="#FFD166" transform="rotate(43 11 13)"/>
+                            <rect x="47" y="45" width="14" height="8" rx="2" fill="#FFD166" transform="rotate(43 47 45)"/>
+                            <rect x="48" y="13" width="14" height="8" rx="2" fill="#FFD166" transform="rotate(-43 62 12)"/>
+                            <rect x="11" y="46" width="14" height="8" rx="2" fill="#FFD166" transform="rotate(-43 24 46)"/>
+                        </g>
+                        <circle cx="36" cy="36" r="5" fill="#FF8C42" stroke="#4A3525" stroke-width="2"/>
+                    </g>
+                `;
+            }
+
+            // Item: Starlight Mini Observatory on Right Hill
+            if (has('star_observatory')) {
+                svg += `
+                    <g class="map-clickable" data-speech="망원경으로 밤하늘의 별자리와 달 토끼를 관찰해요!" transform="translate(572, 166)">
+                        <rect x="14" y="44" width="52" height="44" rx="4" fill="#F3F0FF" stroke="#4A3525" stroke-width="2.4"/>
+                        <path d="M12 44A28 28 0 0 1 68 44Z" fill="#9D8DF1" stroke="#4A3525" stroke-width="2.5"/>
+                        <line x1="54" y1="26" x2="74" y2="14" stroke="#FFD166" stroke-width="6" stroke-linecap="round"/>
+                        <circle cx="74" cy="14" r="3.5" fill="#FF6B8B"/>
+                        <rect x="33" y="64" width="14" height="24" rx="3" fill="#FFD166" stroke="#4A3525" stroke-width="2"/>
+                    </g>
+                `;
+            }
+
+            // Item: Stone Plaza & Sparkling Stream (Purchased in '마을 기초')
+            if (has('stone_plaza_stream')) {
+                svg += `
+                    <rect x="0" y="300" width="720" height="130" fill="#F6E8D2"/>
+                    <line x1="0" y1="300" x2="720" y2="300" stroke="#D4B895" stroke-width="3"/>
+                    <ellipse cx="360" cy="338" rx="250" ry="30" fill="#EFE0C6" stroke="#DEC7A4" stroke-width="2"/>
+                    <path d="M0 384 Q180 370 360 384 T720 380 L720 430 L0 430 Z" fill="url(#streamGrad)"/>
+                    <path d="M40 398 Q90 393 140 398 M240 406 Q300 401 360 406 M490 396 Q560 391 630 396" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/>
+                `;
+            }
+
+            // Item: Wooden Fences & Red Mailbox
+            if (has('wooden_fence_mailbox')) {
+                svg += `
+                    <g fill="#E6CCB2" stroke="#7F5539" stroke-width="1.8">
+                        <rect x="16" y="286" width="8" height="18" rx="2"/>
+                        <rect x="32" y="286" width="8" height="18" rx="2"/>
+                        <rect x="48" y="286" width="8" height="18" rx="2"/>
+                        <rect x="12" y="291" width="48" height="4" rx="1"/>
+                        <rect x="656" y="286" width="8" height="18" rx="2"/>
+                        <rect x="672" y="286" width="8" height="18" rx="2"/>
+                        <rect x="688" y="286" width="8" height="18" rx="2"/>
+                        <rect x="652" y="291" width="48" height="4" rx="1"/>
+                    </g>
+                    <g class="map-clickable" data-speech="딸깍! 우체통에 맛있는 피자 주문 엽서가 도착했어요!" transform="translate(245, 272)">
+                        <rect x="8" y="16" width="5" height="22" fill="#7F5539"/>
+                        <rect x="1" y="4" width="19" height="14" rx="5" fill="#FF4D6D" stroke="#4A3525" stroke-width="2"/>
+                        <rect x="4" y="8" width="13" height="3" rx="1.5" fill="#FFF"/>
+                    </g>
+                `;
+            }
+
+            // Item: Green Trees & Warm Street Lamps
+            if (has('street_lamps_trees')) {
+                svg += `
+                    <g transform="translate(46, 272)">
+                        <rect x="-5" y="0" width="10" height="28" rx="3" fill="#8D5524" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="0" cy="-10" r="20" fill="#52B788" stroke="#4A3525" stroke-width="2.2"/>
+                        <circle cx="-12" cy="-2" r="13" fill="#74C69D" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="12" cy="-2" r="13" fill="#40916C" stroke="#4A3525" stroke-width="2"/>
+                    </g>
+                    <g transform="translate(676, 272)">
+                        <rect x="-5" y="0" width="10" height="28" rx="3" fill="#8D5524" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="0" cy="-10" r="20" fill="#52B788" stroke="#4A3525" stroke-width="2.2"/>
+                        <circle cx="-12" cy="-2" r="13" fill="#74C69D" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="12" cy="-2" r="13" fill="#40916C" stroke="#4A3525" stroke-width="2"/>
+                    </g>
+                    <g class="map-clickable" data-speech="따뜻한 가로등 불빛이 베이커리 거리를 환하게 비춰줘요!" transform="translate(212, 246)">
+                        <rect x="-2.5" y="14" width="5" height="42" fill="#4A3525"/>
+                        <rect x="-7" y="52" width="14" height="5" rx="2" fill="#4A3525"/>
+                        <circle cx="0" cy="10" r="9" fill="${isNight || isSunset ? '#FFE66D' : '#FFFDF5'}" stroke="#4A3525" stroke-width="2.2"/>
+                        ${isNight || isSunset ? '<circle cx="0" cy="10" r="16" fill="#FFD166" opacity="0.35"/>' : ''}
+                    </g>
+                    <g class="map-clickable" data-speech="따뜻한 가로등 불빛이 베이커리 거리를 환하게 비춰줘요!" transform="translate(508, 246)">
+                        <rect x="-2.5" y="14" width="5" height="42" fill="#4A3525"/>
+                        <rect x="-7" y="52" width="14" height="5" rx="2" fill="#4A3525"/>
+                        <circle cx="0" cy="10" r="9" fill="${isNight || isSunset ? '#FFE66D' : '#FFFDF5'}" stroke="#4A3525" stroke-width="2.2"/>
+                        ${isNight || isSunset ? '<circle cx="0" cy="10" r="16" fill="#FFD166" opacity="0.35"/>' : ''}
+                    </g>
+                `;
+            }
+
+            // Item: Wooden Stream Bridge & Cute Duckling
+            if (has('stream_bridge')) {
+                svg += `
+                    <g class="map-clickable" data-speech="꽥꽥! 나무 다리 아래에서 노란 아기 오리가 헤엄치고 있어요!" transform="translate(310, 366)">
+                        <path d="M6 26 Q50 -4 94 26" fill="none" stroke="#8D5524" stroke-width="14" stroke-linecap="round"/>
+                        <path d="M6 26 Q50 -4 94 26" fill="none" stroke="#DDA15E" stroke-width="9" stroke-linecap="round"/>
+                        <path d="M10 16 Q50 -10 90 16" fill="none" stroke="#7F5539" stroke-width="3"/>
+                        <g transform="translate(115, 22)">
+                            <ellipse cx="10" cy="10" rx="9" ry="6" fill="#FFD166" stroke="#4A3525" stroke-width="1.8"/>
+                            <circle cx="16" cy="4" r="5" fill="#FFD166" stroke="#4A3525" stroke-width="1.8"/>
+                            <polygon points="21,4 26,6 21,7" fill="#FF6B35"/>
+                            <circle cx="17" cy="3" r="1.2" fill="#4A3525"/>
+                        </g>
+                    </g>
+                `;
+            }
+
+            // Item: Sweet Strawberry Garden Patch (Left Front)
+            if (has('strawberry_garden')) {
+                svg += `
+                    <g class="map-clickable" data-speech="딸기 텃밭에서 방금 딴 새콤달콤 빨간 딸기예요!" transform="translate(22, 312)">
+                        <rect x="0" y="18" width="92" height="32" rx="8" fill="#8D5524" stroke="#4A3525" stroke-width="2.4"/>
+                        <rect x="6" y="22" width="80" height="24" rx="5" fill="#6F4518"/>
+                        <g transform="translate(18, 22)">
+                            <circle cx="0" cy="0" r="7" fill="#FF4D6D" stroke="#4A3525" stroke-width="1.8"/>
+                            <path d="M-4 -7L0 -4L4 -7" stroke="#52B788" stroke-width="2.5" fill="none"/>
+                        </g>
+                        <g transform="translate(46, 20)">
+                            <circle cx="0" cy="0" r="7.5" fill="#FF4D6D" stroke="#4A3525" stroke-width="1.8"/>
+                            <path d="M-4 -7L0 -4L4 -7" stroke="#52B788" stroke-width="2.5" fill="none"/>
+                        </g>
+                        <g transform="translate(74, 22)">
+                            <circle cx="0" cy="0" r="7" fill="#FF4D6D" stroke="#4A3525" stroke-width="1.8"/>
+                            <path d="M-4 -7L0 -4L4 -7" stroke="#52B788" stroke-width="2.5" fill="none"/>
+                        </g>
+                    </g>
+                `;
+            }
+
+            // Item: Red Brick Wood-Fired Pizza Oven
+            if (has('wood_oven')) {
+                svg += `
+                    <g class="map-clickable" data-speech="참나무 장작 화덕에서 피자가 노릇노릇 익고 있어요!" transform="translate(124, 232)">
+                        <rect x="34" y="-16" width="13" height="30" rx="3" fill="#BC6C25" stroke="#4A3525" stroke-width="2.2"/>
+                        <circle cx="40" cy="-24" r="4.5" fill="#FFF" opacity="0.8"/>
+                        <circle cx="45" cy="-33" r="6.5" fill="#FFF" opacity="0.6"/>
+                        <path d="M6 70V36C6 12 72 12 72 36V70H6Z" fill="#E07A5F" stroke="#4A3525" stroke-width="2.6"/>
+                        <rect x="2" y="66" width="74" height="9" rx="4" fill="#D4A373" stroke="#4A3525" stroke-width="2.2"/>
+                        <path d="M22 66V44C22 35 56 35 56 44V66H22Z" fill="#3D2B1F" stroke="#4A3525" stroke-width="2.2"/>
+                        <path d="M39 42C33 50 35 60 39 63C43 60 45 50 39 42Z" fill="#FF8C42"/>
+                        <path d="M39 49C37 54 38 60 39 62C40 60 41 54 39 49Z" fill="#FFD166"/>
+                    </g>
+                `;
+            }
+
+            // Item: Spinning Cupcake Signpost
+            if (has('cupcake_sign')) {
+                svg += `
+                    <g class="map-clickable" data-speech="빙글빙글 컵케이크 간판을 보고 멀리서도 손님들이 찾아와요!" transform="translate(88, 226)">
+                        <rect x="17" y="42" width="8" height="34" rx="2" fill="#8D5524" stroke="#4A3525" stroke-width="2.2"/>
+                        <path d="M7 28H35L31 44H11L7 28Z" fill="#FFD166" stroke="#4A3525" stroke-width="2.2"/>
+                        <path d="M4 28C4 14 38 14 38 28H4Z" fill="#FF8FA3" stroke="#4A3525" stroke-width="2.2"/>
+                        <circle cx="21" cy="12" r="4.5" fill="#E63946" stroke="#4A3525" stroke-width="1.6"/>
+                    </g>
+                `;
+            }
+
+            // 4. Center Lot: Tier 0 = Empty Lot Sign & Picnic Mat | Tier 1~4 = Bakery Building!
+            if (tier === 0) {
+                svg += `
+                    <g class="map-clickable" data-speech="여기는 우리 베이커리가 들어설 자리예요! 상점에서 '1단계: 작은 통나무 빵집 오두막(30P)'을 지어보세요!" transform="translate(274, 246)">
+                        <!-- Dotted Lot Outline -->
+                        <rect x="0" y="34" width="172" height="30" rx="8" fill="rgba(255, 253, 240, 0.45)" stroke="#7F5539" stroke-width="2.2" stroke-dasharray="7 5"/>
+                        <!-- Cute Wooden Plot Signpost -->
+                        <rect x="44" y="16" width="7" height="32" rx="2" fill="#8D5524" stroke="#4A3525" stroke-width="2"/>
+                        <rect x="12" y="0" width="72" height="26" rx="6" fill="#FFFDF0" stroke="#4A3525" stroke-width="2.4"/>
+                        <text x="48" y="17" text-anchor="middle" font-family="Jua, sans-serif" font-size="12" fill="#FF6B35">빵집 건축 부지</text>
+                        <!-- Small Picnic Mat & Wooden Crate -->
+                        <rect x="96" y="40" width="58" height="16" rx="4" fill="#FFD166" stroke="#4A3525" stroke-width="2"/>
+                        <rect x="112" y="28" width="26" height="14" rx="3" fill="#DDA15E" stroke="#4A3525" stroke-width="2"/>
+                    </g>
+                `;
+            } else {
+                svg += `<g class="map-clickable" data-speech="어서 오세요! 달콤 짭짤 분수 베이커리입니다!">`;
+                svg += `
+                    <rect x="${bLeft}" y="${groundY - firstFloorH}" width="${bWidth}" height="${firstFloorH}" rx="6"
+                          fill="${tier >= 2 ? '#FFF3E0' : '#FFE8D6'}" stroke="#4A3525" stroke-width="3"/>
+                `;
+
+                // 2nd Floor
+                if (secondFloorH > 0) {
+                    const f2Y = groundY - firstFloorH - secondFloorH;
+                    svg += `
+                        <rect x="${bLeft + 8}" y="${f2Y}" width="${bWidth - 16}" height="${secondFloorH}" rx="4"
+                              fill="#FFE5EC" stroke="#4A3525" stroke-width="3"/>
+                        <rect x="${bLeft + 26}" y="${f2Y + 16}" width="34" height="32" rx="6" fill="${windowGlow}" stroke="#4A3525" stroke-width="2.4"/>
+                        <line x1="${bLeft + 43}" y1="${f2Y + 16}" x2="${bLeft + 43}" y2="${f2Y + 48}" stroke="#4A3525" stroke-width="2"/>
+                        <line x1="${bLeft + 26}" y1="${f2Y + 32}" x2="${bLeft + 60}" y2="${f2Y + 32}" stroke="#4A3525" stroke-width="2"/>
+
+                        <rect x="${bRight - 60}" y="${f2Y + 16}" width="34" height="32" rx="6" fill="${windowGlow}" stroke="#4A3525" stroke-width="2.4"/>
+                        <line x1="${bRight - 43}" y1="${f2Y + 16}" x2="${bRight - 43}" y2="${f2Y + 48}" stroke="#4A3525" stroke-width="2"/>
+                        <line x1="${bRight - 60}" y1="${f2Y + 32}" x2="${bRight - 26}" y2="${f2Y + 32}" stroke="#4A3525" stroke-width="2"/>
+
+                        <circle cx="360" cy="${f2Y + 32}" r="18" fill="#FFD166" stroke="#4A3525" stroke-width="2.4"/>
+                        <line x1="360" y1="${f2Y + 14}" x2="360" y2="${f2Y + 50}" stroke="#D97706" stroke-width="2"/>
+                        <line x1="342" y1="${f2Y + 32}" x2="378" y2="${f2Y + 32}" stroke="#D97706" stroke-width="2"/>
+                    `;
+                }
+
+                // Flower Balcony & Awning (Works on 1st or 2nd floor!)
+                if (has('second_balcony')) {
+                    const balY = secondFloorH > 0 ? (groundY - firstFloorH - 24) : (groundY - firstFloorH - 12);
+                    svg += `
+                        <rect x="${bLeft + 14}" y="${balY}" width="${bWidth - 28}" height="14" rx="4" fill="#FFFDF0" stroke="#4A3525" stroke-width="2.2"/>
+                        <line x1="${bLeft + 34}" y1="${balY}" x2="${bLeft + 34}" y2="${balY + 14}" stroke="#4A3525" stroke-width="2"/>
+                        <line x1="360" y1="${balY}" x2="360" y2="${balY + 14}" stroke="#4A3525" stroke-width="2"/>
+                        <line x1="${bRight - 34}" y1="${balY}" x2="${bRight - 34}" y2="${balY + 14}" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="${bLeft + 44}" cy="${balY - 2}" r="5" fill="#FF6B8B" stroke="#4A3525" stroke-width="1.5"/>
+                        <circle cx="360" cy="${balY - 2}" r="5" fill="#FFD166" stroke="#4A3525" stroke-width="1.5"/>
+                        <circle cx="${bRight - 44}" cy="${balY - 2}" r="5" fill="#4ECDC4" stroke="#4A3525" stroke-width="1.5"/>
+                    `;
+                }
+
+                // 3rd Floor Glass Greenhouse Terrace
+                if (thirdFloorH > 0) {
+                    const f3Y = roofBaseY;
+                    svg += `
+                        <rect x="${bLeft + 24}" y="${f3Y}" width="${bWidth - 48}" height="${thirdFloorH}" rx="8"
+                              fill="${isNight ? '#CBEFFF' : '#E0FBFC'}" stroke="#4A3525" stroke-width="2.8"/>
+                        <line x1="${bLeft + 74}" y1="${f3Y}" x2="${bLeft + 74}" y2="${f3Y + thirdFloorH}" stroke="#4ECDC4" stroke-width="2.4"/>
+                        <line x1="360" y1="${f3Y}" x2="360" y2="${f3Y + thirdFloorH}" stroke="#4ECDC4" stroke-width="2.4"/>
+                        <line x1="${bRight - 74}" y1="${f3Y}" x2="${bRight - 74}" y2="${f3Y + thirdFloorH}" stroke="#4ECDC4" stroke-width="2.4"/>
+                        <circle cx="${bLeft + 52}" cy="${f3Y + 38}" r="7" fill="#FF4D6D" stroke="#4A3525" stroke-width="1.8"/>
+                        <circle cx="360" cy="${f3Y + 38}" r="7" fill="#FF4D6D" stroke="#4A3525" stroke-width="1.8"/>
+                        <circle cx="${bRight - 52}" cy="${f3Y + 38}" r="7" fill="#FF4D6D" stroke="#4A3525" stroke-width="1.8"/>
+                    `;
+                }
+
+                // Roof & Signboard
+                const roofOverhang = 16;
+                const roofTopY = roofBaseY - 36;
+                svg += `
+                    <polygon points="${bLeft - roofOverhang},${roofBaseY + 4} 360,${roofTopY} ${bRight + roofOverhang},${roofBaseY + 4}"
+                             fill="${tier >= 3 ? '#FF6B8B' : '#FF8C42'}" stroke="#4A3525" stroke-width="3" stroke-linejoin="round"/>
+                    <rect x="294" y="${roofBaseY - 14}" width="132" height="24" rx="12" fill="#FFFDF0" stroke="#4A3525" stroke-width="2.4"/>
+                    <text x="360" y="${roofBaseY + 3}" text-anchor="middle" font-family="Jua, sans-serif" font-size="13" fill="#FF6B35">FRACTION BAKERY</text>
+                `;
+
+                // 4th Stage: Golden Crown Landmark on Roof Peak
+                if (has('golden_crown_landmark')) {
+                    const crownY = roofTopY - 38;
+                    svg += `
+                        <g transform="translate(324, ${crownY})">
+                            <path d="M4 34L10 10L24 22L36 4L48 22L62 10L68 34H4Z" fill="#FFD166" stroke="#4A3525" stroke-width="2.8" stroke-linejoin="round"/>
+                            <rect x="4" y="34" width="64" height="8" rx="3" fill="#FF8C42" stroke="#4A3525" stroke-width="2.4"/>
+                            <circle cx="36" cy="24" r="4" fill="#FF4D6D"/>
+                            <circle cx="20" cy="27" r="3" fill="#4ECDC4"/>
+                            <circle cx="52" cy="27" r="3" fill="#4ECDC4"/>
+                        </g>
+                    `;
+                }
+
+                // 1st Floor Door, Windows & Striped Awning
+                const doorW = 46;
+                const doorH = 60;
+                const doorX = 360 - doorW / 2;
+                const doorY = groundY - doorH;
+                svg += `
+                    <path d="M${doorX} ${groundY} V${doorY + 16} A23 16 0 0 1 ${doorX + doorW} ${doorY + 16} V${groundY} Z"
+                          fill="#FFD166" stroke="#4A3525" stroke-width="2.8"/>
+                    <circle cx="${doorX + doorW - 10}" cy="${doorY + 36}" r="3.5" fill="#4A3525"/>
+
+                    <rect x="${bLeft + 18}" y="${groundY - 62}" width="46" height="38" rx="8" fill="${windowGlow}" stroke="#4A3525" stroke-width="2.4"/>
+                    <circle cx="${bLeft + 41}" cy="${groundY - 43}" r="11" fill="#FFD166" stroke="#D97706" stroke-width="1.5"/>
+
+                    <rect x="${bRight - 64}" y="${groundY - 62}" width="46" height="38" rx="8" fill="${windowGlow}" stroke="#4A3525" stroke-width="2.4"/>
+                    <path d="M${bRight - 50} ${groundY - 34} L${bRight - 41} ${groundY - 51} L${bRight - 32} ${groundY - 34} Z" fill="#FF6B8B"/>
+
+                    <rect x="${bLeft - 6}" y="${groundY - firstFloorH + 4}" width="${bWidth + 12}" height="15" rx="6" fill="#FF6B8B" stroke="#4A3525" stroke-width="2.4"/>
+                `;
+                svg += `</g>`;
+            }
+
+            // Item: Flower Path & Welcome Mat
+            if (has('flower_mat')) {
+                svg += `
+                    <g class="map-clickable" data-speech="어서 오세요! 꽃향기 가득한 분수 베이커리입니다!">
+                        <rect x="328" y="305" width="64" height="15" rx="6" fill="#FF8FA3" stroke="#4A3525" stroke-width="2.2"/>
+                        <text x="360" y="316" text-anchor="middle" font-family="Jua, sans-serif" font-size="10" fill="#FFF">WELCOME</text>
+                        <rect x="304" y="292" width="16" height="14" rx="3" fill="#E07A5F" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="312" cy="286" r="6" fill="#FFD166" stroke="#4A3525" stroke-width="1.8"/>
+                        <rect x="400" y="292" width="16" height="14" rx="3" fill="#E07A5F" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="408" cy="286" r="6" fill="#64DFDF" stroke="#4A3525" stroke-width="1.8"/>
+                    </g>
+                `;
+            }
+
+            // Item: 2-Tier Cake Showcase
+            if (has('cake_showcase')) {
+                svg += `
+                    <g class="map-clickable" data-speech="달콤한 딸기 생크림 케이크가 방금 진열되었어요!" transform="translate(514, 254)">
+                        <rect x="0" y="0" width="48" height="48" rx="6" fill="#E0FBFC" stroke="#4A3525" stroke-width="2.4"/>
+                        <rect x="0" y="32" width="48" height="16" rx="4" fill="#F4A261" stroke="#4A3525" stroke-width="2.2"/>
+                        <line x1="4" y1="17" x2="44" y2="17" stroke="#4ECDC4" stroke-width="2"/>
+                        <circle cx="15" cy="11" r="4" fill="#FF4D6D"/>
+                        <circle cx="32" cy="11" r="4" fill="#FFD166"/>
+                        <path d="M14 29L24 20L34 29H14Z" fill="#FF8FA3" stroke="#4A3525" stroke-width="1.6"/>
+                    </g>
+                `;
+            }
+
+            // Item: Chocolate Fountain & Dessert Bar
+            if (has('choco_fountain')) {
+                svg += `
+                    <g class="map-clickable" data-speech="초콜릿 분수에서 달콤한 초코가 폭포처럼 흘러요!" transform="translate(570, 246)">
+                        <rect x="2" y="34" width="52" height="22" rx="6" fill="#FFE5EC" stroke="#4A3525" stroke-width="2.4"/>
+                        <ellipse cx="28" cy="34" rx="15" ry="5" fill="#7B4B2A" stroke="#4A3525" stroke-width="2"/>
+                        <ellipse cx="28" cy="24" rx="11" ry="4" fill="#9C6644" stroke="#4A3525" stroke-width="1.8"/>
+                        <ellipse cx="28" cy="15" rx="7" ry="3" fill="#B08968" stroke="#4A3525" stroke-width="1.8"/>
+                        <rect x="26" y="8" width="4" height="26" fill="#7B4B2A"/>
+                    </g>
+                `;
+            }
+
+            // Item: Outdoor Parasol Tea Table
+            if (has('parasol_table')) {
+                svg += `
+                    <g class="map-clickable" data-speech="야외 파라솔 아래에서 친구들과 피자 파티 중이에요!" transform="translate(132, 294)">
+                        <line x1="40" y1="12" x2="40" y2="62" stroke="#4A3525" stroke-width="3"/>
+                        <path d="M6 16C6 -2 74 -2 74 16H6Z" fill="#FF8C42" stroke="#4A3525" stroke-width="2.5"/>
+                        <path d="M22 16C22 2 58 2 58 16H22Z" fill="#FFD166"/>
+                        <rect x="16" y="40" width="48" height="7" rx="3.5" fill="#FFFDF0" stroke="#4A3525" stroke-width="2.2"/>
+                        <rect x="8" y="46" width="12" height="16" rx="3" fill="#FF6B8B" stroke="#4A3525" stroke-width="2"/>
+                        <rect x="60" y="46" width="12" height="16" rx="3" fill="#FF6B8B" stroke="#4A3525" stroke-width="2"/>
+                    </g>
+                `;
+            }
+
+            // Item: Town Center Strawberry Fountain
+            if (has('strawberry_fountain')) {
+                svg += `
+                    <g class="map-clickable" data-speech="딸기 분수대 물방울이 햇빛에 반짝반짝 빛나요!" transform="translate(230, 314)">
+                        <ellipse cx="32" cy="38" rx="30" ry="11" fill="#64DFDF" stroke="#4A3525" stroke-width="2.4"/>
+                        <ellipse cx="32" cy="36" rx="22" ry="7" fill="#CAF0F8"/>
+                        <rect x="27" y="18" width="10" height="18" rx="3" fill="#FFFDF0" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="32" cy="14" r="6" fill="#FF4D6D" stroke="#4A3525" stroke-width="1.8"/>
+                        <path d="M32 18C22 6 12 14 14 25M32 18C42 6 52 14 50 25" stroke="#00B4D8" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                    </g>
+                `;
+            }
+
+            // Item: Pizza Chef Wood-Oven Food Truck
+            if (has('pizza_truck')) {
+                svg += `
+                    <g class="map-clickable" data-speech="즉석 화덕 피자 트럭에서 고소한 치즈 피자를 굽고 있어요!" transform="translate(566, 304)">
+                        <rect x="4" y="8" width="66" height="38" rx="8" fill="#FFD166" stroke="#4A3525" stroke-width="2.5"/>
+                        <path d="M70 18H90L94 46H70V18Z" fill="#FF8C42" stroke="#4A3525" stroke-width="2.5"/>
+                        <rect x="14" y="16" width="44" height="16" rx="4" fill="#FFFDF5" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="22" cy="48" r="8" fill="#4A3525"/>
+                        <circle cx="22" cy="48" r="3.5" fill="#CBD5E1"/>
+                        <circle cx="78" cy="48" r="8" fill="#4A3525"/>
+                        <circle cx="78" cy="48" r="3.5" fill="#CBD5E1"/>
+                    </g>
+                `;
+            }
+
+            // Item: Bakery Delivery Scooter
+            if (has('delivery_scooter')) {
+                svg += `
+                    <g class="map-clickable" data-speech="부릉부릉! 분수 피자 신속 배달 출발합니다!" transform="translate(476, 326)">
+                        <circle cx="15" cy="34" r="8.5" fill="#4A3525"/>
+                        <circle cx="15" cy="34" r="3.8" fill="#CBD5E1"/>
+                        <circle cx="52" cy="34" r="8.5" fill="#4A3525"/>
+                        <circle cx="52" cy="34" r="3.8" fill="#CBD5E1"/>
+                        <path d="M11 30H54L46 13H34L26 22H11V30Z" fill="#FFD166" stroke="#4A3525" stroke-width="2.4" stroke-linejoin="round"/>
+                        <rect x="7" y="9" width="17" height="14" rx="4" fill="#FF6B8B" stroke="#4A3525" stroke-width="2"/>
+                        <line x1="45" y1="8" x2="50" y2="13" stroke="#4A3525" stroke-width="2.8" stroke-linecap="round"/>
+                    </g>
+                `;
+            }
+
+            // 5. Little Pastry Chef Mascot (Always present on the meadow)
+            svg += `
+                <g class="map-clickable" data-speech="${tier === 0 ? '푸른 초원 위에 우리만의 첫 빵집 오두막을 세워보아요!' : '분수 문제를 풀고 우리 베이커리 마을을 계속 확장해요!'}" transform="translate(414, 304)">
+                    <ellipse cx="18" cy="46" rx="12" ry="4" fill="rgba(74,53,37,0.2)"/>
+                    <rect x="9" y="25" width="18" height="19" rx="7" fill="#FFFFFF" stroke="#4A3525" stroke-width="2.2"/>
+                    <circle cx="18" cy="17" r="10.5" fill="#FFE0BD" stroke="#4A3525" stroke-width="2.2"/>
+                    <path d="M9 10C6 9 6 4 10 3C12 1 14 2 15 3C16 -1 20 -1 21 3C22 2 24 1 26 3C30 4 30 9 27 10H9Z" fill="#FFF" stroke="#4A3525" stroke-width="2"/>
+                    <circle cx="14" cy="16" r="1.6" fill="#4A3525"/>
+                    <circle cx="22" cy="16" r="1.6" fill="#4A3525"/>
+                    <path d="M15 20Q18 23 21 20" stroke="#E63946" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                </g>
+            `;
+
+            // Unlockable Animal Guests
+            if (has('bunny_bear_guests')) {
+                svg += `
+                    <g class="map-clickable" data-speech="깡총깡총! 당근 케이크 1/2 조각 먹으러 왔어요!" transform="translate(274, 316)">
+                        <rect x="7" y="20" width="14" height="15" rx="6" fill="#FF8FA3" stroke="#4A3525" stroke-width="2"/>
+                        <ellipse cx="10" cy="4" rx="3" ry="8" fill="#FFF" stroke="#4A3525" stroke-width="2"/>
+                        <ellipse cx="18" cy="4" rx="3" ry="8" fill="#FFF" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="14" cy="14" r="9" fill="#FFF" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="11" cy="13" r="1.4" fill="#4A3525"/>
+                        <circle cx="17" cy="13" r="1.4" fill="#4A3525"/>
+                        <circle cx="14" cy="16" r="1.5" fill="#FF6B8B"/>
+                    </g>
+                    <g class="map-clickable" data-speech="우와! 빵집이 넓어져서 친구들이랑 같이 놀러 왔어요!" transform="translate(194, 326)">
+                        <circle cx="7" cy="7" r="4" fill="#A97142" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="21" cy="7" r="4" fill="#A97142" stroke="#4A3525" stroke-width="2"/>
+                        <rect x="6" y="19" width="16" height="15" rx="6" fill="#4ECDC4" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="14" cy="13" r="9.5" fill="#BC8A5F" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="11" cy="12" r="1.4" fill="#4A3525"/>
+                        <circle cx="17" cy="12" r="1.4" fill="#4A3525"/>
+                        <ellipse cx="14" cy="15.5" rx="3" ry="2.2" fill="#FFF3E0"/>
+                    </g>
+                `;
+            }
+
+            if (has('fox_squirrel_guests')) {
+                svg += `
+                    <g class="map-clickable" data-speech="고소한 크루아상 냄새에 반해 단골 손님이 되었어요!" transform="translate(452, 328)">
+                        <polygon points="5,9 9,1 13,8" fill="#FF7B00" stroke="#4A3525" stroke-width="1.8"/>
+                        <polygon points="15,8 19,1 23,9" fill="#FF7B00" stroke="#4A3525" stroke-width="1.8"/>
+                        <rect x="6" y="19" width="16" height="15" rx="6" fill="#FFD166" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="14" cy="13" r="9" fill="#FF8C42" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="11" cy="12" r="1.4" fill="#4A3525"/>
+                        <circle cx="17" cy="12" r="1.4" fill="#4A3525"/>
+                    </g>
+                    <g class="map-clickable" data-speech="전설의 그랜드 베이커리 타운 최고예요!" transform="translate(626, 336)">
+                        <circle cx="24" cy="22" r="8" fill="#B08968" stroke="#4A3525" stroke-width="2"/>
+                        <rect x="6" y="18" width="14" height="14" rx="5" fill="#FF6B8B" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="13" cy="12" r="8.5" fill="#DDA15E" stroke="#4A3525" stroke-width="2"/>
+                        <circle cx="10" cy="11" r="1.3" fill="#4A3525"/>
+                        <circle cx="16" cy="11" r="1.3" fill="#4A3525"/>
+                    </g>
+                `;
+            }
+
+            // Speech Bubble Overlay
+            if (townState.speechText) {
+                svg += `
+                    <g class="animate-speech">
+                        <rect x="125" y="18" width="470" height="38" rx="19" fill="#FFFFFF" stroke="#FF8C42" stroke-width="3"/>
+                        <polygon points="352,56 368,56 360,66" fill="#FFFFFF" stroke="#FF8C42" stroke-width="2.5"/>
+                        <text x="360" y="42" text-anchor="middle" font-family="Jua, sans-serif" font-size="14" fill="#4A3525">${townState.speechText}</text>
+                    </g>
+                `;
+            }
+
+            svg += `</svg>`;
+            container.innerHTML = svg;
+        }
+
+        function setShopCategory(cat) {
+            SFX.click();
+            townState.shopCategory = cat;
+            document.querySelectorAll('.shop-tab-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-[#2EC4B6] text-white shadow';
+                } else {
+                    btn.className = 'shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]';
+                }
+            });
+            renderShopItems();
+        }
+
+        function renderShopItems() {
+            const grid = document.getElementById('shop-items-grid');
+            if (!grid) return;
+
+            const filtered = townState.shopCategory === 'all'
+                ? SHOP_CATALOG
+                : SHOP_CATALOG.filter(item => item.category === townState.shopCategory);
+
+            grid.innerHTML = filtered.map(item => {
+                const isOwned = townState.ownedItems.includes(item.id);
+                const canAfford = townState.points >= item.cost;
+
+                let btnHTML = '';
+                if (isOwned) {
+                    btnHTML = `
+                        <button type="button" disabled class="bg-[#E6FAF7] border-2 border-[#2EC4B6] text-[#1D5B53] font-jua text-sm sm:text-base px-4 py-2 rounded-2xl inline-flex items-center gap-1 cursor-default">
+                            ${ICONS.checkSparkle}<span>설치 완료</span>
+                        </button>
+                    `;
+                } else if (canAfford) {
+                    btnHTML = `
+                        <button type="button" data-action="buyShopItem" data-id="${item.id}" class="btn-cute bg-[#FF8C42] hover:bg-[#FF7B00] text-white font-jua text-sm sm:text-base px-4 py-2 rounded-2xl inline-flex items-center gap-1">
+                            ${ICONS.coinSmall}<span>${item.cost}P 구매</span>
+                        </button>
+                    `;
+                } else {
+                    btnHTML = `
+                        <button type="button" data-action="needMorePoints" data-cost="${item.cost}" class="btn-cute bg-[#F3E5CE] border-2 border-[#DEC7A4] text-[#8C7058] font-jua text-sm sm:text-base px-4 py-2 rounded-2xl inline-flex items-center gap-1">
+                            ${ICONS.coinSmall}<span>${item.cost}P (부족)</span>
+                        </button>
+                    `;
+                }
+
+                const badgeStyle = item.category === 'expand'
+                    ? 'bg-[#FFE3E8] text-[#D6336C]'
+                    : item.category === 'kitchen'
+                    ? 'bg-[#FFF0D6] text-[#D97706]'
+                    : item.category === 'landmark'
+                    ? 'bg-[#F3F0FF] text-[#6741D9]'
+                    : 'bg-[#E6FAF7] text-[#2A7B6F]';
+
+                return `
+                    <div class="rounded-3xl p-4 border-3 transition flex flex-col justify-between gap-3 ${isOwned ? 'bg-[#F4FBF9] border-[#A8E6CF]' : 'bg-[#FFFDF9] border-[#EAD8BC]'}">
+                        <div class="flex items-start gap-3.5 w-full">
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white border-2 border-[#EAD8BC] p-2 shrink-0 flex items-center justify-center shadow-inner">
+                                ${item.iconSVG}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap ${badgeStyle}">${item.badge}</span>
+                                </div>
+                                <h4 class="font-jua text-lg sm:text-xl text-[#4A3525] break-keep leading-snug">${item.name}</h4>
+                                <p class="text-xs sm:text-sm text-[#6E5340] leading-relaxed break-keep mt-1">${item.desc}</p>
+                            </div>
+                        </div>
+                        <div class="w-full flex justify-end pt-2 border-t border-dashed border-[#EAD8BC]">
+                            ${btnHTML}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showShopToast(text, isSuccess = true) {
+            const toast = document.getElementById('shop-toast');
+            if (!toast) return;
+            toast.textContent = text;
+            toast.className = isSuccess
+                ? 'rounded-2xl p-3 font-jua text-center text-base sm:text-lg animate-pop bg-[#E6FAF7] border-2 border-[#2EC4B6] text-[#1D5B53]'
+                : 'rounded-2xl p-3 font-jua text-center text-base sm:text-lg animate-pop bg-[#FFF4E6] border-2 border-[#FFA94D] text-[#B45309]';
+            toast.classList.remove('hidden');
+        }
+
+        function showNeedMorePoints(cost) {
+            SFX.wrong();
+            const need = cost - townState.points;
+            showShopToast(`포인트가 ${need}P 더 필요해요! 분수 요리를 풀고 별 포인트를 모아보아요!`, false);
+        }
+
+        function buyShopItem(itemId) {
+            const item = SHOP_CATALOG.find(i => i.id === itemId);
+            if (!item || townState.ownedItems.includes(item.id)) return;
+            if (townState.points < item.cost) {
+                showNeedMorePoints(item.cost);
+                return;
+            }
+
+            townState.points -= item.cost;
+            townState.ownedItems.push(item.id);
+            saveTownState();
+            updateWalletUI();
+
+            SFX.fanfare();
+            spawnCelebration(window.innerWidth * 0.5, window.innerHeight * 0.35, 45);
+            triggerBakerySpeech(`짜잔! '${item.name}'이(가) 베이커리 마을에 설치되었어요!`);
+            showShopToast(`축하해요! '${item.name}' 구매 완료! 위쪽 마을 맵을 확인해 보세요!`, true);
+            renderShopItems();
+
+            const mapBox = document.getElementById('bakery-map-svg-container');
+            if (mapBox) {
+                mapBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function confirmResetTown() {
+            SFX.click();
+            document.getElementById('reset-confirm-bar').classList.remove('hidden');
+        }
+
+        function cancelResetTown() {
+            SFX.click();
+            document.getElementById('reset-confirm-bar').classList.add('hidden');
+        }
+
+        function executeResetTown() {
+            SFX.pop();
+            townState.points = 0;
+            townState.ownedItems = [];
+            townState.dailyBonusClaimed = false;
+            townState.speechText = '새로운 분수 베이커리 마을이 시작되었어요!';
+            saveTownState();
+            updateWalletUI();
+            updateBonusButtonUI();
+            renderTownMapSVG();
+            renderShopItems();
+            document.getElementById('reset-confirm-bar').classList.add('hidden');
+            document.getElementById('shop-toast').classList.add('hidden');
+        }
+
+        /* =====================================================================
+           10. UNIFIED EVENT DELEGATION (100% RELIABLE CLICK & TOUCH HANDLING)
+           ===================================================================== */
+        document.addEventListener('click', (e) => {
+            // 1) Interactive Pizza/Cake/Bar/Waffle Slices
+            const sliceEl = e.target.closest('[data-slice]');
+            if (sliceEl) {
+                const idx = parseInt(sliceEl.getAttribute('data-slice'), 10);
+                if (!isNaN(idx)) toggleSlice(idx);
+                return;
+            }
+
+            // 2) Interactive SVG Map Elements
+            const mapObj = e.target.closest('.map-clickable');
+            if (mapObj) {
+                const msg = mapObj.getAttribute('data-speech') || null;
+                triggerBakerySpeech(msg);
+                return;
+            }
+
+            // 3) All Buttons & Interactive Cards with data-action
+            const actionEl = e.target.closest('[data-action]');
+            if (!actionEl) return;
+
+            const action = actionEl.getAttribute('data-action');
+            switch (action) {
+                case 'goHome':
+                    goHome();
+                    break;
+                case 'openTownMap':
+                    openTownMap(false);
+                    break;
+                case 'openTownShop':
+                    openTownMap(true);
+                    break;
+                case 'scrollShop':
+                    toggleShopPanel();
+                    break;
+                case 'toggleSound':
+                    toggleSound();
+                    break;
+                case 'claimDailyBonus':
+                    claimDailyBonus();
+                    break;
+                case 'decCount':
+                    adjustQuestionCount(-1);
+                    break;
+                case 'incCount':
+                    adjustQuestionCount(1);
+                    break;
+                case 'presetCount':
+                    setQuestionCount(actionEl.getAttribute('data-count'));
+                    break;
+                case 'startGame':
+                    startGame(actionEl.getAttribute('data-mode'));
+                    break;
+                case 'restartMode':
+                    restartCurrentMode();
+                    break;
+                case 'submitVisualMCQ':
+                    submitVisualMCQ(
+                        parseInt(actionEl.getAttribute('data-num'), 10),
+                        parseInt(actionEl.getAttribute('data-den'), 10),
+                        actionEl
+                    );
+                    break;
+                case 'clearSlices':
+                    clearSelectedSlices();
+                    break;
+                case 'submitSlices':
+                    submitInteractiveSlices();
+                    break;
+                case 'submitEquivMCQ':
+                    submitEquivMCQ(
+                        parseInt(actionEl.getAttribute('data-num'), 10),
+                        parseInt(actionEl.getAttribute('data-den'), 10),
+                        actionEl
+                    );
+                    break;
+                case 'flipCard':
+                    flipMemoryCard(parseInt(actionEl.getAttribute('data-idx'), 10));
+                    break;
+                case 'toggleCmpHint':
+                    toggleCompareVisualHint();
+                    break;
+                case 'submitCompare':
+                    submitCompare(actionEl.getAttribute('data-op'), actionEl);
+                    break;
+                case 'submitArithmetic':
+                    submitArithmetic(
+                        parseInt(actionEl.getAttribute('data-num'), 10),
+                        parseInt(actionEl.getAttribute('data-den'), 10),
+                        actionEl
+                    );
+                    break;
+                case 'nextQuestion':
+                    nextQuestion();
+                    break;
+                case 'dismissWrongHint':
+                    dismissWrongHint();
+                    break;
+                case 'setTimeOfDay':
+                    setTimeOfDay(actionEl.getAttribute('data-time'));
+                    break;
+                case 'shopCat':
+                    setShopCategory(actionEl.getAttribute('data-cat'));
+                    break;
+                case 'buyShopItem':
+                    buyShopItem(actionEl.getAttribute('data-id'));
+                    break;
+                case 'needMorePoints':
+                    showNeedMorePoints(parseInt(actionEl.getAttribute('data-cost'), 10));
+                    break;
+                case 'confirmReset':
+                    confirmResetTown();
+                    break;
+                case 'cancelReset':
+                    cancelResetTown();
+                    break;
+                case 'executeReset':
+                    executeResetTown();
+                    break;
+            }
+        });
+
+        // Initialize on Startup
+        window.addEventListener('DOMContentLoaded', () => {
+            loadTownState();
+            updateCountDisplays(state.totalQuestions);
+        });
+    </script>
+</body>
+</html>
