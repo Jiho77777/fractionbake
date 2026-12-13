@@ -2515,6 +2515,25 @@
                         <stop offset="50%" stop-color="#90E0EF"/>
                         <stop offset="100%" stop-color="#48CAE4"/>
                     </linearGradient>
+                    <linearGradient id="farHillGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="${isNight ? '#70998A' : isSunset ? '#B7D9A1' : '#D2E8C8'}"/>
+                        <stop offset="100%" stop-color="${hillFar}"/>
+                    </linearGradient>
+                    <linearGradient id="nearHillGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="${isNight ? '#51816D' : isSunset ? '#93D080' : '#A8E69A'}"/>
+                        <stop offset="100%" stop-color="${hillNear}"/>
+                    </linearGradient>
+                    <linearGradient id="meadowGrad" x1="0" y1="0" x2="0.2" y2="1">
+                        <stop offset="0%" stop-color="${isNight ? '#315D4C' : isSunset ? '#A4D879' : '#B6F29D'}"/>
+                        <stop offset="100%" stop-color="${meadowGround}"/>
+                    </linearGradient>
+                    <linearGradient id="bakeryPathGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#F5D9A7"/>
+                        <stop offset="100%" stop-color="#DDBB82"/>
+                    </linearGradient>
+                    <filter id="mapShadow" x="-25%" y="-25%" width="150%" height="160%">
+                        <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#31513A" flood-opacity="0.24"/>
+                    </filter>
                 </defs>
 
                 <!-- 1. Sky Background -->
@@ -2566,18 +2585,60 @@
                 `;
             }
 
-            // 2. Open Grassy Hills & Empty Meadow Base
+            // 2. Layered hills, orchards, and a winding path into the village
             svg += `
-                <path d="M0 268 Q155 210 340 264 T720 254 L720 430 L0 430 Z" fill="${hillFar}"/>
-                <path d="M0 288 Q245 252 485 286 T720 278 L720 430 L0 430 Z" fill="${hillNear}"/>
-                <rect x="0" y="300" width="720" height="130" fill="${meadowGround}"/>
-                <line x1="0" y1="300" x2="720" y2="300" stroke="#52B788" stroke-width="2.5"/>
+                <path d="M0 253C38 225 68 208 105 234C142 206 166 205 203 239C234 216 266 204 304 230C341 205 375 208 411 240C449 207 483 204 522 234C562 212 594 212 628 238C660 215 690 222 720 244V430H0Z" fill="${isNight ? '#456F66' : isSunset ? '#B3D29A' : '#D8E8CB'}" opacity="0.72"/>
+                <path d="M0 268 Q155 210 340 264 T720 254 L720 430 L0 430 Z" fill="url(#farHillGrad)"/>
+                <path d="M0 288 Q245 252 485 286 T720 278 L720 430 L0 430 Z" fill="url(#nearHillGrad)"/>
+                <path d="M0 300 Q168 286 330 301 T720 292 L720 430 L0 430 Z" fill="url(#meadowGrad)"/>
+                <path d="M0 300 Q168 286 330 301 T720 292" fill="none" stroke="${isNight ? '#76A98E' : '#6EBF7C'}" stroke-width="3" opacity="0.72"/>
 
-                <!-- Tiny Wildflower Tufts in Empty Grass -->
-                <g opacity="0.85">
-                    <circle cx="92" cy="346" r="3" fill="#FFF"/><circle cx="98" cy="350" r="2.5" fill="#FFD166"/>
-                    <circle cx="615" cy="342" r="3" fill="#FFF"/><circle cx="622" cy="346" r="2.5" fill="#FF8FA3"/>
-                    <circle cx="170" cy="396" r="2.5" fill="#FFD166"/><circle cx="545" cy="398" r="2.5" fill="#FFF"/>
+                <g opacity="0.42" fill="none" stroke="${isNight ? '#A6C7A8' : '#FFFFFF'}" stroke-width="2">
+                    <path d="M28 266Q95 244 164 260"/><path d="M536 263Q606 239 692 261"/>
+                    <path d="M178 283Q230 269 284 281"/><path d="M422 280Q470 267 518 279"/>
+                </g>
+
+                <g opacity="0.88">
+                    <path d="M28 294V270L47 254L67 270V294Z" fill="#FFF3D9" stroke="#7F694E" stroke-width="2"/>
+                    <path d="M22 272L47 249L73 272Z" fill="#D98663" stroke="#7F5539" stroke-width="2"/>
+                    <rect x="38" y="278" width="10" height="16" rx="5" fill="#B8794C"/><rect x="52" y="273" width="8" height="8" rx="4" fill="#FFF4C7"/>
+                    <path d="M642 295V271L661 255L681 271V295Z" fill="#E8F5E7" stroke="#718A68" stroke-width="2"/>
+                    <path d="M636 273L661 250L687 273Z" fill="#C8795D" stroke="#7F5539" stroke-width="2"/>
+                    <rect x="652" y="279" width="10" height="16" rx="5" fill="#A66B45"/><rect x="667" y="274" width="8" height="8" rx="4" fill="#FFF4C7"/>
+                </g>
+
+                <path d="M348 430C343 404 386 391 376 367C367 346 341 342 347 320C350 309 357 305 360 298" fill="none" stroke="#9A794F" stroke-width="68" stroke-linecap="round" opacity="0.34"/>
+                <path d="M348 430C343 404 386 391 376 367C367 346 341 342 347 320C350 309 357 305 360 298" fill="none" stroke="url(#bakeryPathGrad)" stroke-width="58" stroke-linecap="round"/>
+                <path d="M348 430C343 404 386 391 376 367C367 346 341 342 347 320C350 309 357 305 360 298" fill="none" stroke="#FFF3D6" stroke-width="2" stroke-dasharray="3 12" stroke-linecap="round" opacity="0.72"/>
+                <path d="M100 304C155 293 206 294 252 304M468 304C514 294 566 294 620 302" fill="none" stroke="#E7F2C9" stroke-width="2.5" stroke-linecap="round" opacity="0.58"/>
+
+                <g opacity="0.9">
+                    <g transform="translate(76 282)"><ellipse cx="0" cy="19" rx="20" ry="5" fill="#477B4F" opacity="0.25"/><path d="M-3 10V29H3V10Z" fill="#956540"/><circle cx="0" cy="0" r="17" fill="#5D9D61"/><circle cx="-11" cy="7" r="11" fill="#75B66C"/><circle cx="11" cy="7" r="12" fill="#4F8E58"/></g>
+                    <g transform="translate(614 282)"><ellipse cx="0" cy="19" rx="20" ry="5" fill="#477B4F" opacity="0.25"/><path d="M-3 10V29H3V10Z" fill="#956540"/><circle cx="0" cy="0" r="17" fill="#5D9D61"/><circle cx="-11" cy="7" r="11" fill="#75B66C"/><circle cx="11" cy="7" r="12" fill="#4F8E58"/></g>
+                </g>
+
+                <g opacity="0.9">
+                    <circle cx="92" cy="346" r="4" fill="#FFF"/><circle cx="98" cy="350" r="3" fill="#FFD166"/>
+                    <circle cx="615" cy="342" r="4" fill="#FFF"/><circle cx="622" cy="346" r="3" fill="#FF8FA3"/>
+                    <circle cx="170" cy="396" r="3" fill="#FFD166"/><circle cx="545" cy="398" r="3" fill="#FFF"/>
+                    <circle cx="116" cy="378" r="2.5" fill="#FF8FA3"/><circle cx="592" cy="386" r="2.5" fill="#FFD166"/>
+                </g>
+
+                <g fill="none" stroke="#568D55" stroke-width="2.2" stroke-linecap="round" opacity="0.72">
+                    <path d="M142 372q-5-14-9-17m9 17q0-16 5-21m-5 21q7-13 13-14"/>
+                    <path d="M578 375q-5-14-9-17m9 17q0-16 5-21m-5 21q7-13 13-14"/>
+                    <path d="M205 414q-5-14-9-17m9 17q0-16 5-21m-5 21q7-13 13-14"/>
+                    <path d="M512 414q-5-14-9-17m9 17q0-16 5-21m-5 21q7-13 13-14"/>
+                </g>
+                <g>
+                    <g transform="translate(137 354)"><circle cx="0" cy="0" r="4" fill="#FF8FA3"/><circle cx="-5" cy="0" r="3" fill="#FFF4D6"/><circle cx="5" cy="0" r="3" fill="#FFF4D6"/><circle cx="0" cy="-5" r="3" fill="#FFF4D6"/><circle cx="0" cy="5" r="3" fill="#FFF4D6"/></g>
+                    <g transform="translate(583 357)"><circle cx="0" cy="0" r="4" fill="#FFD166"/><circle cx="-5" cy="0" r="3" fill="#FFF4D6"/><circle cx="5" cy="0" r="3" fill="#FFF4D6"/><circle cx="0" cy="-5" r="3" fill="#FFF4D6"/><circle cx="0" cy="5" r="3" fill="#FFF4D6"/></g>
+                    <g transform="translate(201 397)"><circle cx="0" cy="0" r="3.5" fill="#FF8FA3"/><circle cx="-4" cy="0" r="2.5" fill="#FFF4D6"/><circle cx="4" cy="0" r="2.5" fill="#FFF4D6"/><circle cx="0" cy="-4" r="2.5" fill="#FFF4D6"/><circle cx="0" cy="4" r="2.5" fill="#FFF4D6"/></g>
+                    <g transform="translate(519 397)"><circle cx="0" cy="0" r="3.5" fill="#FFD166"/><circle cx="-4" cy="0" r="2.5" fill="#FFF4D6"/><circle cx="4" cy="0" r="2.5" fill="#FFF4D6"/><circle cx="0" cy="-4" r="2.5" fill="#FFF4D6"/><circle cx="0" cy="4" r="2.5" fill="#FFF4D6"/></g>
+                </g>
+                <g fill="#C8B999" stroke="#9C8C6B" stroke-width="1" opacity="0.72">
+                    <ellipse cx="281" cy="416" rx="9" ry="4"/><ellipse cx="299" cy="420" rx="6" ry="3"/>
+                    <ellipse cx="425" cy="416" rx="9" ry="4"/><ellipse cx="442" cy="421" rx="6" ry="3"/>
                 </g>
             `;
 
@@ -2760,7 +2821,7 @@
             // 4. Center Lot: Tier 0 = Empty Lot Sign & Picnic Mat | Tier 1~4 = Bakery Building!
             if (tier === 0) {
                 svg += `
-                    <g class="map-clickable" data-speech="여기는 우리 베이커리가 들어설 자리예요! 상점에서 '1단계: 작은 통나무 빵집 오두막(30P)'을 지어보세요!" transform="translate(274, 246)">
+                    <g class="map-clickable" data-speech="여기는 우리 베이커리가 들어설 자리예요! 상점에서 '1단계: 작은 통나무 빵집 오두막(30P)'을 지어보세요!" transform="translate(274, 246)" filter="url(#mapShadow)">
                         <!-- Dotted Lot Outline -->
                         <rect x="0" y="34" width="172" height="30" rx="8" fill="rgba(255, 253, 240, 0.45)" stroke="#7F5539" stroke-width="2.2" stroke-dasharray="7 5"/>
                         <!-- Cute Wooden Plot Signpost -->
@@ -2773,7 +2834,7 @@
                     </g>
                 `;
             } else {
-                svg += `<g class="map-clickable" data-speech="어서 오세요! 달콤 짭짤 분수 베이커리입니다!">`;
+                svg += `<g class="map-clickable" data-speech="어서 오세요! 달콤 짭짤 분수 베이커리입니다!" filter="url(#mapShadow)">`;
                 svg += `
                     <rect x="${bLeft}" y="${groundY - firstFloorH}" width="${bWidth}" height="${firstFloorH}" rx="6"
                           fill="${tier >= 2 ? '#FFF3E0' : '#FFE8D6'}" stroke="#4A3525" stroke-width="3"/>
