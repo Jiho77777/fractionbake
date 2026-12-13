@@ -278,7 +278,7 @@
                         </div>
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <span id="home-bakery-rank" class="font-jua text-base sm:text-lg text-[#FF6B35]">0단계 · 도심 중심가 계획 부지</span>
+                                <span id="home-bakery-rank" class="font-jua text-base sm:text-lg text-[#FF6B35]">0단계 · 푸른 초원 빵집 부지</span>
                                 <span id="home-owned-badge" class="bg-white border border-[#EAD8BC] text-xs font-jua px-2 py-0.5 rounded-full text-[#4A3525]">도시 0/70</span>
                             </div>
                             <p class="text-xs sm:text-sm text-[#6E5340]">보유 포인트: <strong id="home-wallet-text" class="text-[#D97706]">0P</strong> · 상점에서 주택가부터 광장까지 70가지 도시 요소를 직접 세워요!</p>
@@ -609,7 +609,7 @@
                         </div>
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <span id="map-rank-badge" class="bg-[#FF6B8B] text-white font-jua text-xs sm:text-sm px-3 py-0.5 rounded-full">0단계 · 도심 중심가 계획 부지</span>
+                                <span id="map-rank-badge" class="bg-[#FF6B8B] text-white font-jua text-xs sm:text-sm px-3 py-0.5 rounded-full">0단계 · 푸른 초원 빵집 부지</span>
                                 <span id="map-progress-text" class="font-jua text-sm text-[#7A5C43]">도시화 0 / 70</span>
                                 <span id="map-guests-badge" class="bg-[#E6FAF7] border border-[#2EC4B6] text-[#1D5B53] font-jua text-xs px-2.5 py-0.5 rounded-full">동물 손님 0팀 방문 중</span>
                             </div>
@@ -1232,7 +1232,7 @@
             if (hasFirst) {
                 return { tier: 1, label: '1단계 · 작은 통나무 빵집 오두막' };
             }
-            return { tier: 0, label: '0단계 · 도심 중심가 계획 부지' };
+            return { tier: 0, label: '0단계 · 푸른 초원 빵집 부지' };
         }
 
         function getAnimalGuestCount() {
@@ -2574,9 +2574,12 @@
             const tod = townState.timeOfDay;
             const isNight = tod === 'night';
             const isSunset = tod === 'sunset';
+            const cityOwnedCount = CITY_ITEMS.reduce((count, item) => count + Number(has(item.id)), 0);
+            const cityProgress = cityOwnedCount / CITY_ITEMS.length;
 
-            // City palette shifts naturally through the day.
-            const skyTop = isNight ? '#354551' : isSunset ? '#D9A17E' : '#B9CFD0';
+            const meadowSky = isNight ? '#415A77' : isSunset ? '#F5D1A7' : '#BCE8FF';
+            const citySky = isNight ? '#354551' : isSunset ? '#D9A17E' : '#B9CFD0';
+            const skyTop = cityOwnedCount === 0 ? meadowSky : citySky;
             const skylineColor = isNight ? '#46545B' : isSunset ? '#AE806F' : '#A6B0AA';
             const streetColor = isNight ? '#59636A' : isSunset ? '#C9B09A' : '#C8C9C1';
             const pavementColor = isNight ? '#3D4C53' : isSunset ? '#D7C4AF' : '#D9D6CC';
@@ -2617,7 +2620,7 @@
                 `;
             } else {
                 svg += `
-                    <g class="map-clickable" data-speech="${isSunset ? '저녁 햇살이 도심 거리를 따뜻하게 비춰요!' : '오늘도 북적이는 거리와 시장으로 가볼까요?'}">
+                    <g class="map-clickable" data-speech="${isSunset ? (cityOwnedCount === 0 ? '노을빛이 초원 위로 내려앉았어요.' : '저녁 햇살이 도심 거리를 따뜻하게 비춰요!') : (cityOwnedCount === 0 ? '푸른 초원에 첫 건물을 지어보아요!' : '오늘도 북적이는 거리와 시장으로 가볼까요?')}">
                         <circle cx="638" cy="${isSunset ? 92 : 54}" r="28" fill="${isSunset ? '#FF7B00' : '#FFD166'}" stroke="#F4A261" stroke-width="3"/>
                         <circle cx="638" cy="${isSunset ? 92 : 54}" r="20" fill="#FFE699"/>
                     </g>
@@ -2669,35 +2672,62 @@
             }).join('');
 
             svg += `
-                <g opacity="${isNight ? '.78' : '.94'}">${skyline}</g>
-                <rect x="0" y="258" width="720" height="172" fill="${pavementColor}"/>
-                <rect x="0" y="261" width="720" height="15" fill="${isNight ? '#707A7B' : '#EEE8DC'}"/>
-                <rect x="0" y="276" width="720" height="4" fill="#9A9991" opacity=".65"/>
+                <g opacity="${1 - cityProgress}">
+                    <path d="M0 268C52 239 99 233 150 260C206 226 260 230 309 260C361 230 415 232 466 261C526 227 579 232 626 261C662 241 693 245 720 257V430H0Z" fill="#BBD59A"/>
+                    <path d="M0 286C73 260 155 265 218 287C293 254 367 266 430 289C522 257 612 266 720 282V430H0Z" fill="#8FBC75"/>
+                    <path d="M0 303C155 282 246 298 360 293C482 286 596 287 720 301V430H0Z" fill="${isNight ? '#52775C' : '#A3CC7B'}"/>
+                    <path d="M352 430C347 405 383 392 376 369C368 347 342 341 348 321C351 311 357 305 360 298" fill="none" stroke="#9C8057" stroke-width="52" stroke-linecap="round"/>
+                    <path d="M352 430C347 405 383 392 376 369C368 347 342 341 348 321C351 311 357 305 360 298" fill="none" stroke="#E3CC9D" stroke-width="42" stroke-linecap="round"/>
+                    <g fill="none" stroke="#5C8D59" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M114 358q-5-14-9-17m9 17q0-16 5-21m-5 21q7-13 13-14"/>
+                        <path d="M600 378q-5-14-9-17m9 17q0-16 5-21m-5 21q7-13 13-14"/>
+                        <path d="M218 414q-5-14-9-17m9 17q0-16 5-21m-5 21q7-13 13-14"/>
+                    </g>
+                    <g fill="#FFF4D6">
+                        <circle cx="106" cy="340" r="4"/><circle cx="114" cy="336" r="3"/><circle cx="122" cy="340" r="3"/>
+                        <circle cx="593" cy="359" r="4"/><circle cx="601" cy="355" r="3"/><circle cx="609" cy="359" r="3"/>
+                        <circle cx="212" cy="396" r="3"/><circle cx="220" cy="392" r="2.5"/><circle cx="228" cy="396" r="2.5"/>
+                    </g>
+                    <g fill="#668B58" stroke="#55734D" stroke-width="1.5">
+                        <path d="M48 298V274h5v24Z"/><circle cx="50" cy="270" r="17"/><circle cx="38" cy="278" r="10"/><circle cx="62" cy="278" r="10"/>
+                        <path d="M662 300V276h5v24Z"/><circle cx="664" cy="272" r="17"/><circle cx="652" cy="280" r="10"/><circle cx="676" cy="280" r="10"/>
+                    </g>
+                </g>
 
-                <path d="M0 319H720V354H0Z" fill="${streetColor}"/>
-                <path d="M0 319H720M0 354H720" stroke="${isNight ? '#8B9390' : '#F4E7D1'}" stroke-width="3"/>
-                <path d="M327 276H393V430H327Z" fill="${streetColor}"/>
-                <path d="M327 276V430M393 276V430" stroke="${isNight ? '#8B9390' : '#F4E7D1'}" stroke-width="3"/>
-                <path d="M0 336H720M360 276V430" stroke="${isNight ? '#D0C39B' : '#F7E6B9'}" stroke-width="2" stroke-dasharray="12 14" opacity=".82"/>
+                <g opacity="${Math.min(1, cityOwnedCount / 12)}">
+                    <g opacity="${isNight ? '.78' : '.94'}">${skyline}</g>
+                </g>
 
-                <g fill="${isNight ? '#E5D8B2' : '#FFF8E9'}" opacity=".9">
-                    <rect x="304" y="322" width="8" height="27" rx="2"/><rect x="316" y="322" width="8" height="27" rx="2"/>
-                    <rect x="396" y="322" width="8" height="27" rx="2"/><rect x="408" y="322" width="8" height="27" rx="2"/>
-                </g>
-                <g stroke="#B5B0A4" stroke-width="1" opacity=".34">
-                    <path d="M0 291H720M0 302H720M0 367H720M0 381H720M0 395H720M0 409H720"/>
-                    <path d="M45 280V319M90 280V319M135 280V319M180 280V319M225 280V319M270 280V319M450 280V319M495 280V319M540 280V319M585 280V319M630 280V319M675 280V319"/>
-                </g>
-                <g fill="#788C78" stroke="#687B6D" stroke-width="2">
-                    <rect x="52" y="286" width="46" height="20" rx="8"/><circle cx="67" cy="284" r="13" fill="#82967F"/><circle cx="88" cy="283" r="12" fill="#738A74"/>
-                    <rect x="622" y="286" width="46" height="20" rx="8"/><circle cx="637" cy="284" r="13" fill="#82967F"/><circle cx="658" cy="283" r="12" fill="#738A74"/>
-                </g>
-                <g fill="#E7D5B9" stroke="#817763" stroke-width="1.5">
-                    <rect x="112" y="294" width="32" height="7" rx="3"/><path d="M117 301v6m22-6v6"/>
-                    <rect x="576" y="294" width="32" height="7" rx="3"/><path d="M581 301v6m22-6v6"/>
-                </g>
-                <g fill="#F0E9DB" opacity=".75">
-                    <circle cx="35" cy="383" r="2"/><circle cx="167" cy="389" r="2"/><circle cx="552" cy="380" r="2"/><circle cx="690" cy="398" r="2"/>
+                <g opacity="${cityProgress}">
+                    <rect x="0" y="258" width="720" height="172" fill="${pavementColor}"/>
+                    <rect x="0" y="261" width="720" height="15" fill="${isNight ? '#707A7B' : '#EEE8DC'}"/>
+                    <rect x="0" y="276" width="720" height="4" fill="#9A9991" opacity=".65"/>
+
+                    <path d="M0 319H720V354H0Z" fill="${streetColor}"/>
+                    <path d="M0 319H720M0 354H720" stroke="${isNight ? '#8B9390' : '#F4E7D1'}" stroke-width="3"/>
+                    <path d="M327 276H393V430H327Z" fill="${streetColor}"/>
+                    <path d="M327 276V430M393 276V430" stroke="${isNight ? '#8B9390' : '#F4E7D1'}" stroke-width="3"/>
+                    <path d="M0 336H720M360 276V430" stroke="${isNight ? '#D0C39B' : '#F7E6B9'}" stroke-width="2" stroke-dasharray="12 14" opacity=".82"/>
+
+                    <g fill="${isNight ? '#E5D8B2' : '#FFF8E9'}" opacity=".9">
+                        <rect x="304" y="322" width="8" height="27" rx="2"/><rect x="316" y="322" width="8" height="27" rx="2"/>
+                        <rect x="396" y="322" width="8" height="27" rx="2"/><rect x="408" y="322" width="8" height="27" rx="2"/>
+                    </g>
+                    <g stroke="#B5B0A4" stroke-width="1" opacity=".34">
+                        <path d="M0 291H720M0 302H720M0 367H720M0 381H720M0 395H720M0 409H720"/>
+                        <path d="M45 280V319M90 280V319M135 280V319M180 280V319M225 280V319M270 280V319M450 280V319M495 280V319M540 280V319M585 280V319M630 280V319M675 280V319"/>
+                    </g>
+                    <g fill="#788C78" stroke="#687B6D" stroke-width="2">
+                        <rect x="52" y="286" width="46" height="20" rx="8"/><circle cx="67" cy="284" r="13" fill="#82967F"/><circle cx="88" cy="283" r="12" fill="#738A74"/>
+                        <rect x="622" y="286" width="46" height="20" rx="8"/><circle cx="637" cy="284" r="13" fill="#82967F"/><circle cx="658" cy="283" r="12" fill="#738A74"/>
+                    </g>
+                    <g fill="#E7D5B9" stroke="#817763" stroke-width="1.5">
+                        <rect x="112" y="294" width="32" height="7" rx="3"/><path d="M117 301v6m22-6v6"/>
+                        <rect x="576" y="294" width="32" height="7" rx="3"/><path d="M581 301v6m22-6v6"/>
+                    </g>
+                    <g fill="#F0E9DB" opacity=".75">
+                        <circle cx="35" cy="383" r="2"/><circle cx="167" cy="389" r="2"/><circle cx="552" cy="380" r="2"/><circle cx="690" cy="398" r="2"/>
+                    </g>
                 </g>
             `;
 
