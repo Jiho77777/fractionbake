@@ -310,7 +310,7 @@
                                 <circle cx="12" cy="12" r="5" fill="#FFF" stroke="#FF6B8B" stroke-width="2"/>
                                 <circle cx="12" cy="12" r="2" fill="#FF6B8B"/>
                             </svg>
-                            <span>1·3·4단계 문제 수 정하기:</span>
+                            <span>레벨 2 외 문제 수 정하기:</span>
                         </span>
 
                         <!-- Stepper & Direct Number Input -->
@@ -353,11 +353,11 @@
                     <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#FFD166">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                     </svg>
-                    <span>1·3·4단계는 설정한 수로, 2단계는 5문제로 시작해요.</span>
+                    <span>레벨 2는 5문제, 다른 레벨은 설정한 수로 시작해요.</span>
                 </div>
             </div>
 
-            <!-- 4 Game Mode Cards -->
+            <!-- Nine Game Mode Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Mode 1: Visual Fractions (Pizza SVG) -->
                 <button type="button" data-action="startGame" data-mode="visual" class="btn-cute bg-[#FFF5F5] border-4 border-[#FF8FA3] rounded-3xl p-5 text-left flex items-center gap-4 group">
@@ -453,6 +453,41 @@
                         <h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">분수 덧셈·뺄셈 요리사</h3>
                         <p class="text-xs sm:text-sm text-[#6E5340] mt-1">분모가 같은 분수 계산은 물론, 자연수 1에서 분수를 빼는 요리까지 배워요!</p>
                     </div>
+                </button>
+
+                <button type="button" data-action="startGame" data-mode="decimal-place" class="btn-cute bg-[#F0FBF9] border-4 border-[#64DFDF] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="8" fill="#F7E7C9" stroke="#4A3525" stroke-width="3"/><text x="32" y="40" text-anchor="middle" font-family="Jua, sans-serif" font-size="23" fill="#2A7B6F">0.5</text></svg>
+                    </div>
+                    <div><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="inline-block bg-[#2EC4B6] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">5단계 · 소수의 자리</span><span class="mode-count-pill inline-block bg-white/90 text-[#2EC4B6] border border-[#64DFDF] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span></div><h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">분수와 소수 읽기</h3><p class="text-xs sm:text-sm text-[#6E5340] mt-1">10분의 1, 100분의 1을 소수로 바꿔 읽어요.</p></div>
+                </button>
+
+                <button type="button" data-action="startGame" data-mode="decimal-compare" class="btn-cute bg-[#FFFDF0] border-4 border-[#FFD166] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><rect x="5" y="15" width="23" height="34" rx="5" fill="#FFE8D6" stroke="#4A3525" stroke-width="2.5"/><rect x="36" y="15" width="23" height="34" rx="5" fill="#E0FBFC" stroke="#4A3525" stroke-width="2.5"/><text x="16.5" y="37" text-anchor="middle" font-family="Jua, sans-serif" font-size="13" fill="#4A3525">.4</text><text x="47.5" y="37" text-anchor="middle" font-family="Jua, sans-serif" font-size="13" fill="#4A3525">.7</text><path d="M27 31h10" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/></svg>
+                    </div>
+                    <div><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="inline-block bg-[#F77F00] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">6단계 · 크기 비교</span><span class="mode-count-pill inline-block bg-white/90 text-[#F77F00] border border-[#FFD166] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span></div><h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">소수 크기 비교</h3><p class="text-xs sm:text-sm text-[#6E5340] mt-1">소수점 자리값을 보고 더 큰 수를 찾아요.</p></div>
+                </button>
+
+                <button type="button" data-action="startGame" data-mode="decimal-add" class="btn-cute bg-[#FFF5F5] border-4 border-[#FF8FA3] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><rect x="8" y="9" width="48" height="46" rx="8" fill="#FFF0D6" stroke="#4A3525" stroke-width="3"/><text x="32" y="39" text-anchor="middle" font-family="Jua, sans-serif" font-size="29" fill="#D97706">+</text><path d="M16 47h32" stroke="#4A3525" stroke-width="2.5"/></svg>
+                    </div>
+                    <div><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="inline-block bg-[#FF6B8B] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">7단계 · 소수 덧셈</span><span class="mode-count-pill inline-block bg-white/90 text-[#FF6B8B] border border-[#FF8FA3] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span></div><h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">소수 덧셈</h3><p class="text-xs sm:text-sm text-[#6E5340] mt-1">소수점을 맞춰 더하고 답을 골라요.</p></div>
+                </button>
+
+                <button type="button" data-action="startGame" data-mode="decimal-subtract" class="btn-cute bg-[#FFF7E6] border-4 border-[#E6D5B8] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><rect x="8" y="9" width="48" height="46" rx="8" fill="#F7E7C9" stroke="#4A3525" stroke-width="3"/><text x="32" y="39" text-anchor="middle" font-family="Jua, sans-serif" font-size="29" fill="#9A6B46">−</text><path d="M16 47h32" stroke="#4A3525" stroke-width="2.5"/></svg>
+                    </div>
+                    <div><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="inline-block bg-[#8C6B4F] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">8단계 · 소수 뺄셈</span><span class="mode-count-pill inline-block bg-white/90 text-[#8C6B4F] border border-[#D8C4AA] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span></div><h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">소수 뺄셈</h3><p class="text-xs sm:text-sm text-[#6E5340] mt-1">소수점 자리를 맞춰 남은 양을 계산해요.</p></div>
+                </button>
+
+                <button type="button" data-action="startGame" data-mode="decimal-word" class="btn-cute bg-[#F0FBF9] border-4 border-[#64DFDF] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><path d="M10 24h44v28H10z" fill="#F7E7C9" stroke="#4A3525" stroke-width="3"/><path d="M18 24c0-12 28-12 28 0" fill="#E07A5F" stroke="#4A3525" stroke-width="3"/><path d="M22 38h20M22 45h13" stroke="#9B674C" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="16" r="8" fill="#FFD166" stroke="#4A3525" stroke-width="2"/></svg>
+                    </div>
+                    <div><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="inline-block bg-[#2EC4B6] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">9단계 · 생활 속 소수</span><span class="mode-count-pill inline-block bg-white/90 text-[#2EC4B6] border border-[#64DFDF] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span></div><h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">베이커리 소수 문제</h3><p class="text-xs sm:text-sm text-[#6E5340] mt-1">재료의 무게와 가격을 소수로 계산해요.</p></div>
                 </button>
             </div>
         </section>
@@ -1604,7 +1639,7 @@
         }
 
         /* =====================================================================
-           5. QUESTION GENERATORS (4 MODES WITH RICH BANKS)
+           5. QUESTION GENERATORS (9 MODES)
            ===================================================================== */
         function genVisualQuestion() {
             const denPool = [2, 3, 4, 5, 6, 8, 9, 10, 12];
@@ -1871,6 +1906,136 @@
             }
         }
 
+        function formatDecimalUnits(units, decimalPlaces = 2) {
+            const scale = decimalPlaces === 1 ? 10 : 100;
+            const whole = Math.floor(units / scale);
+            const fraction = String(units % scale).padStart(decimalPlaces, '0');
+            return `${whole}.${fraction}`;
+        }
+
+        function buildDecimalOptions(answerUnits, decimalPlaces, maxUnits, extraUnits = []) {
+            const choices = new Set([answerUnits]);
+            extraUnits.forEach(value => {
+                if (Number.isInteger(value) && value >= 0 && value <= maxUnits) choices.add(value);
+            });
+            while (choices.size < 4) choices.add(randInt(0, maxUnits));
+            return shuffle([...choices]).map(units => ({ value: formatDecimalUnits(units, decimalPlaces) }));
+        }
+
+        function genDecimalQuestion(mode) {
+            let levelTag;
+            let promptText;
+            let displayHTML = '';
+            let explanation;
+            let hint;
+            let answerUnits;
+            let decimalPlaces = 2;
+            let maxUnits = 999;
+            let extraUnits = [];
+            let sig;
+
+            if (mode === 'decimal-place') {
+                levelTag = '5단계 · 소수의 자리';
+                decimalPlaces = Math.random() < 0.5 ? 1 : 2;
+                const denominator = decimalPlaces === 1 ? 10 : 100;
+                const maxNumerator = decimalPlaces === 1 ? 9 : 99;
+                const numerator = randInt(1, maxNumerator);
+                answerUnits = numerator;
+                maxUnits = maxNumerator;
+                const answer = formatDecimalUnits(answerUnits, decimalPlaces);
+                promptText = '분수와 크기가 같은 소수는 무엇일까요?';
+                displayHTML = `<div class="flex items-center justify-center gap-4"><span class="font-jua text-3xl text-[#4A3525]">${fracHTML(numerator, denominator, 'text-3xl')}</span><span class="font-jua text-3xl text-[#8C7058]">=</span><span class="font-jua text-4xl text-[#2A7B6F]">?</span></div>`;
+                explanation = `${fracHTML(numerator, denominator, 'text-xl')}은 소수로 <strong>${answer}</strong>이에요.`;
+                hint = '분모가 10이면 소수 첫째 자리, 100이면 소수 둘째 자리까지 써요.';
+                sig = `dec-place-${denominator}-${numerator}`;
+            } else if (mode === 'decimal-compare') {
+                levelTag = '6단계 · 소수 크기 비교';
+                const left = randInt(0, 999);
+                let right = randInt(0, 999);
+                while (right === left) right = randInt(0, 999);
+                answerUnits = Math.max(left, right);
+                extraUnits = [left, right];
+                const leftText = formatDecimalUnits(left);
+                const rightText = formatDecimalUnits(right);
+                promptText = '두 수를 비교해 더 큰 소수를 골라 보세요.';
+                displayHTML = `<div class="flex items-center justify-center gap-3 sm:gap-6"><span class="rounded-2xl bg-white border-2 border-[#EAD8BC] px-4 py-3 font-jua text-3xl sm:text-4xl text-[#4A3525]">${leftText}</span><span class="font-jua text-3xl text-[#8C7058]">?</span><span class="rounded-2xl bg-white border-2 border-[#EAD8BC] px-4 py-3 font-jua text-3xl sm:text-4xl text-[#4A3525]">${rightText}</span></div>`;
+                explanation = `<strong>${leftText}</strong>과 <strong>${rightText}</strong>를 비교하면 <strong>${formatDecimalUnits(answerUnits)}</strong>이 더 커요.`;
+                hint = '소수점 왼쪽부터 비교하고, 같은 자리까지 차례로 살펴보세요.';
+                sig = `dec-compare-${left}-${right}`;
+            } else if (mode === 'decimal-add') {
+                levelTag = '7단계 · 소수 덧셈';
+                const left = randInt(10, 399);
+                const right = randInt(10, 399);
+                answerUnits = left + right;
+                extraUnits = [answerUnits + 10, answerUnits - 10, answerUnits + 1];
+                const leftText = formatDecimalUnits(left);
+                const rightText = formatDecimalUnits(right);
+                const answer = formatDecimalUnits(answerUnits);
+                promptText = '소수점을 맞춰 두 수를 더해 보세요.';
+                displayHTML = `<div class="flex flex-wrap items-center justify-center gap-3 font-jua text-3xl sm:text-4xl text-[#4A3525]"><span>${leftText}</span><span class="text-[#FF8C42]">+</span><span>${rightText}</span><span>=</span><span class="text-[#2A7B6F]">?</span></div>`;
+                explanation = `${leftText} + ${rightText} = <strong>${answer}</strong>이에요. 소수점 자리를 맞춰 더해요.`;
+                hint = '소수점끼리 세로로 맞춘 뒤, 같은 자리의 숫자끼리 더하세요.';
+                sig = `dec-add-${left}-${right}`;
+            } else if (mode === 'decimal-subtract') {
+                levelTag = '8단계 · 소수 뺄셈';
+                const left = randInt(200, 999);
+                const right = randInt(10, left - 1);
+                answerUnits = left - right;
+                extraUnits = [answerUnits + 10, answerUnits - 10, answerUnits + 1];
+                const leftText = formatDecimalUnits(left);
+                const rightText = formatDecimalUnits(right);
+                const answer = formatDecimalUnits(answerUnits);
+                promptText = '소수점을 맞춰 남은 양을 계산해 보세요.';
+                displayHTML = `<div class="flex flex-wrap items-center justify-center gap-3 font-jua text-3xl sm:text-4xl text-[#4A3525]"><span>${leftText}</span><span class="text-[#FF8C42]">−</span><span>${rightText}</span><span>=</span><span class="text-[#2A7B6F]">?</span></div>`;
+                explanation = `${leftText} − ${rightText} = <strong>${answer}</strong>이에요. 소수점 자리를 맞춰 빼요.`;
+                hint = '소수점을 세로로 맞추고, 필요한 자리는 0으로 채워 계산해요.';
+                sig = `dec-subtract-${left}-${right}`;
+            } else {
+                levelTag = '9단계 · 생활 속 소수';
+                const isAddition = Math.random() < 0.5;
+                const ingredients = [
+                    { name: '밀가루', unit: 'kg' },
+                    { name: '우유', unit: 'L' },
+                    { name: '생크림', unit: 'L' }
+                ];
+                const ingredient = ingredients[randInt(0, ingredients.length - 1)];
+                let left;
+                let right;
+                if (isAddition) {
+                    left = randInt(20, 450);
+                    right = randInt(10, 450);
+                    answerUnits = left + right;
+                } else {
+                    left = randInt(200, 999);
+                    right = randInt(10, left - 1);
+                    answerUnits = left - right;
+                }
+                extraUnits = [answerUnits + 10, answerUnits - 10, answerUnits + 1];
+                const leftText = formatDecimalUnits(left);
+                const rightText = formatDecimalUnits(right);
+                const answer = formatDecimalUnits(answerUnits);
+                promptText = isAddition
+                    ? `반죽에 ${ingredient.name} ${leftText}${ingredient.unit}를 넣고 ${rightText}${ingredient.unit}를 더 넣었어요. 모두 몇 ${ingredient.unit}일까요?`
+                    : `준비한 ${ingredient.name} ${leftText}${ingredient.unit} 중 ${rightText}${ingredient.unit}를 사용했어요. 몇 ${ingredient.unit} 남았을까요?`;
+                displayHTML = `<div class="rounded-2xl bg-[#FFF5E4] border-2 border-[#EAD8BC] px-4 py-3 font-jua text-2xl sm:text-3xl text-[#4A3525]">${leftText} ${isAddition ? '+' : '−'} ${rightText} = ?</div>`;
+                explanation = `${leftText} ${isAddition ? '+' : '−'} ${rightText} = <strong>${answer}${ingredient.unit}</strong>이에요.`;
+                hint = '문제의 단위를 확인하고 소수점 자리를 맞춰 계산해요.';
+                sig = `dec-word-${isAddition ? 'add' : 'sub'}-${left}-${right}-${ingredient.name}`;
+            }
+
+            return {
+                type: 'decimal-mcq',
+                sig,
+                levelTag,
+                promptText,
+                displayHTML,
+                answer: formatDecimalUnits(answerUnits, decimalPlaces),
+                options: buildDecimalOptions(answerUnits, decimalPlaces, maxUnits, extraUnits),
+                explanation,
+                hint
+            };
+        }
+
         function buildQuestionSet(mode, total) {
             const list = [];
             const seen = new Set();
@@ -1879,7 +2044,8 @@
             while (list.length < total && guard < 400) {
                 guard++;
                 let q;
-                if (mode === 'visual') q = genVisualQuestion();
+                if (mode.startsWith('decimal-')) q = genDecimalQuestion(mode);
+                else if (mode === 'visual') q = genVisualQuestion();
                 else if (mode === 'equivalent') q = genEquivalentQuestion();
                 else if (mode === 'compare') q = genCompareQuestion();
                 else q = genArithmeticQuestion();
@@ -1951,7 +2117,12 @@
                 visual: '1단계 · 피자·케이크 조각',
                 equivalent: '2단계 · 크기가 같은 분수',
                 compare: '3단계 · 배고픈 악어 비교',
-                arithmetic: '4단계 · 분수 덧셈·뺄셈'
+                arithmetic: '4단계 · 분수 덧셈·뺄셈',
+                'decimal-place': '5단계 · 소수의 자리',
+                'decimal-compare': '6단계 · 소수 크기 비교',
+                'decimal-add': '7단계 · 소수 덧셈',
+                'decimal-subtract': '8단계 · 소수 뺄셈',
+                'decimal-word': '9단계 · 생활 속 소수'
             };
             document.getElementById('badge-mode').textContent = modeLabels[mode] || '분수 요리';
             document.getElementById('q-total').textContent = state.totalQuestions;
@@ -2186,6 +2357,22 @@
                         </div>
                     </div>
                 `;
+            } else if (q.type === 'decimal-mcq') {
+                body.innerHTML = `
+                    <div class="w-full text-center space-y-4 animate-pop">
+                        <span class="inline-block bg-[#F0FBF9] border border-[#64DFDF] text-[#1D5B53] font-jua text-sm px-3 py-1 rounded-full">${q.levelTag}</span>
+                        <h3 class="font-jua text-xl sm:text-3xl text-[#4A3525]">${q.promptText}</h3>
+                        ${q.displayHTML ? `<div class="mx-auto max-w-xl bg-[#FFFDF5] border-2 border-[#EAD8BC] rounded-2xl p-4 sm:p-5">${q.displayHTML}</div>` : ''}
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto pt-2">
+                            ${q.options.map(opt => `
+                                <button type="button" data-action="submitDecimal" data-answer="${opt.value}"
+                                    class="option-btn btn-cute bg-white hover:bg-[#F0FBF9] border-3 border-[#64DFDF] rounded-2xl py-3 px-3 font-jua text-2xl sm:text-3xl text-[#4A3525]">
+                                    ${opt.value}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
             }
         }
 
@@ -2382,6 +2569,19 @@
                     </p>
                 `;
                 handleWrongAnswer(hintHTML);
+            }
+        }
+
+        function submitDecimal(answer, btnEl) {
+            const q = state.questions[state.currentIndex];
+            if (answer === q.answer) {
+                btnEl.classList.add('bg-[#E6FAF7]', 'border-[#2EC4B6]');
+                disableOptionButtons();
+                handleCorrectAnswer();
+            } else {
+                btnEl.classList.add('bg-[#FFF0F3]', 'border-[#FF4D6D]', 'animate-wiggle');
+                btnEl.disabled = true;
+                handleWrongAnswer(`<p class="font-jua text-sm sm:text-base text-[#4A3525]">${q.hint}</p>`);
             }
         }
 
@@ -3460,6 +3660,9 @@
                         parseInt(actionEl.getAttribute('data-den'), 10),
                         actionEl
                     );
+                    break;
+                case 'submitDecimal':
+                    submitDecimal(actionEl.getAttribute('data-answer'), actionEl);
                     break;
                 case 'nextQuestion':
                     nextQuestion();
