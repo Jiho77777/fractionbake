@@ -145,6 +145,9 @@
             transform: rotateY(180deg);
         }
 
+        /* 1호점은 분수 학습 모드만 운영해요. */
+        #screen-home [data-mode^="decimal-"] { display: none !important; }
+
         /* Bakery Map Interactive Elements */
         .map-clickable {
             cursor: pointer;
@@ -2103,6 +2106,7 @@
         }
 
         function startGame(mode) {
+            if (mode && mode.startsWith('decimal-')) return;
             SFX.click();
             state.mode = mode;
             state.totalQuestions = mode === 'equivalent' ? 5 : state.selectedQuestions;
