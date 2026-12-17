@@ -204,6 +204,7 @@
                 </svg>
                 <span class="hidden md:inline whitespace-nowrap">내 도시 지도</span>
             </button>
+            <button type="button" data-action="openBranchMenu" aria-label="가게들, 베이커리 지점 선택" class="btn-cute bg-[#E9F7EF] border-2 border-[#52B788] text-[#245A3D] px-2.5 sm:px-3.5 py-2 rounded-2xl font-jua text-sm sm:text-lg flex items-center gap-1 shadow-sm whitespace-nowrap"><span>🏪</span><span class="hidden md:inline">가게들</span></button>
         </div>
 
         <div class="flex items-center justify-center gap-1.5 min-w-0">
@@ -3500,6 +3501,43 @@
             }).join('');
         }
 
+
+        const CURRENT_BRANCH = 1;
+        const FIRST_BRANCH_STORAGE_KEY = 'fraction_bakery_town_v3';
+        function isSecondBranchUnlocked() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(FIRST_BRANCH_STORAGE_KEY) || '{}');
+                const owned = Array.isArray(saved.ownedItems) ? saved.ownedItems : [];
+                return SHOP_CATALOG.every(item => owned.includes(item.id));
+            } catch (e) { return false; }
+        }
+        function openBranchMenu() {
+            const unlocked = isSecondBranchUnlocked();
+            const overlay = document.createElement('div');
+            overlay.id = 'branch-menu-overlay';
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(42,30,20,.58);display:flex;align-items:center;justify-content:center;padding:18px;';
+            overlay.innerHTML = `
+              <div style="width:min(440px,100%);background:#fffaf0;border:4px solid #ffd166;border-radius:26px;padding:22px;box-shadow:0 18px 60px #0004;text-align:center;color:#4a3525;">
+                <div style="font-size:34px">🏪</div><h2 style="font-size:26px;font-weight:900;margin:4px 0 6px;">베이커리 가게들</h2>
+                <p style="font-size:14px;color:#80664e;margin:0 0 16px;">원하는 호점을 선택해 방문하세요.</p>
+                <button data-branch-go="1" style="width:100%;padding:14px;margin:6px 0;border-radius:16px;background:#fff0d6;border:2px solid #ffad66;font-weight:900;font-size:17px;">🏠 베이커리 1호점 ${CURRENT_BRANCH===1?' · 현재 방문 중':''}</button>
+                <button data-branch-go="2" ${unlocked?'':'disabled'} style="width:100%;padding:14px;margin:6px 0;border-radius:16px;background:${unlocked?'#e7f7ec':'#eee9df'};border:2px solid ${unlocked?'#52b788':'#c8bda9'};font-weight:900;font-size:17px;color:${unlocked?'#245a3d':'#897d6b'};">${unlocked?'🍰 베이커리 2호점':'🔒 베이커리 2호점 · 1호점 전체 완성 후 오픈'}</button>
+                <p style="font-size:12px;color:#80664e;margin:8px 0 14px;">${unlocked?'축하해요! 1호점의 모든 건축 요소를 모았어요.':'1호점 상점의 아이템을 전부 구매하면 2호점이 열려요.'}</p>
+                <button data-branch-close style="padding:9px 22px;border-radius:14px;background:#4a3525;color:white;font-weight:800;">닫기</button>
+              </div>`;
+            document.body.appendChild(overlay);
+            overlay.addEventListener('click', ev => {
+                if (ev.target === overlay || ev.target.closest('[data-branch-close]')) overlay.remove();
+                const go = ev.target.closest('[data-branch-go]');
+                if (!go) return;
+                if (go.dataset.branchGo === '1') { if (CURRENT_BRANCH !== 1) location.href='/fraction-bakery.html'; else overlay.remove(); }
+                if (go.dataset.branchGo === '2') {
+                    if (!isSecondBranchUnlocked()) return;
+                    if (CURRENT_BRANCH !== 2) location.href='/fraction-bakery-2.html'; else overlay.remove();
+                }
+            });
+        }
+
         function showShopToast(text, isSuccess = true) {
             const toast = document.getElementById('shop-toast');
             if (!toast) return;
@@ -3597,6 +3635,9 @@
                     break;
                 case 'openTownMap':
                     openTownMap(false);
+                    break;
+                case 'openBranchMenu':
+                    openBranchMenu();
                     break;
                 case 'openTownShop':
                     openTownMap(true);
