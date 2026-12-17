@@ -2111,6 +2111,7 @@
         }
 
         function startGame(mode) {
+            if (['visual', 'equivalent', 'compare', 'arithmetic'].includes(mode)) return;
             SFX.click();
             state.mode = mode;
             state.totalQuestions = mode === 'equivalent' ? 5 : state.selectedQuestions;
