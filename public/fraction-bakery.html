@@ -22,8 +22,6 @@
             font-family: 'Noto Sans KR', sans-serif;
             background-color: var(--bg-cream);
             color: var(--text-brown);
-            background-image: radial-gradient(#F3E5CE 2px, transparent 2px);
-            background-size: 28px 28px;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
             overflow-x: hidden;
@@ -187,7 +185,7 @@
     <canvas id="particle-canvas"></canvas>
 
     <!-- Top Navigation Bar -->
-    <header class="w-full max-w-4xl mx-auto px-2.5 sm:px-4 pt-3 sm:pt-4 pb-2 flex items-center justify-between gap-1.5 sm:gap-2">
+    <header class="w-full max-w-7xl mx-auto px-2.5 sm:px-4 pt-3 sm:pt-4 pb-2 flex items-center justify-between gap-1.5 sm:gap-2">
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button type="button" id="btn-home" data-action="goHome" class="btn-cute bg-white border-2 border-[#E6D5B8] text-[#4A3525] px-2.5 sm:px-4 py-2 rounded-2xl font-jua text-sm sm:text-lg flex items-center gap-1.5 shadow-sm whitespace-nowrap">
                 <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" viewBox="0 0 32 32" fill="none">
@@ -198,13 +196,13 @@
             </button>
 
             <!-- Bakery Town Map Quick Button -->
-            <button type="button" id="btn-map" data-action="openTownMap" class="btn-cute bg-gradient-to-r from-[#FFF5E4] to-[#FFE8C2] border-2 border-[#FF8C42] text-[#4A3525] px-2.5 sm:px-3.5 py-2 rounded-2xl font-jua text-sm sm:text-lg flex items-center gap-1 sm:gap-1.5 shadow-sm whitespace-nowrap">
+            <button type="button" id="btn-map" data-action="openTownMap" aria-label="내 도시 지도 열기" class="btn-cute bg-[#FFF5E4] border-2 border-[#FF8C42] text-[#4A3525] px-2.5 sm:px-3.5 py-2 rounded-2xl font-jua text-sm sm:text-lg flex items-center gap-1 sm:gap-1.5 shadow-sm whitespace-nowrap">
                 <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" viewBox="0 0 32 32" fill="none">
                     <path d="M4 13L16 5L28 13V26C28 27.1 27.1 28 26 28H6C4.9 28 4 27.1 4 26V13Z" fill="#FFE5EC" stroke="#4A3525" stroke-width="2.2" stroke-linejoin="round"/>
                     <path d="M3 13C3 16 7 17 9 14C11 17 15 17 16 14C17 17 21 17 23 14C25 17 29 16 29 13L26 6H6L3 13Z" fill="#FF6B8B" stroke="#4A3525" stroke-width="2" stroke-linejoin="round"/>
                     <rect x="13" y="19" width="6" height="9" rx="1.5" fill="#FFD166" stroke="#4A3525" stroke-width="2"/>
                 </svg>
-                <span class="whitespace-nowrap">내 빵집 맵</span>
+                <span class="hidden md:inline whitespace-nowrap">내 도시 지도</span>
             </button>
         </div>
 
@@ -246,7 +244,7 @@
     </header>
 
     <!-- Main Content Container -->
-    <main class="flex-grow w-full max-w-4xl mx-auto px-4 py-3 flex flex-col justify-center">
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 py-3 flex flex-col justify-center">
 
         <!-- ================= SCREEN 1: HOME MENU ================= -->
         <section id="screen-home" class="animate-pop space-y-5">
@@ -256,7 +254,7 @@
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFD166" stroke="#FF7B00" stroke-width="2">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                     </svg>
-                    <span>문제를 맞혀 포인트를 모으고 18종 아이템으로 빵집 마을을 꾸며요!</span>
+                    <span>분수 문제로 포인트를 모아 70가지 도시 요소를 차근차근 채워요.</span>
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFD166" stroke="#FF7B00" stroke-width="2">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                     </svg>
@@ -265,11 +263,11 @@
                     오늘은 어떤 분수 요리를 만들어 볼까요?
                 </h2>
                 <p class="text-sm sm:text-base text-[#7A5C43]">
-                    피자·케이크·초콜릿 분수를 풀고 별 포인트를 모아 풍차, 시냇물 다리, 열기구, 3층 빵집까지 확장해 보아요!
+                    피자·케이크·초콜릿 분수를 풀고 포인트를 모아 주택가, 시장, 역, 공원까지 번성하는 도시를 만들어요.
                 </p>
 
                 <!-- Bakery Town Banner Card inside Home -->
-                <div class="mt-4 bg-gradient-to-r from-[#FFF5E4] via-[#FFF0F5] to-[#F0FBF9] border-2 border-[#FFD166] rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="mt-4 bg-[#FFF5E4] border-2 border-[#FFD166] rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div class="flex items-center gap-3 text-left">
                         <div class="w-12 h-12 rounded-2xl bg-white border-2 border-[#FF8C42] flex items-center justify-center shrink-0 shadow-sm p-1.5">
                             <svg viewBox="0 0 40 40" class="w-full h-full">
@@ -281,9 +279,9 @@
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <span id="home-bakery-rank" class="font-jua text-base sm:text-lg text-[#FF6B35]">0단계 · 푸른 초원 빵집 부지</span>
-                                <span id="home-owned-badge" class="bg-white border border-[#EAD8BC] text-xs font-jua px-2 py-0.5 rounded-full text-[#4A3525]">확장 0/25</span>
+                                <span id="home-owned-badge" class="bg-white border border-[#EAD8BC] text-xs font-jua px-2 py-0.5 rounded-full text-[#4A3525]">도시 0/70</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-[#6E5340]">보유 포인트: <strong id="home-wallet-text" class="text-[#D97706]">0P</strong> · 상점에서 첫 통나무 빵집 오두막부터 25종의 마을 요소를 직접 세워요!</p>
+                            <p class="text-xs sm:text-sm text-[#6E5340]">보유 포인트: <strong id="home-wallet-text" class="text-[#D97706]">0P</strong> · 상점에서 주택가부터 광장까지 70가지 도시 요소를 직접 세워요!</p>
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -298,7 +296,7 @@
                                 <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
                                 <polyline points="9 22 9 12 15 12 15 22"/>
                             </svg>
-                            <span class="whitespace-nowrap">빵집 마을 맵 &amp; 상점</span>
+                            <span class="whitespace-nowrap">도시 지도 &amp; 상점</span>
                         </button>
                     </div>
                 </div>
@@ -312,7 +310,7 @@
                                 <circle cx="12" cy="12" r="5" fill="#FFF" stroke="#FF6B8B" stroke-width="2"/>
                                 <circle cx="12" cy="12" r="2" fill="#FF6B8B"/>
                             </svg>
-                            <span>도전할 문제 수 정하기:</span>
+                            <span>레벨 2 외 문제 수 정하기:</span>
                         </span>
 
                         <!-- Stepper & Direct Number Input -->
@@ -355,14 +353,14 @@
                     <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#FFD166">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                     </svg>
-                    <span>아래 요리를 고르면 바로 <strong id="selected-count-banner" class="text-[#FFD166] text-xl">총 10문제</strong>가 시작돼요!</span>
+                    <span>레벨 2는 5문제, 다른 레벨은 설정한 수로 시작해요.</span>
                 </div>
             </div>
 
-            <!-- 4 Game Mode Cards -->
+            <!-- Nine Game Mode Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Mode 1: Visual Fractions (Pizza SVG) -->
-                <button type="button" data-action="startGame" data-mode="visual" class="btn-cute bg-gradient-to-br from-[#FFF5F5] to-[#FFE3E8] border-4 border-[#FF8FA3] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                <button type="button" data-action="startGame" data-mode="visual" class="btn-cute bg-[#FFF5F5] border-4 border-[#FF8FA3] rounded-3xl p-5 text-left flex items-center gap-4 group">
                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
                         <svg viewBox="0 0 64 64" class="w-full h-full">
                             <circle cx="32" cy="32" r="26" fill="#F4A261" stroke="#4A3525" stroke-width="3"/>
@@ -382,12 +380,12 @@
                             <span class="mode-count-pill inline-block bg-white/90 text-[#FF6B8B] border border-[#FF8FA3] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span>
                         </div>
                         <h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">피자·케이크 조각 맞추기</h3>
-                        <p class="text-xs sm:text-sm text-[#6E5340] mt-1">1/2부터 1/12까지! 그림을 보고 분수를 맞히거나 조각을 직접 색칠해요!</p>
+                        <p class="text-xs sm:text-sm text-[#6E5340] mt-1">1/2부터 1/12까지! 그림을 보고 분수를 맞히거나 조각을 색칠하고 정답마다 2P를 받아요!</p>
                     </div>
                 </button>
 
                 <!-- Mode 2: Equivalent Fractions (Chocolate Bar SVG) -->
-                <button type="button" data-action="startGame" data-mode="equivalent" class="btn-cute bg-gradient-to-br from-[#F0FBF9] to-[#D8F3EE] border-4 border-[#64DFDF] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                <button type="button" data-action="startGame" data-mode="equivalent" class="btn-cute bg-[#F0FBF9] border-4 border-[#64DFDF] rounded-3xl p-5 text-left flex items-center gap-4 group">
                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
                         <svg viewBox="0 0 64 64" class="w-full h-full">
                             <rect x="14" y="8" width="36" height="48" rx="5" fill="#6F4E37" stroke="#4A3525" stroke-width="3"/>
@@ -402,15 +400,15 @@
                     <div>
                         <div class="flex flex-wrap items-center gap-1.5 mb-1">
                             <span class="inline-block bg-[#2EC4B6] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">2단계 · 크기가 같은 분수</span>
-                            <span class="mode-count-pill inline-block bg-white/90 text-[#2EC4B6] border border-[#64DFDF] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span>
+                            <span class="mode-count-pill inline-block bg-white/90 text-[#2EC4B6] border border-[#64DFDF] text-xs font-jua px-2 py-0.5 rounded-full">5문제</span>
                         </div>
                         <h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">크기가 같은 분수 찾기</h3>
-                        <p class="text-xs sm:text-sm text-[#6E5340] mt-1">양이 똑같은 초콜릿 바를 찾고, 8장 카드 뒤집기 짝맞추기에도 도전해요!</p>
+                        <p class="text-xs sm:text-sm text-[#6E5340] mt-1">동치분수 5문제를 풀고, 정답과 완료 포인트를 2배로 받아요!</p>
                     </div>
                 </button>
 
                 <!-- Mode 3: Comparing Fractions (Hungry Alligator SVG) -->
-                <button type="button" data-action="startGame" data-mode="compare" class="btn-cute bg-gradient-to-br from-[#FFFDF0] to-[#FFF2B2] border-4 border-[#FFD166] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                <button type="button" data-action="startGame" data-mode="compare" class="btn-cute bg-[#FFFDF0] border-4 border-[#FFD166] rounded-3xl p-5 text-left flex items-center gap-4 group">
                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
                         <svg viewBox="0 0 64 64" class="w-full h-full">
                             <circle cx="26" cy="16" r="6" fill="#52B788" stroke="#4A3525" stroke-width="2.5"/>
@@ -436,7 +434,7 @@
                 </button>
 
                 <!-- Mode 4: Addition & Subtraction (Chef Hat & Whisk SVG) -->
-                <button type="button" data-action="startGame" data-mode="arithmetic" class="btn-cute bg-gradient-to-br from-[#F4F3FF] to-[#E2DFFF] border-4 border-[#9D8DF1] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                <button type="button" data-action="startGame" data-mode="arithmetic" class="btn-cute bg-[#FFF7E6] border-[#E6D5B8] border-4 border-[#9D8DF1] rounded-3xl p-5 text-left flex items-center gap-4 group">
                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
                         <svg viewBox="0 0 64 64" class="w-full h-full">
                             <path d="M18 36V48C18 50.2 19.8 52 22 52H42C44.2 52 46 50.2 46 48V36" fill="#FFF" stroke="#4A3525" stroke-width="3"/>
@@ -456,6 +454,41 @@
                         <p class="text-xs sm:text-sm text-[#6E5340] mt-1">분모가 같은 분수 계산은 물론, 자연수 1에서 분수를 빼는 요리까지 배워요!</p>
                     </div>
                 </button>
+
+                <button type="button" data-action="startGame" data-mode="decimal-place" class="btn-cute bg-[#F0FBF9] border-4 border-[#64DFDF] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="8" fill="#F7E7C9" stroke="#4A3525" stroke-width="3"/><text x="32" y="40" text-anchor="middle" font-family="Jua, sans-serif" font-size="23" fill="#2A7B6F">0.5</text></svg>
+                    </div>
+                    <div><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="inline-block bg-[#2EC4B6] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">5단계 · 소수의 자리</span><span class="mode-count-pill inline-block bg-white/90 text-[#2EC4B6] border border-[#64DFDF] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span></div><h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">분수와 소수 읽기</h3><p class="text-xs sm:text-sm text-[#6E5340] mt-1">10분의 1, 100분의 1을 소수로 바꿔 읽어요.</p></div>
+                </button>
+
+                <button type="button" data-action="startGame" data-mode="decimal-compare" class="btn-cute bg-[#FFFDF0] border-4 border-[#FFD166] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><rect x="5" y="15" width="23" height="34" rx="5" fill="#FFE8D6" stroke="#4A3525" stroke-width="2.5"/><rect x="36" y="15" width="23" height="34" rx="5" fill="#E0FBFC" stroke="#4A3525" stroke-width="2.5"/><text x="16.5" y="37" text-anchor="middle" font-family="Jua, sans-serif" font-size="13" fill="#4A3525">.4</text><text x="47.5" y="37" text-anchor="middle" font-family="Jua, sans-serif" font-size="13" fill="#4A3525">.7</text><path d="M27 31h10" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/></svg>
+                    </div>
+                    <div><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="inline-block bg-[#F77F00] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">6단계 · 크기 비교</span><span class="mode-count-pill inline-block bg-white/90 text-[#F77F00] border border-[#FFD166] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span></div><h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">소수 크기 비교</h3><p class="text-xs sm:text-sm text-[#6E5340] mt-1">소수점 자리값을 보고 더 큰 수를 찾아요.</p></div>
+                </button>
+
+                <button type="button" data-action="startGame" data-mode="decimal-add" class="btn-cute bg-[#FFF5F5] border-4 border-[#FF8FA3] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><rect x="8" y="9" width="48" height="46" rx="8" fill="#FFF0D6" stroke="#4A3525" stroke-width="3"/><text x="32" y="39" text-anchor="middle" font-family="Jua, sans-serif" font-size="29" fill="#D97706">+</text><path d="M16 47h32" stroke="#4A3525" stroke-width="2.5"/></svg>
+                    </div>
+                    <div><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="inline-block bg-[#FF6B8B] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">7단계 · 소수 덧셈</span><span class="mode-count-pill inline-block bg-white/90 text-[#FF6B8B] border border-[#FF8FA3] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span></div><h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">소수 덧셈</h3><p class="text-xs sm:text-sm text-[#6E5340] mt-1">소수점을 맞춰 더하고 답을 골라요.</p></div>
+                </button>
+
+                <button type="button" data-action="startGame" data-mode="decimal-subtract" class="btn-cute bg-[#FFF7E6] border-4 border-[#E6D5B8] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><rect x="8" y="9" width="48" height="46" rx="8" fill="#F7E7C9" stroke="#4A3525" stroke-width="3"/><text x="32" y="39" text-anchor="middle" font-family="Jua, sans-serif" font-size="29" fill="#9A6B46">−</text><path d="M16 47h32" stroke="#4A3525" stroke-width="2.5"/></svg>
+                    </div>
+                    <div><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="inline-block bg-[#8C6B4F] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">8단계 · 소수 뺄셈</span><span class="mode-count-pill inline-block bg-white/90 text-[#8C6B4F] border border-[#D8C4AA] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span></div><h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">소수 뺄셈</h3><p class="text-xs sm:text-sm text-[#6E5340] mt-1">소수점 자리를 맞춰 남은 양을 계산해요.</p></div>
+                </button>
+
+                <button type="button" data-action="startGame" data-mode="decimal-word" class="btn-cute bg-[#F0FBF9] border-4 border-[#64DFDF] rounded-3xl p-5 text-left flex items-center gap-4 group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-inner shrink-0 group-hover:scale-110 transition p-2.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><path d="M10 24h44v28H10z" fill="#F7E7C9" stroke="#4A3525" stroke-width="3"/><path d="M18 24c0-12 28-12 28 0" fill="#E07A5F" stroke="#4A3525" stroke-width="3"/><path d="M22 38h20M22 45h13" stroke="#9B674C" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="16" r="8" fill="#FFD166" stroke="#4A3525" stroke-width="2"/></svg>
+                    </div>
+                    <div><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="inline-block bg-[#2EC4B6] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">9단계 · 생활 속 소수</span><span class="mode-count-pill inline-block bg-white/90 text-[#2EC4B6] border border-[#64DFDF] text-xs font-jua px-2 py-0.5 rounded-full">10문제</span></div><h3 class="font-jua text-xl sm:text-2xl text-[#4A3525]">베이커리 소수 문제</h3><p class="text-xs sm:text-sm text-[#6E5340] mt-1">재료의 무게와 가격을 소수로 계산해요.</p></div>
+                </button>
             </div>
         </section>
 
@@ -473,7 +506,7 @@
 
                     <div class="flex items-center gap-3">
                         <!-- Combo Badge -->
-                        <div id="combo-badge" class="hidden bg-gradient-to-r from-[#FF6B8B] to-[#FF8C42] text-white font-jua px-3 py-1 rounded-full text-sm sm:text-base shadow animate-bounce flex items-center gap-1">
+                        <div id="combo-badge" class="hidden bg-[#FF8C42] text-white font-jua px-3 py-1 rounded-full text-sm sm:text-base shadow animate-bounce flex items-center gap-1">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFD166">
                                 <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
                             </svg>
@@ -491,7 +524,7 @@
 
                 <!-- Progress Track -->
                 <div class="w-full h-3.5 bg-[#F3E5CE] rounded-full overflow-hidden">
-                    <div id="progress-bar" class="h-full bg-gradient-to-r from-[#FFD166] to-[#FF8C42] transition-all duration-500 rounded-full" style="width: 10%;"></div>
+                    <div id="progress-bar" class="h-full bg-[#FF8C42] transition-all duration-500 rounded-full" style="width: 10%;"></div>
                 </div>
             </div>
 
@@ -612,10 +645,10 @@
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <span id="map-rank-badge" class="bg-[#FF6B8B] text-white font-jua text-xs sm:text-sm px-3 py-0.5 rounded-full">0단계 · 푸른 초원 빵집 부지</span>
-                                <span id="map-progress-text" class="font-jua text-sm text-[#7A5C43]">완성도 0 / 25</span>
+                                <span id="map-progress-text" class="font-jua text-sm text-[#7A5C43]">도시화 0 / 70</span>
                                 <span id="map-guests-badge" class="bg-[#E6FAF7] border border-[#2EC4B6] text-[#1D5B53] font-jua text-xs px-2.5 py-0.5 rounded-full">동물 손님 0팀 방문 중</span>
                             </div>
-                            <h2 class="font-jua text-xl sm:text-2xl text-[#4A3525] mt-0.5">나만의 분수 베이커리 마을</h2>
+                            <h2 class="font-jua text-xl sm:text-2xl text-[#4A3525] mt-0.5">나만의 분수 베이커리 도시</h2>
                         </div>
                     </div>
 
@@ -633,7 +666,7 @@
                                 <line x1="3" y1="6" x2="21" y2="6"/>
                                 <path d="M16 10a4 4 0 0 1-8 0"/>
                             </svg>
-                            <span class="whitespace-nowrap">포인트 상점 (25종)</span>
+                            <span class="whitespace-nowrap">도시 상점 (70종)</span>
                         </button>
                     </div>
                 </div>
@@ -666,13 +699,13 @@
 
             <!-- Interactive Full-Illustration SVG Bakery Town Canvas -->
             <div class="bg-white border-4 border-[#EAD8BC] rounded-3xl p-2 sm:p-3 shadow-xl relative overflow-hidden">
-                <div id="bakery-map-svg-container" class="w-full rounded-2xl overflow-hidden bg-[#DFF4FF]">
+                <div id="bakery-map-svg-container" class="w-full xl:max-w-5xl mx-auto rounded-2xl overflow-hidden bg-[#DFF4FF]">
                     <!-- Dynamic SVG Town Map Injected Here -->
                 </div>
                 <div class="mt-2.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#6E5340]">
-                    <span>건물, 화덕, 동물 손님(토끼·곰돌이·여우·다람쥐), 풍차, 시냇물 다리를 터치하면 재미있는 말풍선이 떠요!</span>
+                    <span>주택과 상점, 트램, 공원 시설을 눌러 도시의 이야기를 들어보세요.</span>
                     <button type="button" data-action="confirmReset" class="text-[#A43850] underline font-bold hover:text-[#FF4D6D] px-2 py-1">
-                        마을 초기화
+                        도시 초기화
                     </button>
                 </div>
                 <!-- Reset Confirmation Bar -->
@@ -689,17 +722,17 @@
             <div id="point-shop-panel" class="bg-white border-4 border-[#64DFDF] rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-dashed border-[#E6D5B8] pb-3">
                     <div>
-                        <span class="inline-block bg-[#2EC4B6] text-white font-jua text-xs px-3 py-0.5 rounded-full mb-1">BAKERY POINT SHOP · 25 ITEMS</span>
-                        <h3 class="font-jua text-2xl text-[#4A3525]">포인트 상점 · 빵집 건축 &amp; 마을 꾸미기</h3>
+                        <span class="inline-block bg-[#2EC4B6] text-white font-jua text-xs px-3 py-0.5 rounded-full mb-1">도시 확장 상점 · 70개</span>
+                        <h3 class="font-jua text-2xl text-[#4A3525]">도시 건축 상점 · 주거부터 랜드마크까지</h3>
                     </div>
                     <!-- Shop Category Tabs -->
                     <div class="inline-flex flex-wrap bg-[#F0FBF9] p-1 rounded-2xl border-2 border-[#A8E6CF] gap-1" id="shop-tabs">
-                        <button type="button" data-action="shopCat" data-cat="all" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-[#2EC4B6] text-white shadow">전체 (25)</button>
-                        <button type="button" data-action="shopCat" data-cat="expand" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">빵집 증축</button>
-                        <button type="button" data-action="shopCat" data-cat="base" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">마을 기초</button>
-                        <button type="button" data-action="shopCat" data-cat="kitchen" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">조리·베이킹</button>
-                        <button type="button" data-action="shopCat" data-cat="outdoor" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">야외·정원</button>
-                        <button type="button" data-action="shopCat" data-cat="landmark" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">마을 랜드마크</button>
+                        <button type="button" data-action="shopCat" data-cat="all" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-[#2EC4B6] text-white shadow">전체 (70)</button>
+                        <button type="button" data-action="shopCat" data-cat="expand" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">주거 지구</button>
+                        <button type="button" data-action="shopCat" data-cat="base" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">거리·교통</button>
+                        <button type="button" data-action="shopCat" data-cat="kitchen" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">상업 지구</button>
+                        <button type="button" data-action="shopCat" data-cat="outdoor" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">공원·여가</button>
+                        <button type="button" data-action="shopCat" data-cat="landmark" class="shop-tab-btn px-3 py-1.5 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525]">도시 명소</button>
                     </div>
                 </div>
 
@@ -707,7 +740,7 @@
                 <div id="shop-toast" class="hidden rounded-2xl p-3 font-jua text-center text-base sm:text-lg animate-pop"></div>
 
                 <!-- Shop Items Grid -->
-                <div id="shop-items-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div id="shop-items-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3.5">
                     <!-- Dynamic Shop Cards Rendered Here -->
                 </div>
             </div>
@@ -717,7 +750,7 @@
 
     <!-- Footer -->
     <footer class="w-full text-center py-3 text-xs sm:text-sm text-[#8C7058]">
-        달콤 짭짤! 분수 베이커리 · 초등 수학 분수 개념 마스터 &amp; 마을 확장 게임
+        달콤 짭짤! 분수 베이커리 · 분수 수학과 도시 확장 게임
     </footer>
 
     <script>
@@ -1031,6 +1064,93 @@
             }
         ];
 
+        const CITY_DEVELOPMENTS = [
+            ['brick_flats', 'expand', '벽돌 연립주택', 85, '#B77C62', 2, 'residential'],
+            ['corner_apartments', 'expand', '모퉁이 아파트', 110, '#82949A', 3, 'residential'],
+            ['riverside_lofts', 'expand', '강변 로프트', 135, '#A77D68', 3, 'residential'],
+            ['courtyard_homes', 'expand', '중정형 공동주택', 155, '#C6A578', 2, 'residential'],
+            ['townhouse_row', 'expand', '테라스 타운하우스', 180, '#9B7966', 2, 'residential'],
+            ['city_hotel', 'expand', '중앙역 비즈니스 호텔', 220, '#8B9B9C', 4, 'residential'],
+            ['rooftop_residences', 'expand', '옥상 정원 레지던스', 260, '#A6AA83', 4, 'residential'],
+            ['grand_residential', 'expand', '그랜드 베이커리 타워', 340, '#B98568', 5, 'residential'],
+            ['artisan_dorms', 'expand', '제빵사 공방 주택', 390, '#C39B72', 3, 'residential'],
+            ['main_avenue', 'base', '중앙 대로와 보도', 45, '#90999A', 1, 'transit'],
+            ['tram_line', 'base', '도심 트램 노선', 90, '#6D8990', 1, 'transit'],
+            ['tram_stop', 'base', '유리 지붕 트램 정류장', 105, '#8CA5A2', 1, 'transit'],
+            ['central_station', 'base', '베이커리 중앙역', 240, '#78878D', 3, 'transit'],
+            ['bus_terminal', 'base', '시티버스 환승 터미널', 175, '#9C886F', 2, 'transit'],
+            ['crosswalks', 'base', '안전한 횡단보도', 35, '#A0A3A0', 1, 'transit'],
+            ['parking_house', 'base', '다층 주차 타워', 185, '#7D8D93', 4, 'transit'],
+            ['courier_depot', 'base', '택배·빵 배달 허브', 145, '#A98466', 2, 'transit'],
+            ['corner_market', 'kitchen', '모퉁이 식료품점', 95, '#C17D63', 1, 'retail'],
+            ['coffee_roastery', 'kitchen', '골목 로스터리 카페', 115, '#8F6654', 2, 'retail'],
+            ['noodle_house', 'kitchen', '밀가루 국수 전문점', 125, '#B88C5D', 2, 'retail'],
+            ['flower_bakery', 'kitchen', '꽃집 겸 베이커리', 140, '#AD8A75', 2, 'retail'],
+            ['night_bistro', 'kitchen', '저녁 노을 비스트로', 155, '#A46658', 2, 'retail'],
+            ['farmers_market', 'kitchen', '주말 파머스 마켓', 170, '#9B815E', 1, 'retail'],
+            ['chocolate_studio', 'kitchen', '수제 초콜릿 공방', 195, '#806355', 2, 'retail'],
+            ['pastry_school', 'kitchen', '파티시에 요리 학교', 225, '#A78369', 3, 'retail'],
+            ['food_hall', 'kitchen', '세대가 모이는 푸드홀', 275, '#9D795F', 3, 'retail'],
+            ['rooftop_restaurant', 'kitchen', '전망 좋은 루프탑 식당', 315, '#8B8171', 4, 'retail'],
+            ['civic_square', 'outdoor', '시청 앞 시민 광장', 115, '#B3A48C', 1, 'park'],
+            ['pocket_park', 'outdoor', '작은 골목 공원', 80, '#72916F', 1, 'park'],
+            ['roof_garden', 'outdoor', '공동주택 옥상 정원', 105, '#79977A', 2, 'park'],
+            ['sculpture_garden', 'outdoor', '조각과 분수가 있는 정원', 145, '#91A18A', 1, 'park'],
+            ['play_street', 'outdoor', '아이들 보행자 거리', 90, '#B49A76', 1, 'park'],
+            ['community_garden', 'outdoor', '주민 공동 텃밭', 75, '#7E9A6E', 1, 'park'],
+            ['river_walk', 'outdoor', '강변 산책 데크', 160, '#8CA3A0', 1, 'park'],
+            ['market_courtyard', 'outdoor', '시장 뒤뜰 쉼터', 120, '#A98D6B', 1, 'park'],
+            ['street_tree_row', 'outdoor', '가로수와 벤치 거리', 100, '#6F8B6E', 1, 'park'],
+            ['city_library', 'landmark', '시립 도서관', 210, '#7E8E91', 3, 'civic'],
+            ['arts_theater', 'landmark', '베이커리 아트 극장', 235, '#A67E71', 3, 'civic'],
+            ['clock_tower', 'landmark', '시계가 있는 시청 타워', 285, '#B18D66', 4, 'civic'],
+            ['covered_market', 'landmark', '아치형 중앙 시장', 205, '#A77D5E', 2, 'civic'],
+            ['city_museum', 'landmark', '도시 생활 박물관', 250, '#988A79', 3, 'civic'],
+            ['bakery_museum', 'landmark', '분수 베이커리 박물관', 290, '#A88672', 3, 'civic'],
+            ['concert_hall', 'landmark', '강변 음악당', 330, '#8A9695', 3, 'civic'],
+            ['observation_tower', 'landmark', '도시 전망대', 390, '#798B91', 5, 'civic'],
+            ['city_hall', 'landmark', '베이커리 시청사', 420, '#B79D7A', 4, 'civic']
+        ];
+
+        const CITY_CATEGORY_LABELS = {
+            expand: '주거 지구',
+            base: '거리·교통',
+            kitchen: '상업 지구',
+            outdoor: '공원·여가',
+            landmark: '도시 명소'
+        };
+
+        function cityBuildingIcon(color, floors, kind) {
+            const levelCount = Math.min(floors, 4);
+            const windows = Array.from({ length: levelCount }, (_, row) =>
+                [0, 1].map((column) => `<rect x="${14 + column * 13}" y="${17 + row * 6}" width="6" height="4" rx="1" fill="#F7E7C9"/>`).join('')
+            ).join('');
+            const roof = kind === 'civic'
+                ? '<path d="M6 14L24 5L42 14Z" fill="#766B5D"/>'
+                : kind === 'retail'
+                    ? '<path d="M8 14H40L37 19H11Z" fill="#F0E5D0"/>'
+                    : kind === 'transit'
+                        ? '<path d="M6 14H42L38 9H10Z" fill="#687B82"/>'
+                        : '<path d="M7 15L24 7L41 15Z" fill="#766B5D"/>';
+            return `<svg viewBox="0 0 48 48" class="w-full h-full" aria-hidden="true"><ellipse cx="24" cy="43" rx="17" ry="3" fill="#4A3525" opacity=".12"/><rect x="8" y="14" width="32" height="29" rx="2" fill="${color}" stroke="#64594D" stroke-width="1.6"/>${roof}${windows}<rect x="20" y="33" width="8" height="10" rx="3" fill="#E9D4B2" stroke="#64594D" stroke-width="1.3"/>${kind === 'retail' ? '<path d="M8 23H40L37 28H11Z" fill="#D49A69"/>' : ''}</svg>`;
+        }
+
+        const CITY_ITEMS = CITY_DEVELOPMENTS.map(([id, category, name, cost, color, floors, kind], index) => ({
+            id,
+            category,
+            name,
+            cost,
+            desc: `${name} 주변에 이웃과 가게가 모여 활기찬 도시를 만들어요.`,
+            badge: CITY_CATEGORY_LABELS[category],
+            iconSVG: cityBuildingIcon(color, floors, kind),
+            cityColor: color,
+            cityFloors: floors,
+            cityKind: kind,
+            citySlot: index
+        }));
+
+        SHOP_CATALOG.push(...CITY_ITEMS);
+
         const townState = {
             points: 0,
             ownedItems: [],
@@ -1178,9 +1298,9 @@
             const mapGuestsEl = document.getElementById('map-guests-badge');
 
             if (homeRankEl) homeRankEl.textContent = tierInfo.label;
-            if (homeOwnedEl) homeOwnedEl.textContent = `확장 ${ownedCount}/${totalItems}`;
+            if (homeOwnedEl) homeOwnedEl.textContent = `도시 ${ownedCount}/${totalItems}`;
             if (mapRankEl) mapRankEl.textContent = tierInfo.label;
-            if (mapProgEl) mapProgEl.textContent = `완성도 ${ownedCount} / ${totalItems}`;
+            if (mapProgEl) mapProgEl.textContent = `도시화 ${ownedCount} / ${totalItems}`;
             if (mapGuestsEl) mapGuestsEl.textContent = `동물 손님 ${guests}팀 방문 중`;
         }
 
@@ -1457,6 +1577,7 @@
         const state = {
             mode: 'visual',
             totalQuestions: 10,
+            selectedQuestions: 10,
             currentIndex: 0,
             questions: [],
             score: 0,
@@ -1478,7 +1599,8 @@
             if (bannerEl) bannerEl.textContent = `총 ${val}문제`;
 
             document.querySelectorAll('.mode-count-pill').forEach(el => {
-                el.textContent = `${val}문제`;
+                const cardMode = el.closest('[data-mode]')?.dataset.mode;
+                el.textContent = `${cardMode === 'equivalent' ? 5 : val}문제`;
             });
 
             document.querySelectorAll('.count-btn').forEach(btn => {
@@ -1496,6 +1618,7 @@
             if (isNaN(val)) val = 10;
             val = Math.max(1, Math.min(50, val));
             state.totalQuestions = val;
+            state.selectedQuestions = val;
             const inputEl = document.getElementById('custom-count-input');
             if (inputEl) inputEl.value = val;
             updateCountDisplays(val);
@@ -1506,6 +1629,7 @@
             const val = parseInt(rawVal, 10);
             if (!isNaN(val) && val >= 1 && val <= 50) {
                 state.totalQuestions = val;
+                state.selectedQuestions = val;
                 updateCountDisplays(val);
             }
         }
@@ -1515,7 +1639,7 @@
         }
 
         /* =====================================================================
-           5. QUESTION GENERATORS (4 MODES WITH RICH BANKS)
+           5. QUESTION GENERATORS (9 MODES)
            ===================================================================== */
         function genVisualQuestion() {
             const denPool = [2, 3, 4, 5, 6, 8, 9, 10, 12];
@@ -1782,6 +1906,136 @@
             }
         }
 
+        function formatDecimalUnits(units, decimalPlaces = 2) {
+            const scale = decimalPlaces === 1 ? 10 : 100;
+            const whole = Math.floor(units / scale);
+            const fraction = String(units % scale).padStart(decimalPlaces, '0');
+            return `${whole}.${fraction}`;
+        }
+
+        function buildDecimalOptions(answerUnits, decimalPlaces, maxUnits, extraUnits = []) {
+            const choices = new Set([answerUnits]);
+            extraUnits.forEach(value => {
+                if (Number.isInteger(value) && value >= 0 && value <= maxUnits) choices.add(value);
+            });
+            while (choices.size < 4) choices.add(randInt(0, maxUnits));
+            return shuffle([...choices]).map(units => ({ value: formatDecimalUnits(units, decimalPlaces) }));
+        }
+
+        function genDecimalQuestion(mode) {
+            let levelTag;
+            let promptText;
+            let displayHTML = '';
+            let explanation;
+            let hint;
+            let answerUnits;
+            let decimalPlaces = 2;
+            let maxUnits = 999;
+            let extraUnits = [];
+            let sig;
+
+            if (mode === 'decimal-place') {
+                levelTag = '5단계 · 소수의 자리';
+                decimalPlaces = Math.random() < 0.5 ? 1 : 2;
+                const denominator = decimalPlaces === 1 ? 10 : 100;
+                const maxNumerator = decimalPlaces === 1 ? 9 : 99;
+                const numerator = randInt(1, maxNumerator);
+                answerUnits = numerator;
+                maxUnits = maxNumerator;
+                const answer = formatDecimalUnits(answerUnits, decimalPlaces);
+                promptText = '분수와 크기가 같은 소수는 무엇일까요?';
+                displayHTML = `<div class="flex items-center justify-center gap-4"><span class="font-jua text-3xl text-[#4A3525]">${fracHTML(numerator, denominator, 'text-3xl')}</span><span class="font-jua text-3xl text-[#8C7058]">=</span><span class="font-jua text-4xl text-[#2A7B6F]">?</span></div>`;
+                explanation = `${fracHTML(numerator, denominator, 'text-xl')}은 소수로 <strong>${answer}</strong>이에요.`;
+                hint = '분모가 10이면 소수 첫째 자리, 100이면 소수 둘째 자리까지 써요.';
+                sig = `dec-place-${denominator}-${numerator}`;
+            } else if (mode === 'decimal-compare') {
+                levelTag = '6단계 · 소수 크기 비교';
+                const left = randInt(0, 999);
+                let right = randInt(0, 999);
+                while (right === left) right = randInt(0, 999);
+                answerUnits = Math.max(left, right);
+                extraUnits = [left, right];
+                const leftText = formatDecimalUnits(left);
+                const rightText = formatDecimalUnits(right);
+                promptText = '두 수를 비교해 더 큰 소수를 골라 보세요.';
+                displayHTML = `<div class="flex items-center justify-center gap-3 sm:gap-6"><span class="rounded-2xl bg-white border-2 border-[#EAD8BC] px-4 py-3 font-jua text-3xl sm:text-4xl text-[#4A3525]">${leftText}</span><span class="font-jua text-3xl text-[#8C7058]">?</span><span class="rounded-2xl bg-white border-2 border-[#EAD8BC] px-4 py-3 font-jua text-3xl sm:text-4xl text-[#4A3525]">${rightText}</span></div>`;
+                explanation = `<strong>${leftText}</strong>과 <strong>${rightText}</strong>를 비교하면 <strong>${formatDecimalUnits(answerUnits)}</strong>이 더 커요.`;
+                hint = '소수점 왼쪽부터 비교하고, 같은 자리까지 차례로 살펴보세요.';
+                sig = `dec-compare-${left}-${right}`;
+            } else if (mode === 'decimal-add') {
+                levelTag = '7단계 · 소수 덧셈';
+                const left = randInt(10, 399);
+                const right = randInt(10, 399);
+                answerUnits = left + right;
+                extraUnits = [answerUnits + 10, answerUnits - 10, answerUnits + 1];
+                const leftText = formatDecimalUnits(left);
+                const rightText = formatDecimalUnits(right);
+                const answer = formatDecimalUnits(answerUnits);
+                promptText = '소수점을 맞춰 두 수를 더해 보세요.';
+                displayHTML = `<div class="flex flex-wrap items-center justify-center gap-3 font-jua text-3xl sm:text-4xl text-[#4A3525]"><span>${leftText}</span><span class="text-[#FF8C42]">+</span><span>${rightText}</span><span>=</span><span class="text-[#2A7B6F]">?</span></div>`;
+                explanation = `${leftText} + ${rightText} = <strong>${answer}</strong>이에요. 소수점 자리를 맞춰 더해요.`;
+                hint = '소수점끼리 세로로 맞춘 뒤, 같은 자리의 숫자끼리 더하세요.';
+                sig = `dec-add-${left}-${right}`;
+            } else if (mode === 'decimal-subtract') {
+                levelTag = '8단계 · 소수 뺄셈';
+                const left = randInt(200, 999);
+                const right = randInt(10, left - 1);
+                answerUnits = left - right;
+                extraUnits = [answerUnits + 10, answerUnits - 10, answerUnits + 1];
+                const leftText = formatDecimalUnits(left);
+                const rightText = formatDecimalUnits(right);
+                const answer = formatDecimalUnits(answerUnits);
+                promptText = '소수점을 맞춰 남은 양을 계산해 보세요.';
+                displayHTML = `<div class="flex flex-wrap items-center justify-center gap-3 font-jua text-3xl sm:text-4xl text-[#4A3525]"><span>${leftText}</span><span class="text-[#FF8C42]">−</span><span>${rightText}</span><span>=</span><span class="text-[#2A7B6F]">?</span></div>`;
+                explanation = `${leftText} − ${rightText} = <strong>${answer}</strong>이에요. 소수점 자리를 맞춰 빼요.`;
+                hint = '소수점을 세로로 맞추고, 필요한 자리는 0으로 채워 계산해요.';
+                sig = `dec-subtract-${left}-${right}`;
+            } else {
+                levelTag = '9단계 · 생활 속 소수';
+                const isAddition = Math.random() < 0.5;
+                const ingredients = [
+                    { name: '밀가루', unit: 'kg' },
+                    { name: '우유', unit: 'L' },
+                    { name: '생크림', unit: 'L' }
+                ];
+                const ingredient = ingredients[randInt(0, ingredients.length - 1)];
+                let left;
+                let right;
+                if (isAddition) {
+                    left = randInt(20, 450);
+                    right = randInt(10, 450);
+                    answerUnits = left + right;
+                } else {
+                    left = randInt(200, 999);
+                    right = randInt(10, left - 1);
+                    answerUnits = left - right;
+                }
+                extraUnits = [answerUnits + 10, answerUnits - 10, answerUnits + 1];
+                const leftText = formatDecimalUnits(left);
+                const rightText = formatDecimalUnits(right);
+                const answer = formatDecimalUnits(answerUnits);
+                promptText = isAddition
+                    ? `반죽에 ${ingredient.name} ${leftText}${ingredient.unit}를 넣고 ${rightText}${ingredient.unit}를 더 넣었어요. 모두 몇 ${ingredient.unit}일까요?`
+                    : `준비한 ${ingredient.name} ${leftText}${ingredient.unit} 중 ${rightText}${ingredient.unit}를 사용했어요. 몇 ${ingredient.unit} 남았을까요?`;
+                displayHTML = `<div class="rounded-2xl bg-[#FFF5E4] border-2 border-[#EAD8BC] px-4 py-3 font-jua text-2xl sm:text-3xl text-[#4A3525]">${leftText} ${isAddition ? '+' : '−'} ${rightText} = ?</div>`;
+                explanation = `${leftText} ${isAddition ? '+' : '−'} ${rightText} = <strong>${answer}${ingredient.unit}</strong>이에요.`;
+                hint = '문제의 단위를 확인하고 소수점 자리를 맞춰 계산해요.';
+                sig = `dec-word-${isAddition ? 'add' : 'sub'}-${left}-${right}-${ingredient.name}`;
+            }
+
+            return {
+                type: 'decimal-mcq',
+                sig,
+                levelTag,
+                promptText,
+                displayHTML,
+                answer: formatDecimalUnits(answerUnits, decimalPlaces),
+                options: buildDecimalOptions(answerUnits, decimalPlaces, maxUnits, extraUnits),
+                explanation,
+                hint
+            };
+        }
+
         function buildQuestionSet(mode, total) {
             const list = [];
             const seen = new Set();
@@ -1790,7 +2044,8 @@
             while (list.length < total && guard < 400) {
                 guard++;
                 let q;
-                if (mode === 'visual') q = genVisualQuestion();
+                if (mode.startsWith('decimal-')) q = genDecimalQuestion(mode);
+                else if (mode === 'visual') q = genVisualQuestion();
                 else if (mode === 'equivalent') q = genEquivalentQuestion();
                 else if (mode === 'compare') q = genCompareQuestion();
                 else q = genArithmeticQuestion();
@@ -1849,6 +2104,7 @@
         function startGame(mode) {
             SFX.click();
             state.mode = mode;
+            state.totalQuestions = mode === 'equivalent' ? 5 : state.selectedQuestions;
             state.currentIndex = 0;
             state.score = 0;
             state.firstTryCorrect = 0;
@@ -1861,7 +2117,12 @@
                 visual: '1단계 · 피자·케이크 조각',
                 equivalent: '2단계 · 크기가 같은 분수',
                 compare: '3단계 · 배고픈 악어 비교',
-                arithmetic: '4단계 · 분수 덧셈·뺄셈'
+                arithmetic: '4단계 · 분수 덧셈·뺄셈',
+                'decimal-place': '5단계 · 소수의 자리',
+                'decimal-compare': '6단계 · 소수 크기 비교',
+                'decimal-add': '7단계 · 소수 덧셈',
+                'decimal-subtract': '8단계 · 소수 뺄셈',
+                'decimal-word': '9단계 · 생활 속 소수'
             };
             document.getElementById('badge-mode').textContent = modeLabels[mode] || '분수 요리';
             document.getElementById('q-total').textContent = state.totalQuestions;
@@ -1981,7 +2242,7 @@
                             ${q.cards.map((card, idx) => `
                                 <div data-action="flipCard" data-idx="${idx}" id="mcard-${idx}" class="memory-card h-24 sm:h-28 select-none">
                                     <div class="memory-card-inner relative w-full h-full pointer-events-none">
-                                        <div class="memory-card-front absolute inset-0 bg-gradient-to-br from-[#4ECDC4] to-[#2EC4B6] border-3 border-[#1D5B53] rounded-2xl flex items-center justify-center shadow">
+                                        <div class="memory-card-front absolute inset-0 bg-[#2EC4B6] border-3 border-[#1D5B53] rounded-2xl flex items-center justify-center shadow">
                                             ${ICONS.cardBackStar}
                                         </div>
                                         <div class="memory-card-back absolute inset-0 bg-white border-3 border-[#FFD166] rounded-2xl flex items-center justify-center shadow font-jua text-[#4A3525]">
@@ -2091,6 +2352,22 @@
                                 <button type="button" data-action="submitArithmetic" data-num="${opt.num}" data-den="${opt.den}"
                                     class="option-btn btn-cute bg-white hover:bg-[#F4F3FF] border-3 border-[#9D8DF1] rounded-2xl py-2.5 px-4 font-jua text-[#4A3525]">
                                     ${fracHTML(opt.num, opt.den, 'text-2xl sm:text-3xl')}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (q.type === 'decimal-mcq') {
+                body.innerHTML = `
+                    <div class="w-full text-center space-y-4 animate-pop">
+                        <span class="inline-block bg-[#F0FBF9] border border-[#64DFDF] text-[#1D5B53] font-jua text-sm px-3 py-1 rounded-full">${q.levelTag}</span>
+                        <h3 class="font-jua text-xl sm:text-3xl text-[#4A3525]">${q.promptText}</h3>
+                        ${q.displayHTML ? `<div class="mx-auto max-w-xl bg-[#FFFDF5] border-2 border-[#EAD8BC] rounded-2xl p-4 sm:p-5">${q.displayHTML}</div>` : ''}
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto pt-2">
+                            ${q.options.map(opt => `
+                                <button type="button" data-action="submitDecimal" data-answer="${opt.value}"
+                                    class="option-btn btn-cute bg-white hover:bg-[#F0FBF9] border-3 border-[#64DFDF] rounded-2xl py-3 px-3 font-jua text-2xl sm:text-3xl text-[#4A3525]">
+                                    ${opt.value}
                                 </button>
                             `).join('')}
                         </div>
@@ -2295,6 +2572,19 @@
             }
         }
 
+        function submitDecimal(answer, btnEl) {
+            const q = state.questions[state.currentIndex];
+            if (answer === q.answer) {
+                btnEl.classList.add('bg-[#E6FAF7]', 'border-[#2EC4B6]');
+                disableOptionButtons();
+                handleCorrectAnswer();
+            } else {
+                btnEl.classList.add('bg-[#FFF0F3]', 'border-[#FF4D6D]', 'animate-wiggle');
+                btnEl.disabled = true;
+                handleWrongAnswer(`<p class="font-jua text-sm sm:text-base text-[#4A3525]">${q.hint}</p>`);
+            }
+        }
+
         /* =====================================================================
            8. ANSWER FEEDBACK, SCORING & REVIEW
            ===================================================================== */
@@ -2308,16 +2598,17 @@
 
             const q = state.questions[state.currentIndex];
             let earnedBakeryCoins = 0;
+            const pointMultiplier = state.mode === 'equivalent' ? 2 : 1;
             if (!state.hasAttemptedCurrent) {
                 state.firstTryCorrect++;
                 state.combo++;
                 if (state.combo > state.maxCombo) state.maxCombo = state.combo;
                 const comboBonus = Math.min(state.combo - 1, 5) * 20;
                 state.score += 100 + comboBonus;
-                earnedBakeryCoins = 10 + Math.min(state.combo - 1, 5) * 2;
+                earnedBakeryCoins = state.mode === 'visual' ? 2 : (10 + Math.min(state.combo - 1, 5) * 2) * pointMultiplier;
             } else {
                 state.score += 50;
-                earnedBakeryCoins = 5;
+                earnedBakeryCoins = state.mode === 'visual' ? 2 : 5 * pointMultiplier;
             }
             addBakeryPoints(earnedBakeryCoins);
             updateHUD();
@@ -2393,10 +2684,12 @@
             spawnCelebration(window.innerWidth * 0.7, window.innerHeight * 0.4, 40);
 
             const accuracy = Math.round((state.firstTryCorrect / state.totalQuestions) * 100);
-            const clearBonusPoints = Math.max(10, Math.round(accuracy / 5));
+            const clearBonusMultiplier = state.mode === 'equivalent' ? 2 : 1;
+            const clearBonusPoints = state.mode === 'visual' ? 0 : Math.max(10, Math.round(accuracy / 5)) * clearBonusMultiplier;
+            const scoreBonusText = clearBonusPoints > 0 ? ` (+${clearBonusPoints}P)` : '';
             addBakeryPoints(clearBonusPoints);
 
-            document.getElementById('res-score').textContent = `${state.score}점 (+${clearBonusPoints}P)`;
+            document.getElementById('res-score').textContent = `${state.score}점${scoreBonusText}`;
             document.getElementById('res-accuracy').textContent = `${accuracy}%`;
             document.getElementById('res-combo').textContent = `${state.maxCombo}연속`;
 
@@ -2437,7 +2730,7 @@
         const CUSTOMER_GREETINGS = [
             '갓 구운 피자 냄새가 온 마을에 가득해요!',
             '1/4 조각 딸기 케이크 하나 포장해 주세요!',
-            '우리 분수 베이커리 마을이 점점 더 멋져져요!',
+            '우리 분수 베이커리 도시가 점점 더 활기차져요!',
             '달콤한 판 초콜릿이랑 허니 와플 최고예요!',
             '마을 요소들을 눌러보며 숨은 이야기를 찾아보세요!'
         ];
@@ -2484,14 +2777,16 @@
             const tod = townState.timeOfDay;
             const isNight = tod === 'night';
             const isSunset = tod === 'sunset';
+            const cityOwnedCount = CITY_ITEMS.reduce((count, item) => count + Number(has(item.id)), 0);
+            const cityProgress = cityOwnedCount / CITY_ITEMS.length;
 
-            // Sky & Environment Palette by Time of Day
-            const skyTop = isNight ? '#1B263B' : isSunset ? '#FF9E6D' : '#BCE8FF';
-            const skyBottom = isNight ? '#415A77' : isSunset ? '#FFE0A3' : '#F2FBFF';
-            const hillFar = isNight ? '#3A6B5C' : isSunset ? '#8AC98C' : '#B7E4C7';
-            const hillNear = isNight ? '#2D5A4C' : isSunset ? '#6BBF79' : '#80ED99';
-            const meadowGround = isNight ? '#264E42' : isSunset ? '#7BD389' : '#95F2A6';
-            const windowGlow = isNight ? '#FFE66D' : isSunset ? '#FFF3B0' : '#FFFDF5';
+            const meadowSky = isNight ? '#415A77' : isSunset ? '#F5D1A7' : '#BCE8FF';
+            const citySky = isNight ? '#354551' : isSunset ? '#D9A17E' : '#B9CFD0';
+            const skyTop = cityOwnedCount === 0 ? meadowSky : citySky;
+            const skylineColor = isNight ? '#46545B' : isSunset ? '#AE806F' : '#A6B0AA';
+            const streetColor = isNight ? '#59636A' : isSunset ? '#C9B09A' : '#C8C9C1';
+            const pavementColor = isNight ? '#3D4C53' : isSunset ? '#D7C4AF' : '#D9D6CC';
+            const windowGlow = isNight ? '#F6D891' : isSunset ? '#F5D9A6' : '#FFF2D7';
 
             // Main Building Dimensions (Starts at Tier 0 = Empty Lot!)
             const bWidth = tier <= 1 ? 216 : tier === 2 ? 256 : 284;
@@ -2506,19 +2801,12 @@
 
             let svg = `<svg viewBox="0 0 720 430" class="w-full h-auto block select-none">
                 <defs>
-                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="${skyTop}"/>
-                        <stop offset="100%" stop-color="${skyBottom}"/>
-                    </linearGradient>
-                    <linearGradient id="streamGrad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#48CAE4"/>
-                        <stop offset="50%" stop-color="#90E0EF"/>
-                        <stop offset="100%" stop-color="#48CAE4"/>
-                    </linearGradient>
+                    <filter id="mapShadow" x="-25%" y="-25%" width="150%" height="160%">
+                        <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#344044" flood-opacity="0.2"/>
+                    </filter>
                 </defs>
 
-                <!-- 1. Sky Background -->
-                <rect x="0" y="0" width="720" height="430" fill="url(#skyGrad)"/>
+                <rect x="0" y="0" width="720" height="430" fill="${skyTop}"/>
             `;
 
             // Stars for Night Mode or Warm Sun
@@ -2535,7 +2823,7 @@
                 `;
             } else {
                 svg += `
-                    <g class="map-clickable" data-speech="${isSunset ? '노을빛으로 물든 초원이 정말 포근해요!' : '햇살 가득한 푸른 초원! 포인트 상점에서 첫 빵집을 지어보아요!'}">
+                    <g class="map-clickable" data-speech="${isSunset ? (cityOwnedCount === 0 ? '노을빛이 초원 위로 내려앉았어요.' : '저녁 햇살이 도심 거리를 따뜻하게 비춰요!') : (cityOwnedCount === 0 ? '푸른 초원에 첫 건물을 지어보아요!' : '오늘도 북적이는 거리와 시장으로 가볼까요?')}">
                         <circle cx="638" cy="${isSunset ? 92 : 54}" r="28" fill="${isSunset ? '#FF7B00' : '#FFD166'}" stroke="#F4A261" stroke-width="3"/>
                         <circle cx="638" cy="${isSunset ? 92 : 54}" r="20" fill="#FFE699"/>
                     </g>
@@ -2566,20 +2854,113 @@
                 `;
             }
 
-            // 2. Open Grassy Hills & Empty Meadow Base
-            svg += `
-                <path d="M0 268 Q155 210 340 264 T720 254 L720 430 L0 430 Z" fill="${hillFar}"/>
-                <path d="M0 288 Q245 252 485 286 T720 278 L720 430 L0 430 Z" fill="${hillNear}"/>
-                <rect x="0" y="300" width="720" height="130" fill="${meadowGround}"/>
-                <line x1="0" y1="300" x2="720" y2="300" stroke="#52B788" stroke-width="2.5"/>
+            // 2. Dense neighborhood blocks, sidewalks, and the bakery boulevard
+            const skylineBlocks = [
+                [0, 176, 62, 88, '#A9B0AA'], [66, 198, 52, 66, '#B8B5AA'], [122, 158, 68, 106, '#959F9D'],
+                [194, 186, 62, 78, '#B6AA9A'], [260, 168, 60, 96, '#929E9F'], [324, 194, 72, 70, '#A8AAA1'],
+                [400, 165, 64, 99, '#9BA5A3'], [468, 185, 66, 79, '#B8A89B'], [538, 154, 70, 110, '#929D9D'],
+                [612, 177, 64, 87, '#A9ABA4'], [680, 201, 40, 63, '#B7B2A7']
+            ];
+            const skyline = skylineBlocks.map(([x, y, w, h, color], index) => {
+                const floors = Math.floor(h / 18);
+                const windows = Array.from({ length: floors }, (_, row) =>
+                    [0, 1, 2].filter((column) => column * 16 + 10 < w).map((column) =>
+                        `<rect x="${x + 7 + column * 16}" y="${y + 9 + row * 15}" width="7" height="6" fill="${windowGlow}" opacity=".76"/>`
+                    ).join('')
+                ).join('');
+                const roof = index % 3 === 0
+                    ? `<path d="M${x + 8} ${y}h${w - 16}l-5 -8h-${w - 6}z" fill="#776C61"/>`
+                    : `<rect x="${x + 6}" y="${y - 4}" width="${w - 12}" height="5" fill="#776C61"/>`;
+                return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${isNight ? '#47545A' : isSunset ? skylineColor : color}"/>${roof}${windows}</g>`;
+            }).join('');
 
-                <!-- Tiny Wildflower Tufts in Empty Grass -->
-                <g opacity="0.85">
-                    <circle cx="92" cy="346" r="3" fill="#FFF"/><circle cx="98" cy="350" r="2.5" fill="#FFD166"/>
-                    <circle cx="615" cy="342" r="3" fill="#FFF"/><circle cx="622" cy="346" r="2.5" fill="#FF8FA3"/>
-                    <circle cx="170" cy="396" r="2.5" fill="#FFD166"/><circle cx="545" cy="398" r="2.5" fill="#FFF"/>
+            svg += `
+                <g opacity="${1 - cityProgress}">
+                    <path d="M0 268C52 239 99 233 150 260C206 226 260 230 309 260C361 230 415 232 466 261C526 227 579 232 626 261C662 241 693 245 720 257V430H0Z" fill="#BBD59A"/>
+                    <path d="M0 286C73 260 155 265 218 287C293 254 367 266 430 289C522 257 612 266 720 282V430H0Z" fill="#8FBC75"/>
+                    <path d="M0 303C155 282 246 298 360 293C482 286 596 287 720 301V430H0Z" fill="${isNight ? '#52775C' : '#A3CC7B'}"/>
+                    <path d="M352 430C347 405 383 392 376 369C368 347 342 341 348 321C351 311 357 305 360 298" fill="none" stroke="#9C8057" stroke-width="52" stroke-linecap="round"/>
+                    <path d="M352 430C347 405 383 392 376 369C368 347 342 341 348 321C351 311 357 305 360 298" fill="none" stroke="#E3CC9D" stroke-width="42" stroke-linecap="round"/>
+                    <g fill="none" stroke="#5C8D59" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M114 358q-5-14-9-17m9 17q0-16 5-21m-5 21q7-13 13-14"/>
+                        <path d="M600 378q-5-14-9-17m9 17q0-16 5-21m-5 21q7-13 13-14"/>
+                        <path d="M218 414q-5-14-9-17m9 17q0-16 5-21m-5 21q7-13 13-14"/>
+                    </g>
+                    <g fill="#FFF4D6">
+                        <circle cx="106" cy="340" r="4"/><circle cx="114" cy="336" r="3"/><circle cx="122" cy="340" r="3"/>
+                        <circle cx="593" cy="359" r="4"/><circle cx="601" cy="355" r="3"/><circle cx="609" cy="359" r="3"/>
+                        <circle cx="212" cy="396" r="3"/><circle cx="220" cy="392" r="2.5"/><circle cx="228" cy="396" r="2.5"/>
+                    </g>
+                    <g fill="#668B58" stroke="#55734D" stroke-width="1.5">
+                        <path d="M48 298V274h5v24Z"/><circle cx="50" cy="270" r="17"/><circle cx="38" cy="278" r="10"/><circle cx="62" cy="278" r="10"/>
+                        <path d="M662 300V276h5v24Z"/><circle cx="664" cy="272" r="17"/><circle cx="652" cy="280" r="10"/><circle cx="676" cy="280" r="10"/>
+                    </g>
+                </g>
+
+                <g opacity="${Math.min(1, cityOwnedCount / 12)}">
+                    <g opacity="${isNight ? '.78' : '.94'}">${skyline}</g>
+                </g>
+
+                <g opacity="${cityProgress}">
+                    <rect x="0" y="258" width="720" height="172" fill="${pavementColor}"/>
+                    <rect x="0" y="261" width="720" height="15" fill="${isNight ? '#707A7B' : '#EEE8DC'}"/>
+                    <rect x="0" y="276" width="720" height="4" fill="#9A9991" opacity=".65"/>
+
+                    <path d="M0 319H720V354H0Z" fill="${streetColor}"/>
+                    <path d="M0 319H720M0 354H720" stroke="${isNight ? '#8B9390' : '#F4E7D1'}" stroke-width="3"/>
+                    <path d="M327 276H393V430H327Z" fill="${streetColor}"/>
+                    <path d="M327 276V430M393 276V430" stroke="${isNight ? '#8B9390' : '#F4E7D1'}" stroke-width="3"/>
+                    <path d="M0 336H720M360 276V430" stroke="${isNight ? '#D0C39B' : '#F7E6B9'}" stroke-width="2" stroke-dasharray="12 14" opacity=".82"/>
+
+                    <g fill="${isNight ? '#E5D8B2' : '#FFF8E9'}" opacity=".9">
+                        <rect x="304" y="322" width="8" height="27" rx="2"/><rect x="316" y="322" width="8" height="27" rx="2"/>
+                        <rect x="396" y="322" width="8" height="27" rx="2"/><rect x="408" y="322" width="8" height="27" rx="2"/>
+                    </g>
+                    <g stroke="#B5B0A4" stroke-width="1" opacity=".34">
+                        <path d="M0 291H720M0 302H720M0 367H720M0 381H720M0 395H720M0 409H720"/>
+                        <path d="M45 280V319M90 280V319M135 280V319M180 280V319M225 280V319M270 280V319M450 280V319M495 280V319M540 280V319M585 280V319M630 280V319M675 280V319"/>
+                    </g>
+                    <g fill="#788C78" stroke="#687B6D" stroke-width="2">
+                        <rect x="52" y="286" width="46" height="20" rx="8"/><circle cx="67" cy="284" r="13" fill="#82967F"/><circle cx="88" cy="283" r="12" fill="#738A74"/>
+                        <rect x="622" y="286" width="46" height="20" rx="8"/><circle cx="637" cy="284" r="13" fill="#82967F"/><circle cx="658" cy="283" r="12" fill="#738A74"/>
+                    </g>
+                    <g fill="#E7D5B9" stroke="#817763" stroke-width="1.5">
+                        <rect x="112" y="294" width="32" height="7" rx="3"/><path d="M117 301v6m22-6v6"/>
+                        <rect x="576" y="294" width="32" height="7" rx="3"/><path d="M581 301v6m22-6v6"/>
+                    </g>
+                    <g fill="#F0E9DB" opacity=".75">
+                        <circle cx="35" cy="383" r="2"/><circle cx="167" cy="389" r="2"/><circle cx="552" cy="380" r="2"/><circle cx="690" cy="398" r="2"/>
+                    </g>
                 </g>
             `;
+
+            const cityMapAssets = CITY_ITEMS.filter((item) => has(item.id)).map((item) => {
+                const slot = item.citySlot;
+                const side = slot % 10 < 5 ? 'left' : 'right';
+                const column = slot % 5;
+                const row = Math.floor(slot / 10);
+                const x = (side === 'left' ? 7 : 495) + column * 45;
+                const baseY = 278 + row * 31;
+                const height = 18 + item.cityFloors * 8;
+                const windows = Array.from({ length: Math.min(item.cityFloors, 5) }, (_, floor) =>
+                    [0, 1].map((columnIndex) => `<rect x="${7 + columnIndex * 15}" y="${16 + floor * 8}" width="7" height="5" rx="1" fill="${windowGlow}"/>`).join('')
+                ).join('');
+                const roof = item.cityKind === 'civic'
+                    ? '<path d="M1 12L19 2L37 12Z" fill="#766B5D"/>'
+                    : item.cityKind === 'retail'
+                        ? '<path d="M2 12H36L33 18H5Z" fill="#F0E5D0"/>'
+                        : item.cityKind === 'transit'
+                            ? '<rect x="3" y="8" width="32" height="5" fill="#687B82"/>'
+                            : '<rect x="3" y="8" width="32" height="4" fill="#766B5D"/>';
+                const park = item.cityKind === 'park';
+                return `<g class="map-clickable" data-speech="도시 시설: ${item.name}" transform="translate(${x},${baseY - height})" filter="url(#mapShadow)">
+                    ${park
+                        ? `<rect x="0" y="${height - 11}" width="38" height="12" rx="4" fill="#7E9678" stroke="#596F59" stroke-width="1.5"/><circle cx="11" cy="${height - 18}" r="8" fill="#71896D"/><circle cx="25" cy="${height - 19}" r="9" fill="#8EA17A"/><path d="M7 ${height - 7}v7m21-7v7" stroke="#775F49" stroke-width="2"/>`
+                        : `<rect x="1" y="12" width="36" height="${height - 12}" rx="2" fill="${item.cityColor}" stroke="#625B52" stroke-width="1.5"/>${roof}${windows}<rect x="15" y="${height - 12}" width="8" height="12" rx="3" fill="#E8D6B9" stroke="#625B52" stroke-width="1"/>${item.cityKind === 'retail' ? `<rect x="2" y="${height - 21}" width="34" height="6" fill="#E8D6B9" stroke="#625B52" stroke-width="1"/>` : ''}`}
+                    <ellipse cx="19" cy="${height + 2}" rx="20" ry="3" fill="#36474B" opacity=".22"/>
+                </g>`;
+            }).join('');
+            svg += cityMapAssets;
 
             // Item: Golden Wheat Field on Far Left Hill
             if (has('wheat_field')) {
@@ -2634,7 +3015,7 @@
                     <rect x="0" y="300" width="720" height="130" fill="#F6E8D2"/>
                     <line x1="0" y1="300" x2="720" y2="300" stroke="#D4B895" stroke-width="3"/>
                     <ellipse cx="360" cy="338" rx="250" ry="30" fill="#EFE0C6" stroke="#DEC7A4" stroke-width="2"/>
-                    <path d="M0 384 Q180 370 360 384 T720 380 L720 430 L0 430 Z" fill="url(#streamGrad)"/>
+                    <path d="M0 384 Q180 370 360 384 T720 380 L720 430 L0 430 Z" fill="#74AEB7"/>
                     <path d="M40 398 Q90 393 140 398 M240 406 Q300 401 360 406 M490 396 Q560 391 630 396" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/>
                 `;
             }
@@ -2760,7 +3141,7 @@
             // 4. Center Lot: Tier 0 = Empty Lot Sign & Picnic Mat | Tier 1~4 = Bakery Building!
             if (tier === 0) {
                 svg += `
-                    <g class="map-clickable" data-speech="여기는 우리 베이커리가 들어설 자리예요! 상점에서 '1단계: 작은 통나무 빵집 오두막(30P)'을 지어보세요!" transform="translate(274, 246)">
+                    <g class="map-clickable" data-speech="여기는 우리 베이커리가 들어설 자리예요! 상점에서 '1단계: 작은 통나무 빵집 오두막(30P)'을 지어보세요!" transform="translate(274, 246)" filter="url(#mapShadow)">
                         <!-- Dotted Lot Outline -->
                         <rect x="0" y="34" width="172" height="30" rx="8" fill="rgba(255, 253, 240, 0.45)" stroke="#7F5539" stroke-width="2.2" stroke-dasharray="7 5"/>
                         <!-- Cute Wooden Plot Signpost -->
@@ -2773,7 +3154,7 @@
                     </g>
                 `;
             } else {
-                svg += `<g class="map-clickable" data-speech="어서 오세요! 달콤 짭짤 분수 베이커리입니다!">`;
+                svg += `<g class="map-clickable" data-speech="어서 오세요! 달콤 짭짤 분수 베이커리입니다!" filter="url(#mapShadow)">`;
                 svg += `
                     <rect x="${bLeft}" y="${groundY - firstFloorH}" width="${bWidth}" height="${firstFloorH}" rx="6"
                           fill="${tier >= 2 ? '#FFF3E0' : '#FFE8D6'}" stroke="#4A3525" stroke-width="3"/>
@@ -2973,7 +3354,7 @@
 
             // 5. Little Pastry Chef Mascot (Always present on the meadow)
             svg += `
-                <g class="map-clickable" data-speech="${tier === 0 ? '푸른 초원 위에 우리만의 첫 빵집 오두막을 세워보아요!' : '분수 문제를 풀고 우리 베이커리 마을을 계속 확장해요!'}" transform="translate(414, 304)">
+                <g class="map-clickable" data-speech="${tier === 0 ? '이 도심 한가운데 우리 베이커리의 새 건물을 세워보아요!' : '분수 문제를 풀고 베이커리 도시를 더 크게 키워요!'}" transform="translate(414, 304)">
                     <ellipse cx="18" cy="46" rx="12" ry="4" fill="rgba(74,53,37,0.2)"/>
                     <rect x="9" y="25" width="18" height="19" rx="7" fill="#FFFFFF" stroke="#4A3525" stroke-width="2.2"/>
                     <circle cx="18" cy="17" r="10.5" fill="#FFE0BD" stroke="#4A3525" stroke-width="2.2"/>
@@ -3151,7 +3532,7 @@
             SFX.fanfare();
             spawnCelebration(window.innerWidth * 0.5, window.innerHeight * 0.35, 45);
             triggerBakerySpeech(`짜잔! '${item.name}'이(가) 베이커리 마을에 설치되었어요!`);
-            showShopToast(`축하해요! '${item.name}' 구매 완료! 위쪽 마을 맵을 확인해 보세요!`, true);
+            showShopToast(`축하해요! '${item.name}' 구매 완료! 위쪽 도시 지도를 확인해 보세요!`, true);
             renderShopItems();
 
             const mapBox = document.getElementById('bakery-map-svg-container');
@@ -3175,7 +3556,7 @@
             townState.points = 0;
             townState.ownedItems = [];
             townState.dailyBonusClaimed = false;
-            townState.speechText = '새로운 분수 베이커리 마을이 시작되었어요!';
+            townState.speechText = '새로운 베이커리 도시를 다시 시작해요!';
             saveTownState();
             updateWalletUI();
             updateBonusButtonUI();
@@ -3279,6 +3660,9 @@
                         parseInt(actionEl.getAttribute('data-den'), 10),
                         actionEl
                     );
+                    break;
+                case 'submitDecimal':
+                    submitDecimal(actionEl.getAttribute('data-answer'), actionEl);
                     break;
                 case 'nextQuestion':
                     nextQuestion();
