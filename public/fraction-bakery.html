@@ -314,7 +314,7 @@
                                 <circle cx="12" cy="12" r="5" fill="#FFF" stroke="#FF6B8B" stroke-width="2"/>
                                 <circle cx="12" cy="12" r="2" fill="#FF6B8B"/>
                             </svg>
-                            <span>레벨 2 외 문제 수 정하기:</span>
+                            <span>모든 레벨 문제 수 정하기:</span>
                         </span>
 
                         <!-- Stepper & Direct Number Input -->
@@ -357,7 +357,7 @@
                     <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#FFD166">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                     </svg>
-                    <span>레벨 2는 5문제, 다른 레벨은 설정한 수로 시작해요.</span>
+                    <span>모든 레벨이 설정한 문제 수로 시작해요.</span>
                 </div>
             </div>
 
@@ -1604,7 +1604,7 @@
 
             document.querySelectorAll('.mode-count-pill').forEach(el => {
                 const cardMode = el.closest('[data-mode]')?.dataset.mode;
-                el.textContent = `${cardMode === 'equivalent' ? 5 : val}문제`;
+                el.textContent = `${val}문제`;
             });
 
             document.querySelectorAll('.count-btn').forEach(btn => {
@@ -2109,7 +2109,7 @@
             if (mode && mode.startsWith('decimal-')) return;
             SFX.click();
             state.mode = mode;
-            state.totalQuestions = mode === 'equivalent' ? 5 : state.selectedQuestions;
+            state.totalQuestions = state.selectedQuestions;
             state.currentIndex = 0;
             state.score = 0;
             state.firstTryCorrect = 0;
