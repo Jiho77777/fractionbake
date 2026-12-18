@@ -2907,33 +2907,43 @@
                 </defs>
 
                 <rect x="0" y="0" width="1080" height="600" fill="${skyTop}"/>
-                <!-- Expanded outer districts: the town itself now has a larger world, not just a zoomed view. -->
-                <path d="M0 0H1080V600H0Z" fill="${isNight ? '#243D4A' : isSunset ? '#F4D7B4' : '#DDF0D0'}"/>
-                <path d="M0 170Q150 115 300 170T600 170T900 170T1080 160V600H0Z" fill="${isNight ? '#355C4C' : '#A9CE8A'}"/>
-                <path d="M0 455Q170 420 340 460T680 455T1080 450V600H0Z" fill="${isNight ? '#294C43' : '#91BD78'}"/>
-                <path d="M0 300C150 270 205 315 290 350M790 330C900 285 970 300 1080 260M540 0C520 90 555 125 570 170M560 500C620 530 700 545 780 600" fill="none" stroke="#A88B62" stroke-width="48" stroke-linecap="round"/>
-                <path d="M0 300C150 270 205 315 290 350M790 330C900 285 970 300 1080 260M540 0C520 90 555 125 570 170M560 500C620 530 700 545 780 600" fill="none" stroke="#E7D5AE" stroke-width="38" stroke-linecap="round"/>
-                <g opacity=".96">
-                    <g class="map-clickable" data-speech="마을 북쪽에는 아기자기한 주택가가 있어요!" transform="translate(42 82)">
-                        <rect x="0" y="35" width="82" height="62" rx="5" fill="#F4A261" stroke="#76543B" stroke-width="3"/>
-                        <path d="M-8 38L41 0L90 38Z" fill="#C96B55" stroke="#76543B" stroke-width="3"/>
-                        <rect x="31" y="62" width="20" height="35" rx="3" fill="#7A5140"/><rect x="10" y="52" width="17" height="17" fill="#DDF4FF"/><rect x="57" y="52" width="17" height="17" fill="#DDF4FF"/>
-                    </g>
-                    <g class="map-clickable" data-speech="새로운 상점들이 모여 있는 동쪽 거리예요!" transform="translate(965 92)">
-                        <rect x="0" y="34" width="92" height="68" rx="5" fill="#F6C85F" stroke="#76543B" stroke-width="3"/>
-                        <path d="M-7 36L46 0L99 36Z" fill="#E76F51" stroke="#76543B" stroke-width="3"/>
-                        <rect x="30" y="63" width="31" height="39" rx="3" fill="#8D5A44"/><rect x="8" y="49" width="17" height="18" fill="#DDF4FF"/><rect x="68" y="49" width="16" height="18" fill="#DDF4FF"/>
-                    </g>
-                    <g class="map-clickable" data-speech="남쪽 공원에서 잠깐 쉬어가도 좋아요!" transform="translate(55 520)">
-                        <circle cx="42" cy="32" r="32" fill="#6FAF70"/><circle cx="42" cy="8" r="22" fill="#83C77D"/><rect x="37" y="45" width="10" height="30" rx="3" fill="#8B6245"/>
-                        <circle cx="95" cy="43" r="25" fill="#76B875"/><rect x="91" y="58" width="8" height="23" fill="#8B6245"/>
-                    </g>
-                    <g class="map-clickable" data-speech="마을 외곽에도 새로운 공간이 계속 펼쳐져요!" transform="translate(905 515)">
-                        <rect x="0" y="36" width="112" height="48" rx="12" fill="#F7E6B5" stroke="#8B7555" stroke-width="3"/>
-                        <path d="M12 36V12H100V36" fill="#E7A8A8" stroke="#8B7555" stroke-width="3"/>
-                        <path d="M22 12V0M90 12V0" stroke="#8B7555" stroke-width="5"/>
-                    </g>
+
+                <!-- Bakery 1: connected garden-suburb district -->
+                <rect x="0" y="0" width="1080" height="600" fill="#DDF0D0"/>
+                <path d="M0 0H1080V600H0Z" fill="#DDF0D0"/>
+                <path d="M0 115Q130 65 255 120T510 115T780 110T1080 120V600H0Z" fill="#B9D99A"/>
+                <path d="M0 490Q190 440 365 492T720 485T1080 475V600H0Z" fill="#9BC77D"/>
+                <!-- Every outer road meets the original town road at its exact edge. -->
+                <path d="M0 435C55 435 92 435 137 435M943 435C990 425 1034 385 1080 345M540 0C540 110 540 235 540 368M540 541C540 560 540 580 540 600" fill="none" stroke="#A88B62" stroke-width="56" stroke-linecap="round"/>
+                <path d="M0 435C55 435 92 435 137 435M943 435C990 425 1034 385 1080 345M540 0C540 110 540 235 540 368M540 541C540 560 540 580 540 600" fill="none" stroke="#E7D5AE" stroke-width="44" stroke-linecap="round"/>
+                <path d="M0 406C60 406 96 406 137 406M943 406C1000 396 1040 355 1080 315M512 0V368M568 541V600" fill="none" stroke="#F7EBD1" stroke-width="3" stroke-dasharray="10 12" opacity=".9"/>
+                <!-- North homes -->
+                <g class="map-clickable" data-speech="북쪽 주택가에는 정원이 있는 아담한 집들이 모여 있어요!" transform="translate(54 80)">
+                    <rect x="0" y="34" width="82" height="62" rx="5" fill="#F4A261" stroke="#76543B" stroke-width="3"/>
+                    <path d="M-8 38L41 0L90 38Z" fill="#C96B55" stroke="#76543B" stroke-width="3"/>
+                    <rect x="31" y="62" width="20" height="34" rx="3" fill="#7A5140"/><rect x="10" y="52" width="17" height="17" fill="#DDF4FF"/><rect x="57" y="52" width="17" height="17" fill="#DDF4FF"/>
+                    <circle cx="-12" cy="94" r="17" fill="#70A96B"/><circle cx="96" cy="95" r="19" fill="#79B56E"/>
                 </g>
+                <g class="map-clickable" data-speech="작은 꽃시장과 빵 배달 가게가 있는 동쪽 거리예요!" transform="translate(962 112)">
+                    <rect x="0" y="34" width="88" height="68" rx="5" fill="#F6C85F" stroke="#76543B" stroke-width="3"/>
+                    <path d="M-7 36L44 0L95 36Z" fill="#E76F51" stroke="#76543B" stroke-width="3"/>
+                    <rect x="29" y="63" width="30" height="39" rx="3" fill="#8D5A44"/><rect x="8" y="49" width="16" height="18" fill="#DDF4FF"/><rect x="65" y="49" width="16" height="18" fill="#DDF4FF"/>
+                    <path d="M-4 45H92" stroke="#FFF4D6" stroke-width="7" stroke-dasharray="12 7"/>
+                </g>
+                <!-- South garden park -->
+                <g class="map-clickable" data-speech="남쪽 커다란 정원 공원에서 쉬어가요!" transform="translate(55 505)">
+                    <circle cx="42" cy="32" r="32" fill="#6FAF70"/><circle cx="42" cy="8" r="22" fill="#83C77D"/><rect x="37" y="45" width="10" height="30" rx="3" fill="#8B6245"/>
+                    <circle cx="112" cy="42" r="25" fill="#76B875"/><rect x="108" y="58" width="8" height="23" fill="#8B6245"/>
+                    <path d="M155 60q28-32 56 0" fill="none" stroke="#E9D6A8" stroke-width="8" stroke-linecap="round"/>
+                    <circle cx="184" cy="43" r="9" fill="#FF8FA3"/>
+                </g>
+                <g class="map-clickable" data-speech="마을 남동쪽에는 작은 농장과 과수원이 있어요!" transform="translate(900 500)">
+                    <rect x="0" y="40" width="118" height="45" rx="10" fill="#F7E6B5" stroke="#8B7555" stroke-width="3"/>
+                    <path d="M12 40V14H106V40" fill="#E7A8A8" stroke="#8B7555" stroke-width="3"/>
+                    <path d="M24 14V0M94 14V0" stroke="#8B7555" stroke-width="5"/>
+                    <circle cx="132" cy="66" r="15" fill="#6FAF70"/><circle cx="158" cy="66" r="15" fill="#83C77D"/>
+                </g>
+                <g fill="#6FAF70"><circle cx="200" cy="190" r="22"/><circle cx="230" cy="205" r="17"/><circle cx="835" cy="155" r="24"/><circle cx="875" cy="175" r="18"/></g>
                 <g transform="translate(137 59) scale(1.12)">
             `;
 
