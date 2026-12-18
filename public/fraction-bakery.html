@@ -171,7 +171,7 @@
         #map-zoom-label { min-width:54px; text-align:center; color:#7A4B2B; font:bold 14px 'Jua',sans-serif; }
         #map-viewport { position:relative; width:100%; height:clamp(440px,68vh,720px); overflow:auto; overscroll-behavior:contain; border-radius:18px; background:radial-gradient(circle at 18% 20%,rgba(255,255,255,.7) 0 2px,transparent 3px),radial-gradient(circle at 78% 66%,rgba(255,255,255,.55) 0 2px,transparent 3px),linear-gradient(145deg,#DFF4FF,#EAF7E9 55%,#FFF2D9); border:1px solid rgba(117,150,143,.25); cursor:grab; touch-action:none; scrollbar-color:#D8B98F #FFF8EC; }
         #map-viewport.is-dragging { cursor:grabbing; }
-        #bakery-map-svg-container { width:1100px; max-width:none; margin:0; }
+        #bakery-map-svg-container { width:1650px; max-width:none; margin:0; }
         #bakery-map-svg-container svg { width:100%; height:auto; display:block; filter:drop-shadow(0 8px 18px rgba(48,68,58,.10)); }
         @media (max-width:640px) { .map-toolbar { padding:8px; } .map-toolbar-hint { width:100%; font-size:11px; } #map-viewport { height:clamp(440px,64vh,620px); } .map-tool-btn { min-width:38px; padding:7px 10px; } }
 
@@ -2807,20 +2807,20 @@
             const viewport = document.getElementById('map-viewport');
             const container = document.getElementById('bakery-map-svg-container');
             if (!viewport || !container) return;
-            const oldWidth = container.getBoundingClientRect().width || 1100;
+            const oldWidth = container.getBoundingClientRect().width || 1650;
             const centerX = viewport.scrollLeft + viewport.clientWidth / 2;
             const centerY = viewport.scrollTop + viewport.clientHeight / 2;
             const centerRatioX = centerX / oldWidth;
-            const oldHeight = oldWidth * 430 / 720;
+            const oldHeight = oldWidth * 600 / 1080;
             const centerRatioY = centerY / oldHeight;
             mapZoom = Math.max(0.32, Math.min(2.4, nextZoom));
-            const newWidth = Math.max(1100, viewport.clientWidth) * mapZoom;
+            const newWidth = Math.max(1650, viewport.clientWidth) * mapZoom;
             container.style.width = newWidth + 'px';
             const label = document.getElementById('map-zoom-label');
             if (label) label.textContent = Math.round(mapZoom * 100) + '%';
             if (keepCenter) {
                 requestAnimationFrame(() => {
-                    const newHeight = newWidth * 430 / 720;
+                    const newHeight = newWidth * 600 / 1080;
                     viewport.scrollLeft = Math.max(0, centerRatioX * newWidth - viewport.clientWidth / 2);
                     viewport.scrollTop = Math.max(0, centerRatioY * newHeight - viewport.clientHeight / 2);
                 });
@@ -2831,7 +2831,7 @@
             const viewport = document.getElementById('map-viewport');
             if (!viewport) return;
             const baseWidth = Math.max(1100, viewport.clientWidth);
-            const fitScale = Math.min(1, viewport.clientWidth / baseWidth, viewport.clientHeight / (baseWidth * 430 / 720));
+            const fitScale = Math.min(1, viewport.clientWidth / baseWidth, viewport.clientHeight / (baseWidth * 600 / 1080));
             applyMapZoom(Math.max(0.32, fitScale), false);
             requestAnimationFrame(() => { viewport.scrollLeft = 0; viewport.scrollTop = 0; });
         }
@@ -2899,14 +2899,42 @@
             const thirdFloorH = tier >= 3 ? 60 : 0;
             const roofBaseY = groundY - firstFloorH - secondFloorH - thirdFloorH;
 
-            let svg = `<svg viewBox="0 0 720 430" class="w-full h-auto block select-none">
+            let svg = `<svg viewBox="0 0 1080 600" class="w-full h-auto block select-none">
                 <defs>
                     <filter id="mapShadow" x="-25%" y="-25%" width="150%" height="160%">
                         <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#344044" flood-opacity="0.2"/>
                     </filter>
                 </defs>
 
-                <rect x="0" y="0" width="720" height="430" fill="${skyTop}"/>
+                <rect x="0" y="0" width="1080" height="600" fill="${skyTop}"/>
+                <!-- Expanded outer districts: the town itself now has a larger world, not just a zoomed view. -->
+                <path d="M0 0H1080V600H0Z" fill="${isNight ? '#243D4A' : isSunset ? '#F4D7B4' : '#DDF0D0'}"/>
+                <path d="M0 170Q150 115 300 170T600 170T900 170T1080 160V600H0Z" fill="${isNight ? '#355C4C' : '#A9CE8A'}"/>
+                <path d="M0 455Q170 420 340 460T680 455T1080 450V600H0Z" fill="${isNight ? '#294C43' : '#91BD78'}"/>
+                <path d="M0 300C150 270 205 315 290 350M790 330C900 285 970 300 1080 260M540 0C520 90 555 125 570 170M560 500C620 530 700 545 780 600" fill="none" stroke="#A88B62" stroke-width="48" stroke-linecap="round"/>
+                <path d="M0 300C150 270 205 315 290 350M790 330C900 285 970 300 1080 260M540 0C520 90 555 125 570 170M560 500C620 530 700 545 780 600" fill="none" stroke="#E7D5AE" stroke-width="38" stroke-linecap="round"/>
+                <g opacity=".96">
+                    <g class="map-clickable" data-speech="마을 북쪽에는 아기자기한 주택가가 있어요!" transform="translate(42 82)">
+                        <rect x="0" y="35" width="82" height="62" rx="5" fill="#F4A261" stroke="#76543B" stroke-width="3"/>
+                        <path d="M-8 38L41 0L90 38Z" fill="#C96B55" stroke="#76543B" stroke-width="3"/>
+                        <rect x="31" y="62" width="20" height="35" rx="3" fill="#7A5140"/><rect x="10" y="52" width="17" height="17" fill="#DDF4FF"/><rect x="57" y="52" width="17" height="17" fill="#DDF4FF"/>
+                    </g>
+                    <g class="map-clickable" data-speech="새로운 상점들이 모여 있는 동쪽 거리예요!" transform="translate(930 92)">
+                        <rect x="0" y="34" width="92" height="68" rx="5" fill="#F6C85F" stroke="#76543B" stroke-width="3"/>
+                        <path d="M-7 36L46 0L99 36Z" fill="#E76F51" stroke="#76543B" stroke-width="3"/>
+                        <rect x="30" y="63" width="31" height="39" rx="3" fill="#8D5A44"/><rect x="8" y="49" width="17" height="18" fill="#DDF4FF"/><rect x="68" y="49" width="16" height="18" fill="#DDF4FF"/>
+                    </g>
+                    <g class="map-clickable" data-speech="남쪽 공원에서 잠깐 쉬어가도 좋아요!" transform="translate(55 470)">
+                        <circle cx="42" cy="32" r="32" fill="#6FAF70"/><circle cx="42" cy="8" r="22" fill="#83C77D"/><rect x="37" y="45" width="10" height="30" rx="3" fill="#8B6245"/>
+                        <circle cx="95" cy="43" r="25" fill="#76B875"/><rect x="91" y="58" width="8" height="23" fill="#8B6245"/>
+                    </g>
+                    <g class="map-clickable" data-speech="마을 외곽에도 새로운 공간이 계속 펼쳐져요!" transform="translate(905 475)">
+                        <rect x="0" y="36" width="112" height="48" rx="12" fill="#F7E6B5" stroke="#8B7555" stroke-width="3"/>
+                        <path d="M12 36V12H100V36" fill="#E7A8A8" stroke="#8B7555" stroke-width="3"/>
+                        <path d="M22 12V0M90 12V0" stroke="#8B7555" stroke-width="5"/>
+                    </g>
+                </g>
+                <g transform="translate(180 70)">
             `;
 
             // Stars for Night Mode or Warm Sun
@@ -3520,7 +3548,7 @@
                 `;
             }
 
-            svg += `</svg>`;
+            svg += `</g></svg>`;
             container.innerHTML = svg;
         }
 
