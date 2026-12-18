@@ -2912,33 +2912,45 @@
                 </defs>
 
                 <rect x="0" y="0" width="1080" height="600" fill="${skyTop}"/>
-                <!-- Expanded outer districts: the town itself now has a larger world, not just a zoomed view. -->
-                <path d="M0 0H1080V600H0Z" fill="${isNight ? '#243D4A' : isSunset ? '#F4D7B4' : '#DDF0D0'}"/>
-                <path d="M0 170Q150 115 300 170T600 170T900 170T1080 160V600H0Z" fill="${isNight ? '#355C4C' : '#A9CE8A'}"/>
-                <path d="M0 455Q170 420 340 460T680 455T1080 450V600H0Z" fill="${isNight ? '#294C43' : '#91BD78'}"/>
-                <path d="M0 300C150 270 205 315 290 350M790 330C900 285 970 300 1080 260M540 0C520 90 555 125 570 170M560 500C620 530 700 545 780 600" fill="none" stroke="#A88B62" stroke-width="48" stroke-linecap="round"/>
-                <path d="M0 300C150 270 205 315 290 350M790 330C900 285 970 300 1080 260M540 0C520 90 555 125 570 170M560 500C620 530 700 545 780 600" fill="none" stroke="#E7D5AE" stroke-width="38" stroke-linecap="round"/>
-                <g opacity=".96">
-                    <g class="map-clickable" data-speech="마을 북쪽에는 아기자기한 주택가가 있어요!" transform="translate(42 82)">
-                        <rect x="0" y="35" width="82" height="62" rx="5" fill="#F4A261" stroke="#76543B" stroke-width="3"/>
-                        <path d="M-8 38L41 0L90 38Z" fill="#C96B55" stroke="#76543B" stroke-width="3"/>
-                        <rect x="31" y="62" width="20" height="35" rx="3" fill="#7A5140"/><rect x="10" y="52" width="17" height="17" fill="#DDF4FF"/><rect x="57" y="52" width="17" height="17" fill="#DDF4FF"/>
-                    </g>
-                    <g class="map-clickable" data-speech="새로운 상점들이 모여 있는 동쪽 거리예요!" transform="translate(965 92)">
-                        <rect x="0" y="34" width="92" height="68" rx="5" fill="#F6C85F" stroke="#76543B" stroke-width="3"/>
-                        <path d="M-7 36L46 0L99 36Z" fill="#E76F51" stroke="#76543B" stroke-width="3"/>
-                        <rect x="30" y="63" width="31" height="39" rx="3" fill="#8D5A44"/><rect x="8" y="49" width="17" height="18" fill="#DDF4FF"/><rect x="68" y="49" width="16" height="18" fill="#DDF4FF"/>
-                    </g>
-                    <g class="map-clickable" data-speech="남쪽 공원에서 잠깐 쉬어가도 좋아요!" transform="translate(55 520)">
-                        <circle cx="42" cy="32" r="32" fill="#6FAF70"/><circle cx="42" cy="8" r="22" fill="#83C77D"/><rect x="37" y="45" width="10" height="30" rx="3" fill="#8B6245"/>
-                        <circle cx="95" cy="43" r="25" fill="#76B875"/><rect x="91" y="58" width="8" height="23" fill="#8B6245"/>
-                    </g>
-                    <g class="map-clickable" data-speech="마을 외곽에도 새로운 공간이 계속 펼쳐져요!" transform="translate(905 515)">
-                        <rect x="0" y="36" width="112" height="48" rx="12" fill="#F7E6B5" stroke="#8B7555" stroke-width="3"/>
-                        <path d="M12 36V12H100V36" fill="#E7A8A8" stroke="#8B7555" stroke-width="3"/>
-                        <path d="M22 12V0M90 12V0" stroke="#8B7555" stroke-width="5"/>
-                    </g>
+
+                <!-- Bakery 2: distinct seaside canal and harbor district -->
+                <rect x="0" y="0" width="1080" height="600" fill="#D8F0F2"/>
+                <path d="M0 0H1080V600H0Z" fill="#C9E7D9"/>
+                <path d="M0 0H360Q310 92 360 175T330 330Q280 400 0 390Z" fill="#78C8D4"/>
+                <path d="M0 0H360Q310 92 360 175T330 330Q280 400 0 390Z" fill="none" stroke="#F4E2B9" stroke-width="18"/>
+                <path d="M0 435C55 435 92 435 137 435M943 435C990 425 1034 385 1080 345M540 0C540 110 540 235 540 368M540 541C540 560 540 580 540 600" fill="none" stroke="#9A8B79" stroke-width="56" stroke-linecap="round"/>
+                <path d="M0 435C55 435 92 435 137 435M943 435C990 425 1034 385 1080 345M540 0C540 110 540 235 540 368M540 541C540 560 540 580 540 600" fill="none" stroke="#F0E2C8" stroke-width="44" stroke-linecap="round"/>
+                <path d="M0 406C60 406 96 406 137 406M943 406C1000 396 1040 355 1080 315M512 0V368M568 541V600" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="10 12" opacity=".9"/>
+                <!-- Harbor pier and fishing boats -->
+                <g class="map-clickable" data-speech="2호점의 바닷가 항구예요! 작은 배들이 드나들어요." transform="translate(70 95)">
+                    <path d="M0 85H230" stroke="#9B7653" stroke-width="18" stroke-linecap="round"/>
+                    <path d="M48 85V135M160 85V135" stroke="#9B7653" stroke-width="9"/>
+                    <path d="M35 55Q75 90 115 55Z" fill="#FF8C42" stroke="#5D5147" stroke-width="3"/>
+                    <path d="M75 52V4L110 48Z" fill="#FFF8E8" stroke="#5D5147" stroke-width="2"/>
+                    <path d="M145 55Q185 90 225 55Z" fill="#4ECDC4" stroke="#5D5147" stroke-width="3"/>
+                    <path d="M185 52V10L215 48Z" fill="#FFF8E8" stroke="#5D5147" stroke-width="2"/>
                 </g>
+                <g class="map-clickable" data-speech="바닷바람을 맞으며 쉬어 갈 수 있는 해변 산책 공간이에요!" transform="translate(22 300)">
+                    <path d="M0 45Q70 0 140 45T280 45" fill="none" stroke="#F6D58A" stroke-width="24" stroke-linecap="round"/>
+                    <circle cx="45" cy="20" r="19" fill="#E6B65C"/><path d="M45 0V-17M26 6L12 -7M64 6L78 -7" stroke="#E6B65C" stroke-width="4"/>
+                </g>
+                <!-- Lighthouse and seaside market -->
+                <g class="map-clickable" data-speech="등대 불빛이 항구를 안내해 줘요!" transform="translate(930 90)">
+                    <path d="M22 112L38 12H78L94 112Z" fill="#FFF7E8" stroke="#76543B" stroke-width="3"/>
+                    <path d="M32 57H84M38 28H78" stroke="#E76F51" stroke-width="15"/>
+                    <rect x="34" y="0" width="48" height="24" rx="5" fill="#F4C95D" stroke="#76543B" stroke-width="3"/>
+                    <path d="M26 0L58 -22L90 0Z" fill="#D95D50" stroke="#76543B" stroke-width="3"/>
+                    <path d="M58 -20L58 -50" stroke="#F4C95D" stroke-width="4"/>
+                </g>
+                <g class="map-clickable" data-speech="바닷가 시장에서 신선한 간식을 구경해요!" transform="translate(865 260)">
+                    <rect x="0" y="30" width="132" height="76" rx="6" fill="#F6C85F" stroke="#76543B" stroke-width="3"/>
+                    <path d="M-8 32L66 0L140 32Z" fill="#4E9FA6" stroke="#76543B" stroke-width="3"/>
+                    <path d="M0 40H132" stroke="#FFF4D6" stroke-width="10" stroke-dasharray="15 8"/>
+                    <rect x="54" y="67" width="27" height="39" rx="3" fill="#8D5A44"/>
+                </g>
+                <!-- Coastal palms and sea grass -->
+                <g fill="#4F9C82"><path d="M760 210q-12-58 14-86q-4 42 5 58q10-49 42-54q-27 30-34 62q42-25 63-8q-48 8-76 39Z"/><path d="M805 230q-8-38 14-61q-1 34 5 45q15-32 37-32q-22 20-30 43q32-12 48 2q-34 0-62 17Z"/></g>
+                <g fill="#E7B95B"><circle cx="720" cy="130" r="5"/><circle cx="740" cy="148" r="4"/><circle cx="785" cy="115" r="4"/><circle cx="820" cy="160" r="5"/></g>
                 <g transform="translate(137 59) scale(1.12)">
             `;
 
