@@ -2905,45 +2905,14 @@
                         <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#344044" flood-opacity="0.2"/>
                     </filter>
                 </defs>
-
                 <rect x="0" y="0" width="1080" height="600" fill="${skyTop}"/>
-
-                <!-- Bakery 1: connected garden-suburb district -->
-                <rect x="0" y="0" width="1080" height="600" fill="#DDF0D0"/>
-                <path d="M0 0H1080V600H0Z" fill="#DDF0D0"/>
-                <path d="M0 115Q130 65 255 120T510 115T780 110T1080 120V600H0Z" fill="#B9D99A"/>
-                <path d="M0 490Q190 440 365 492T720 485T1080 475V600H0Z" fill="#9BC77D"/>
-                <!-- Every outer road meets the original town road at its exact edge. -->
-                <path d="M0 435C55 435 92 435 137 435M943 435C990 425 1034 385 1080 345M540 0C540 110 540 235 540 368M540 541C540 560 540 580 540 600" fill="none" stroke="#A88B62" stroke-width="56" stroke-linecap="round"/>
-                <path d="M0 435C55 435 92 435 137 435M943 435C990 425 1034 385 1080 345M540 0C540 110 540 235 540 368M540 541C540 560 540 580 540 600" fill="none" stroke="#E7D5AE" stroke-width="44" stroke-linecap="round"/>
-                <path d="M0 406C60 406 96 406 137 406M943 406C1000 396 1040 355 1080 315M512 0V368M568 541V600" fill="none" stroke="#F7EBD1" stroke-width="3" stroke-dasharray="10 12" opacity=".9"/>
-                <!-- North homes -->
-                <g class="map-clickable" data-speech="북쪽 주택가에는 정원이 있는 아담한 집들이 모여 있어요!" transform="translate(54 80)">
-                    <rect x="0" y="34" width="82" height="62" rx="5" fill="#F4A261" stroke="#76543B" stroke-width="3"/>
-                    <path d="M-8 38L41 0L90 38Z" fill="#C96B55" stroke="#76543B" stroke-width="3"/>
-                    <rect x="31" y="62" width="20" height="34" rx="3" fill="#7A5140"/><rect x="10" y="52" width="17" height="17" fill="#DDF4FF"/><rect x="57" y="52" width="17" height="17" fill="#DDF4FF"/>
-                    <circle cx="-12" cy="94" r="17" fill="#70A96B"/><circle cx="96" cy="95" r="19" fill="#79B56E"/>
+                <!-- 새 지도: 시작은 길과 도시가 없는 넓고 평평한 빈 땅 -->
+                <rect x="0" y="0" width="1080" height="600" fill="#CDE7A6"/>
+                <g opacity=".18" fill="#FFFFFF">
+                    <circle cx="120" cy="110" r="2"/><circle cx="310" cy="470" r="2"/>
+                    <circle cx="520" cy="170" r="2"/><circle cx="790" cy="390" r="2"/>
+                    <circle cx="960" cy="120" r="2"/><circle cx="860" cy="520" r="2"/>
                 </g>
-                <g class="map-clickable" data-speech="작은 꽃시장과 빵 배달 가게가 있는 동쪽 거리예요!" transform="translate(962 112)">
-                    <rect x="0" y="34" width="88" height="68" rx="5" fill="#F6C85F" stroke="#76543B" stroke-width="3"/>
-                    <path d="M-7 36L44 0L95 36Z" fill="#E76F51" stroke="#76543B" stroke-width="3"/>
-                    <rect x="29" y="63" width="30" height="39" rx="3" fill="#8D5A44"/><rect x="8" y="49" width="16" height="18" fill="#DDF4FF"/><rect x="65" y="49" width="16" height="18" fill="#DDF4FF"/>
-                    <path d="M-4 45H92" stroke="#FFF4D6" stroke-width="7" stroke-dasharray="12 7"/>
-                </g>
-                <!-- South garden park -->
-                <g class="map-clickable" data-speech="남쪽 커다란 정원 공원에서 쉬어가요!" transform="translate(55 505)">
-                    <circle cx="42" cy="32" r="32" fill="#6FAF70"/><circle cx="42" cy="8" r="22" fill="#83C77D"/><rect x="37" y="45" width="10" height="30" rx="3" fill="#8B6245"/>
-                    <circle cx="112" cy="42" r="25" fill="#76B875"/><rect x="108" y="58" width="8" height="23" fill="#8B6245"/>
-                    <path d="M155 60q28-32 56 0" fill="none" stroke="#E9D6A8" stroke-width="8" stroke-linecap="round"/>
-                    <circle cx="184" cy="43" r="9" fill="#FF8FA3"/>
-                </g>
-                <g class="map-clickable" data-speech="마을 남동쪽에는 작은 농장과 과수원이 있어요!" transform="translate(900 500)">
-                    <rect x="0" y="40" width="118" height="45" rx="10" fill="#F7E6B5" stroke="#8B7555" stroke-width="3"/>
-                    <path d="M12 40V14H106V40" fill="#E7A8A8" stroke="#8B7555" stroke-width="3"/>
-                    <path d="M24 14V0M94 14V0" stroke="#8B7555" stroke-width="5"/>
-                    <circle cx="132" cy="66" r="15" fill="#6FAF70"/><circle cx="158" cy="66" r="15" fill="#83C77D"/>
-                </g>
-                <g fill="#6FAF70"><circle cx="200" cy="190" r="22"/><circle cx="230" cy="205" r="17"/><circle cx="835" cy="155" r="24"/><circle cx="875" cy="175" r="18"/></g>
                 <g transform="translate(137 59) scale(1.12)">
             `;
 
@@ -2991,86 +2960,6 @@
                     </g>
                 `;
             }
-
-            // 2. Dense neighborhood blocks, sidewalks, and the bakery boulevard
-            const skylineBlocks = [
-                [0, 176, 62, 88, '#A9B0AA'], [66, 198, 52, 66, '#B8B5AA'], [122, 158, 68, 106, '#959F9D'],
-                [194, 186, 62, 78, '#B6AA9A'], [260, 168, 60, 96, '#929E9F'], [324, 194, 72, 70, '#A8AAA1'],
-                [400, 165, 64, 99, '#9BA5A3'], [468, 185, 66, 79, '#B8A89B'], [538, 154, 70, 110, '#929D9D'],
-                [612, 177, 64, 87, '#A9ABA4'], [680, 201, 40, 63, '#B7B2A7']
-            ];
-            const skyline = skylineBlocks.map(([x, y, w, h, color], index) => {
-                const floors = Math.floor(h / 18);
-                const windows = Array.from({ length: floors }, (_, row) =>
-                    [0, 1, 2].filter((column) => column * 16 + 10 < w).map((column) =>
-                        `<rect x="${x + 7 + column * 16}" y="${y + 9 + row * 15}" width="7" height="6" fill="${windowGlow}" opacity=".76"/>`
-                    ).join('')
-                ).join('');
-                const roof = index % 3 === 0
-                    ? `<path d="M${x + 8} ${y}h${w - 16}l-5 -8h-${w - 6}z" fill="#776C61"/>`
-                    : `<rect x="${x + 6}" y="${y - 4}" width="${w - 12}" height="5" fill="#776C61"/>`;
-                return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${isNight ? '#47545A' : isSunset ? skylineColor : color}"/>${roof}${windows}</g>`;
-            }).join('');
-
-            svg += `
-                <g opacity="${1 - cityProgress}">
-                    <path d="M0 268C52 239 99 233 150 260C206 226 260 230 309 260C361 230 415 232 466 261C526 227 579 232 626 261C662 241 693 245 720 257V430H0Z" fill="#BBD59A"/>
-                    <path d="M0 286C73 260 155 265 218 287C293 254 367 266 430 289C522 257 612 266 720 282V430H0Z" fill="#8FBC75"/>
-                    <path d="M0 303C155 282 246 298 360 293C482 286 596 287 720 301V430H0Z" fill="${isNight ? '#52775C' : '#A3CC7B'}"/>
-                    <path d="M352 430C347 405 383 392 376 369C368 347 342 341 348 321C351 311 357 305 360 298" fill="none" stroke="#9C8057" stroke-width="52" stroke-linecap="round"/>
-                    <path d="M352 430C347 405 383 392 376 369C368 347 342 341 348 321C351 311 357 305 360 298" fill="none" stroke="#E3CC9D" stroke-width="42" stroke-linecap="round"/>
-                    <g fill="none" stroke="#5C8D59" stroke-width="2.2" stroke-linecap="round">
-                        <path d="M114 358q-5-14-9-17m9 17q0-16 5-21m-5 21q7-13 13-14"/>
-                        <path d="M600 378q-5-14-9-17m9 17q0-16 5-21m-5 21q7-13 13-14"/>
-                        <path d="M218 414q-5-14-9-17m9 17q0-16 5-21m-5 21q7-13 13-14"/>
-                    </g>
-                    <g fill="#FFF4D6">
-                        <circle cx="106" cy="340" r="4"/><circle cx="114" cy="336" r="3"/><circle cx="122" cy="340" r="3"/>
-                        <circle cx="593" cy="359" r="4"/><circle cx="601" cy="355" r="3"/><circle cx="609" cy="359" r="3"/>
-                        <circle cx="212" cy="396" r="3"/><circle cx="220" cy="392" r="2.5"/><circle cx="228" cy="396" r="2.5"/>
-                    </g>
-                    <g fill="#668B58" stroke="#55734D" stroke-width="1.5">
-                        <path d="M48 298V274h5v24Z"/><circle cx="50" cy="270" r="17"/><circle cx="38" cy="278" r="10"/><circle cx="62" cy="278" r="10"/>
-                        <path d="M662 300V276h5v24Z"/><circle cx="664" cy="272" r="17"/><circle cx="652" cy="280" r="10"/><circle cx="676" cy="280" r="10"/>
-                    </g>
-                </g>
-
-                <g opacity="${Math.min(1, cityOwnedCount / 12)}">
-                    <g opacity="${isNight ? '.78' : '.94'}">${skyline}</g>
-                </g>
-
-                <g opacity="${cityProgress}">
-                    <rect x="0" y="258" width="720" height="172" fill="${pavementColor}"/>
-                    <rect x="0" y="261" width="720" height="15" fill="${isNight ? '#707A7B' : '#EEE8DC'}"/>
-                    <rect x="0" y="276" width="720" height="4" fill="#9A9991" opacity=".65"/>
-
-                    <path d="M0 319H720V354H0Z" fill="${streetColor}"/>
-                    <path d="M0 319H720M0 354H720" stroke="${isNight ? '#8B9390' : '#F4E7D1'}" stroke-width="3"/>
-                    <path d="M327 276H393V430H327Z" fill="${streetColor}"/>
-                    <path d="M327 276V430M393 276V430" stroke="${isNight ? '#8B9390' : '#F4E7D1'}" stroke-width="3"/>
-                    <path d="M0 336H720M360 276V430" stroke="${isNight ? '#D0C39B' : '#F7E6B9'}" stroke-width="2" stroke-dasharray="12 14" opacity=".82"/>
-
-                    <g fill="${isNight ? '#E5D8B2' : '#FFF8E9'}" opacity=".9">
-                        <rect x="304" y="322" width="8" height="27" rx="2"/><rect x="316" y="322" width="8" height="27" rx="2"/>
-                        <rect x="396" y="322" width="8" height="27" rx="2"/><rect x="408" y="322" width="8" height="27" rx="2"/>
-                    </g>
-                    <g stroke="#B5B0A4" stroke-width="1" opacity=".34">
-                        <path d="M0 291H720M0 302H720M0 367H720M0 381H720M0 395H720M0 409H720"/>
-                        <path d="M45 280V319M90 280V319M135 280V319M180 280V319M225 280V319M270 280V319M450 280V319M495 280V319M540 280V319M585 280V319M630 280V319M675 280V319"/>
-                    </g>
-                    <g fill="#788C78" stroke="#687B6D" stroke-width="2">
-                        <rect x="52" y="286" width="46" height="20" rx="8"/><circle cx="67" cy="284" r="13" fill="#82967F"/><circle cx="88" cy="283" r="12" fill="#738A74"/>
-                        <rect x="622" y="286" width="46" height="20" rx="8"/><circle cx="637" cy="284" r="13" fill="#82967F"/><circle cx="658" cy="283" r="12" fill="#738A74"/>
-                    </g>
-                    <g fill="#E7D5B9" stroke="#817763" stroke-width="1.5">
-                        <rect x="112" y="294" width="32" height="7" rx="3"/><path d="M117 301v6m22-6v6"/>
-                        <rect x="576" y="294" width="32" height="7" rx="3"/><path d="M581 301v6m22-6v6"/>
-                    </g>
-                    <g fill="#F0E9DB" opacity=".75">
-                        <circle cx="35" cy="383" r="2"/><circle cx="167" cy="389" r="2"/><circle cx="552" cy="380" r="2"/><circle cx="690" cy="398" r="2"/>
-                    </g>
-                </g>
-            `;
 
             const cityMapAssets = CITY_ITEMS.filter((item) => has(item.id)).map((item) => {
                 const slot = item.citySlot;
