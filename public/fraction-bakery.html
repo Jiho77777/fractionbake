@@ -162,6 +162,19 @@
             transform: scale(0.97);
         }
 
+        /* Large, pannable town map with responsive zoom controls */
+        .map-toolbar { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:10px 12px; margin-bottom:10px; border:1px solid #EAD8BC; border-radius:18px; background:linear-gradient(135deg,#FFFDF7,#FFF1D9); box-shadow:0 4px 14px rgba(74,53,37,.07); }
+        .map-toolbar-group { display:flex; align-items:center; gap:7px; }
+        .map-tool-btn { min-width:40px; min-height:38px; padding:7px 12px; border-radius:12px; border:2px solid #EAD8BC; background:#fff; color:#4A3525; font-family:'Jua',sans-serif; font-size:16px; box-shadow:0 2px 0 rgba(74,53,37,.12); touch-action:manipulation; cursor:pointer; }
+        .map-tool-btn:active { transform:translateY(2px); box-shadow:none; }
+        .map-tool-primary { background:#FF8C42; color:white; border-color:#F17B32; }
+        #map-zoom-label { min-width:54px; text-align:center; color:#7A4B2B; font:bold 14px 'Jua',sans-serif; }
+        #map-viewport { position:relative; width:100%; height:clamp(440px,68vh,720px); overflow:auto; overscroll-behavior:contain; border-radius:18px; background:radial-gradient(circle at 18% 20%,rgba(255,255,255,.7) 0 2px,transparent 3px),radial-gradient(circle at 78% 66%,rgba(255,255,255,.55) 0 2px,transparent 3px),linear-gradient(145deg,#DFF4FF,#EAF7E9 55%,#FFF2D9); border:1px solid rgba(117,150,143,.25); cursor:grab; touch-action:none; scrollbar-color:#D8B98F #FFF8EC; }
+        #map-viewport.is-dragging { cursor:grabbing; }
+        #bakery-map-svg-container { width:1100px; max-width:none; margin:0; }
+        #bakery-map-svg-container svg { width:100%; height:auto; display:block; filter:drop-shadow(0 8px 18px rgba(48,68,58,.10)); }
+        @media (max-width:640px) { .map-toolbar { padding:8px; } .map-toolbar-hint { width:100%; font-size:11px; } #map-viewport { height:clamp(440px,64vh,620px); } .map-tool-btn { min-width:38px; padding:7px 10px; } }
+
         @keyframes floatUpFade {
             0% { transform: translateY(4px) scale(0.95); opacity: 1; }
             100% { transform: translateY(-10px) scale(1); opacity: 0.98; }
@@ -703,8 +716,22 @@
 
             <!-- Interactive Full-Illustration SVG Bakery Town Canvas -->
             <div class="bg-white border-4 border-[#EAD8BC] rounded-3xl p-2 sm:p-3 shadow-xl relative overflow-hidden">
-                <div id="bakery-map-svg-container" class="w-full xl:max-w-5xl mx-auto rounded-2xl overflow-hidden bg-[#DFF4FF]">
-                    <!-- Dynamic SVG Town Map Injected Here -->
+                <div class="map-toolbar">
+                    <div class="map-toolbar-group">
+                        <span class="font-jua text-sm sm:text-base text-[#4A3525]">🗺️ 도시 탐험 지도</span>
+                        <span id="map-zoom-label">100%</span>
+                    </div>
+                    <div class="map-toolbar-group">
+                        <button type="button" class="map-tool-btn" data-action="mapZoomOut" aria-label="지도 축소">−</button>
+                        <button type="button" class="map-tool-btn map-tool-primary" data-action="mapZoomIn" aria-label="지도 확대">＋ 확대</button>
+                        <button type="button" class="map-tool-btn" data-action="mapFit">전체 보기</button>
+                    </div>
+                    <span class="map-toolbar-hint text-xs text-[#80664E]">지도를 드래그해 이동 · 건물과 캐릭터를 눌러 상호작용</span>
+                </div>
+                <div id="map-viewport" aria-label="확대하고 이동할 수 있는 베이커리 도시 지도">
+                    <div id="bakery-map-svg-container">
+                        <!-- Dynamic SVG Town Map Injected Here -->
+                    </div>
                 </div>
                 <div class="mt-2.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#6E5340]">
                     <span>주택과 상점, 트램, 공원 시설을 눌러 도시의 이야기를 들어보세요.</span>
@@ -2089,6 +2116,8 @@
             renderTownMapSVG();
             renderShopItems();
             showScreen('screen-map');
+            initMapNavigation();
+            requestAnimationFrame(() => applyMapZoom(mapZoom, false));
             if (scrollToShop) {
                 setTimeout(() => {
                     const shopEl = document.getElementById('point-shop-panel');
@@ -2770,6 +2799,72 @@
                     btn.className = 'tod-btn px-3 py-1 rounded-xl font-jua text-xs sm:text-sm bg-white text-[#4A3525] inline-flex items-center gap-1';
                 }
             });
+        }
+
+        let mapZoom = 1;
+
+        function applyMapZoom(nextZoom, keepCenter = true) {
+            const viewport = document.getElementById('map-viewport');
+            const container = document.getElementById('bakery-map-svg-container');
+            if (!viewport || !container) return;
+            const oldWidth = container.getBoundingClientRect().width || 1100;
+            const centerX = viewport.scrollLeft + viewport.clientWidth / 2;
+            const centerY = viewport.scrollTop + viewport.clientHeight / 2;
+            const centerRatioX = centerX / oldWidth;
+            const oldHeight = oldWidth * 430 / 720;
+            const centerRatioY = centerY / oldHeight;
+            mapZoom = Math.max(0.32, Math.min(2.4, nextZoom));
+            const newWidth = Math.max(1100, viewport.clientWidth) * mapZoom;
+            container.style.width = newWidth + 'px';
+            const label = document.getElementById('map-zoom-label');
+            if (label) label.textContent = Math.round(mapZoom * 100) + '%';
+            if (keepCenter) {
+                requestAnimationFrame(() => {
+                    const newHeight = newWidth * 430 / 720;
+                    viewport.scrollLeft = Math.max(0, centerRatioX * newWidth - viewport.clientWidth / 2);
+                    viewport.scrollTop = Math.max(0, centerRatioY * newHeight - viewport.clientHeight / 2);
+                });
+            }
+        }
+
+        function fitMapToView() {
+            const viewport = document.getElementById('map-viewport');
+            if (!viewport) return;
+            const baseWidth = Math.max(1100, viewport.clientWidth);
+            const fitScale = Math.min(1, viewport.clientWidth / baseWidth, viewport.clientHeight / (baseWidth * 430 / 720));
+            applyMapZoom(Math.max(0.32, fitScale), false);
+            requestAnimationFrame(() => { viewport.scrollLeft = 0; viewport.scrollTop = 0; });
+        }
+
+        function initMapNavigation() {
+            const viewport = document.getElementById('map-viewport');
+            if (!viewport || viewport.dataset.navigationReady === 'true') return;
+            viewport.dataset.navigationReady = 'true';
+            let drag = null;
+            viewport.addEventListener('pointerdown', (event) => {
+                if (event.target.closest('.map-clickable, button, a')) return;
+                drag = { x:event.clientX, y:event.clientY, left:viewport.scrollLeft, top:viewport.scrollTop, pointerId:event.pointerId };
+                viewport.classList.add('is-dragging');
+                try { viewport.setPointerCapture(event.pointerId); } catch (_) {}
+            });
+            viewport.addEventListener('pointermove', (event) => {
+                if (!drag || drag.pointerId !== event.pointerId) return;
+                viewport.scrollLeft = drag.left - (event.clientX - drag.x);
+                viewport.scrollTop = drag.top - (event.clientY - drag.y);
+            });
+            const stopDrag = (event) => {
+                if (!drag || (event && drag.pointerId !== event.pointerId)) return;
+                drag = null;
+                viewport.classList.remove('is-dragging');
+            };
+            viewport.addEventListener('pointerup', stopDrag);
+            viewport.addEventListener('pointercancel', stopDrag);
+            viewport.addEventListener('lostpointercapture', stopDrag);
+            viewport.addEventListener('wheel', (event) => {
+                if (!event.ctrlKey) return;
+                event.preventDefault();
+                applyMapZoom(mapZoom + (event.deltaY < 0 ? 0.12 : -0.12));
+            }, { passive:false });
         }
 
         function renderTownMapSVG() {
@@ -3646,6 +3741,15 @@
                 case 'openTownShop':
                     openTownMap(true);
                     break;
+                case 'mapZoomIn':
+                    applyMapZoom(mapZoom + 0.15);
+                    break;
+                case 'mapZoomOut':
+                    applyMapZoom(mapZoom - 0.15);
+                    break;
+                case 'mapFit':
+                    fitMapToView();
+                    break;
                 case 'scrollShop':
                     toggleShopPanel();
                     break;
@@ -3743,6 +3847,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             loadTownState();
             updateCountDisplays(state.totalQuestions);
+            initMapNavigation();
         });
     </script>
 </body>
